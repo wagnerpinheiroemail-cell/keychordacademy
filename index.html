@@ -149,7 +149,60 @@ body.midi .mrow{display:flex}
 .mrow label{flex:none;display:flex;align-items:center;gap:5px;font-size:.8rem}
 .mrow input{width:16px;height:16px;margin:0}
 .hist .mk{font-style:normal;font-weight:700;margin-right:.3em}.hist .mk.ok{color:var(--ok)}.hist .mk.bad{color:var(--alert)}
+body.aval .mrow label{display:none}
+.ver{flex:none;text-align:right;font-size:.68rem;color:var(--mute);padding-top:4px}
+.side h2{display:flex;align-items:center;gap:6px}.side h2 button{margin-left:auto;padding:4px 12px}
+.cmp{margin:10px 0 0;font-weight:500}.midihelp .sm{margin-top:6px;color:var(--mute);font-size:.85rem}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--alert);font-weight:700}
+.resumo{margin:auto;width:min(680px,94vw);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0 18px 18px}
+.resumo::backdrop{background:#000a}
+.resumo header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:1;padding:14px 0 10px;background:var(--card)}
+.resumo h2{font-size:1.15rem;margin:0;overflow-wrap:anywhere}.resumo h3{font-size:.85rem;color:var(--mute);margin:16px 0 4px}
+.resumo p{color:var(--mute);font-size:.85rem;margin:10px 0 0;line-height:1.4}
+.selx{display:flex;flex-direction:column;gap:2px;font-size:.75rem;color:var(--mute)}
+.selx select{font:inherit;font-size:.9rem;font-weight:700;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.carts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cart{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.cart span{font-size:.75rem;color:var(--mute)}.cart>b{font-size:1.7rem;line-height:1.25}.cart small{font-size:.78rem;line-height:1.4}.cart small span{font-size:inherit}.cart small .up{color:var(--ok)}.cart small .dn{color:var(--alert)}
+.graf{position:relative}.graf svg{display:block;touch-action:pan-y}.graf text{font-size:11px;fill:var(--mute)}.graf text.v{font-size:12px;font-weight:700;fill:var(--ink)}
+.dica-g{position:absolute;top:0;background:var(--ink);color:var(--card);font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.tw{overflow-x:auto}.resumo table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.85rem}
+.resumo th,.resumo td{padding:6px;text-align:right;border-bottom:1px solid var(--line)}.resumo td{white-space:nowrap}
+.resumo th:first-child,.resumo td:first-child{text-align:left}.resumo th{color:var(--mute);font-size:.75rem;font-weight:500}
+.lk{border:0;background:none;padding:0;color:var(--on);text-align:left;white-space:normal}
+.aluno{width:min(420px,94vw);padding-top:16px}
+.aluno input{width:100%;margin-top:12px;padding:9px 11px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.aluno [hidden]{display:none}.aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.aluno .del{background:var(--alert);border-color:var(--alert);color:#fff}
+.how .dica{padding:3px 14px;font-weight:700;border-color:var(--on);color:var(--on)}
+.resn{font-size:2rem;font-weight:700;line-height:1.2}
+#resBox ul{margin:8px 0 0;padding-left:1.2em}
 @media (max-width:640px){.mrow{font-size:.75rem}.hdr{gap:8px}.hdr h1{font-size:.95rem}.midibtn{padding:4px 7px}#midiTxt{display:none}.midibtn::after{content:"MIDI"}body.midi .card.main{grid-template-rows:minmax(0,48fr) minmax(0,52fr)}}
+.how.dc{background:none;border-color:transparent;text-align:right}
+/* tela larga: opções e "Já exibidos" em cima; acorde, quadro, teclado e botões embaixo, na largura toda */
+@media (min-width:821px){
+.layout{grid-template-rows:minmax(0,auto) minmax(230px,1fr);gap:8px}
+.card.main{display:contents}
+.game{grid-column:1;grid-row:1;background:var(--card);border-radius:12px;padding:6px 10px}
+.side{grid-column:2;grid-row:1;padding:8px 10px}
+.disp{grid-column:1/-1;grid-row:2;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.game .btns{margin-top:4px}
+.disp .result{height:56px;grid-template-columns:minmax(0,1fr) minmax(0,34%)}
+.disp .result:has(.rl.p){grid-template-columns:minmax(0,1fr) minmax(0,46%)}
+.disp .rl{align-content:center;flex-wrap:nowrap}.disp .rl .name{white-space:nowrap}
+.name{font-size:2.2rem;line-height:1.05}.rl.p .name{font-size:1.6rem}.rl.p .notes{flex-basis:auto}
+.disp .rl .notes{flex-wrap:nowrap}.n{font-size:1.05rem}
+.mrow{position:absolute;left:136px;right:136px;bottom:24px;height:30px;line-height:1.1}.mfb{max-height:2.2em}
+.lgrow{align-items:flex-end}.disp .legend{height:1.4em}
+#nxl,#nxr{bottom:8px}
+}
+@media (min-width:821px) and (max-width:1099px){.chkgrid{gap:5px 8px}}
+@media (min-width:1100px){
+.chkgrid{grid-template-columns:repeat(5,max-content) minmax(0,1fr);gap:4px 16px;align-items:center}
+.chkgrid label:has(#enc){grid-column:1}
+.gsp{display:none}.metg{grid-column:6;grid-row:1/3;order:0;align-items:center}
+}
+@media (min-width:821px) and (max-height:760px){.hdr{height:38px}main{padding-top:calc(4px + env(safe-area-inset-top,0px));gap:4px}}
 </style>
 </head>
 <body>
@@ -158,8 +211,10 @@ body.midi .mrow{display:flex}
 <div class="layout">
 <section class="card main">
   <div class="game">
+    <label>Aluno<select id="selAluno" autocomplete="off"></select></label>
+    <label>Modo<select id="modo"><option value="estudo">Estudo</option><option value="aval">Avaliação</option></select></label>
     <label>Lista<select id="list"><optgroup label="Acordes (do mais fácil ao mais difícil)"><option value="Maiores">Major</option><option value="Menores">Minor</option><option value="7">7 (dominantes)</option><option value="m7">m7</option><option value="7M">7M (maj7)</option><option value="sus4">sus4</option><option value="sus2">sus2</option><option value="5">5</option><option value="6">6</option><option value="m6">m6</option><option value="dim">°</option><option value="aug">aug</option><option value="add9">add9</option><option value="m7b5">m7b5</option><option value="dim7">°7</option><option value="mM7">mM7</option><option value="aug7">aug7</option><option value="7-5">7-5</option><option value="7+5">7+5</option><option value="9">9</option><option value="m9">m9</option><option value="maj9">maj9</option><option value="7M(9)">7M(9)</option><option value="6/9">6/9</option><option value="11">11</option><option value="m11">m11</option><option value="maj11">maj11</option><option value="13">13</option><option value="m13">m13</option><option value="maj13">maj13</option></optgroup><optgroup label="MPB"><option value="P1625">I – VI – II – V</option><option value="251" selected>II – V – I</option><option value="P1645">I – VI – IV – V</option><option value="P13627">I – III7 – VI7 – II7 – V7</option><option value="Pb7">I – ♭VII – IV</option></optgroup><optgroup label="Jazz"><option value="251">II – V – I</option><option value="P16d25">I – VI – II – V</option><option value="P3625">III – VI – II – V – I</option><option value="Pii">IIø – V – i</option><option value="Pblues">Blues de 12 compassos</option></optgroup><optgroup label="Gospel / Worship"><option value="Pg1564">I – V – vi – IV</option><option value="Pg6415">vi – IV – I – V</option><option value="Pg1454">I – IV – V – IV</option><option value="P1625">I – vi – ii – V</option><option value="Pdim">I – #I° – ii – V</option><option value="251">II – V – I</option></optgroup><optgroup label="Outras progressões"><option value="Pcirc">Dominantes em cadeia (I–VI7–II7–V7)</option><option value="Ptri">251 com trítono (ii–♭II7–I)</option><option value="Pivm">Subdominante menor (IV–iv–I)</option><option value="Pgar">Bossa: I – II7 – ii – ♭II7</option><option value="Pback">Backdoor (iv7–♭VII7–I)</option><option value="Pmin">Menor: i – ♭VI – iiø – V</option><option value="Pand">Andaluza (i–♭VII–♭VI–V)</option></optgroup><optgroup label="Outras listas (A–Z)"><option value="Campo Harmônico">Campo Harmônico</option><option value="Drop2">Drop 2</option><option value="Drop24">Drop 2 e 4</option><option value="Drop3">Drop 3</option><option value="Jazz7">Jazz: 7M · m7 · 7</option><option value="Poli">Poliacordes</option></optgroup></select></label>
-    <div class="campo" id="c251"><label>Tipo<select id="t251"><option value="maior">Maior</option><option value="nat">Menor Natural</option><option value="harm">Menor Harmônica</option><option value="mel">Menor Melódica</option></select></label><label>Tom (I)<select id="ton251"><option value="">Todos</option><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label>Intervalo entre progressões (s)<input id="gap251" type="number" min="0" max="60" step="1" value="1"></label></div>
+    <div class="campo" id="c251"><label>Acordes<select id="pac"><option value="tri" selected>Tríades</option><option value="tet">Tétrades</option></select></label><label>Tipo<select id="t251"><option value="maior">Maior</option><option value="nat">Menor Natural</option><option value="harm">Menor Harmônica</option><option value="mel">Menor Melódica</option></select></label><label>Tom (I)<select id="ton251"><option value="">Todos</option><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label title="Intervalo entre progressões, em segundos">Intervalo (s)<input id="gap251" type="number" min="0" max="60" step="1" value="1"></label></div>
     <div class="campo" id="campo"><label>Escala<select id="esc"><option value="maior">Maior (Jônio)</option><option value="dor">Dórico</option><option value="fri">Frígio</option><option value="lid">Lídio</option><option value="mix">Mixolídio</option><option value="nat">Menor Natural (Eólio)</option><option value="loc">Lócrio</option><option value="mel">Menor Melódico</option><option value="harm">Menor Harmônica</option></select></label><label>Tonalidade<select id="ton"><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label>Acordes<select id="tip"><option value="tri">Tríades</option><option value="tet">Tétrades</option><option value="both">Ambas</option></select></label></div>
     <div class="campo" id="cpoli"><label>Tipo<select id="tpol"><option value="cores">Todos (4 cores)</option><option value="II">II sobre I</option><option value="b7">♭VII sobre I</option><option value="b3">♭III sobre I</option><option value="b2">♭II sobre I</option><option value="m7">m7 = ♭III sobre 1 e 8</option><option value="d7M">7M = maior + menor na 3ª</option><option value="dm7">m7 = menor + maior na 3ª</option><option value="d7">7 = maior + diminuto na 3ª</option><option value="dm7b5">m7b5 = diminuto + menor na 3ª</option><option value="ddim7">°7 = diminuto + diminuto na 3ª</option><option value="dmM7">mM7 = menor + aumentado na 3ª</option><option value="daug">maj7#5 = aumentado + maior na 3ª</option><option value="decomp">Decomposições na 3ª (todas)</option><option value="f9M">7M(9) = maior + maior na 5ª</option><option value="f9">9 = maior + menor na 5ª</option><option value="fm9">m9 = menor + menor na 5ª</option><option value="fmM9">mMaj9 = menor + maior na 5ª</option><option value="f7b9">7(b9) = maior + diminuto na 5ª</option><option value="fm7b9">m7(b9) = menor + diminuto na 5ª</option><option value="decomp5">Decomposições na 5ª (todas)</option><option value="g9s11">7M(9)#11 = maior + menor na 7ª maior</option><option value="h9m11">m7(9)11 = menor + maior na 7ª menor</option><option value="decomp7">Decomposições com 9ª, 11ª e 13ª (todas)</option><option value="k9m6">m7(9)6 = m7 + menor na 9ª</option><option value="k9m6b">m7(9)6 = 7M invertido + 7M (sem fundamental)</option></select></label></div><label>Ordem<select id="ord"><option value="def">Padrão (C D E F G A B)</option><option value="rand">Aleatório</option><option value="c5">Ciclo das 5ªs</option><option value="c4">Ciclo das 4ªs</option><option value="c3">Ciclo das 3ªs</option><option value="side">Side-slipping (2ª, 3ª, 4ª)</option></select></label><label>Voicing<select id="vx"><option value="">Fechado (padrão)</option><option value="d2">Drop 2</option><option value="d3">Drop 3</option><option value="d24">Drop 2 e 4</option><option value="shA">Shell A (1 3 7)</option><option value="shB">Shell B (1 7 3)</option><option value="op1">Aberto (1 5 3 7)</option><option value="op2">Aberto (1 5 7 3)</option><option value="op3">Aberto (1 7 3 5)</option><option value="rtA">Sem fundamental A (3 5 7 9)</option><option value="rtB">Sem fundamental B (7 9 3 5)</option><option value="kb">Kenny Barron curto (1 5 9 / 3 7)</option><option value="q4">Quartas (7 3 6 9 5)</option></select></label>
     <label>Batidas por acorde<input id="secs" type="number" min="1" max="32" step="1" value="1"></label>
@@ -193,17 +248,24 @@ body.midi .mrow{display:flex}
     
   </div>
   <div class="disp"><div class="result"><div class="rl"><div class="name" id="name"></div><div class="notes" id="notes"></div></div><div class="how" id="how"></div></div>
-  <div class="mrow"><div class="mfb" id="mfb" aria-live="polite"></div><label title="Passa para o próximo acorde logo depois do acerto. Se você não acertar, o tempo continua valendo"><input type="checkbox" id="adv">Avançar ao acertar</label></div>
+  <div class="mrow"><div class="mfb" id="mfb" aria-live="polite"></div><label title="Marcado: passa para o próximo acorde assim que você acerta. Desmarcado: fica no acorde até você tocar em Próximo"><input type="checkbox" id="adv">Avançar ao acertar</label></div>
   <div class="kbwrap" id="kbw"><svg id="kb" viewBox="0 0 1680 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Teclado de piano"></svg></div>
   <div class="lgrow"><button id="nxl" class="nx" type="button" disabled title="Avançar com a mão esquerda" aria-label="Avançar com a mão esquerda">Próximo</button><div class="legend" id="leg"><span><i style="background:var(--root)"></i>Fundamental</span><span><i style="background:var(--on)"></i>Demais notas</span><span><i style="background:var(--bass)"></i>Baixo (inversão)</span></div><button id="nxr" class="nx" type="button" disabled title="Avançar com a mão direita" aria-label="Avançar com a mão direita">Próximo</button></div></div>
 </section>
-<aside class="card side"><h2>Já exibidos <span id="hc"></span></h2><div class="avg" id="avg"></div><p class="empty" id="hempty">Os acordes e suas notas aparecem aqui conforme o treino avança.</p><div class="histwrap"><ol class="hist" id="hist"></ol></div></aside>
+<aside class="card side"><h2>Já exibidos <span id="hc"></span><button id="sumBtn" type="button">Resumo</button></h2><div class="avg" id="avg"></div><p class="empty" id="hempty">Os acordes e suas notas aparecem aqui conforme o treino avança.</p><div class="histwrap"><ol class="hist" id="hist"></ol></div><div class="ver" id="ver"></div></aside>
 </div>
 </main>
 <div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
   <h2 id="mhTitle"></h2><p id="mhText"></p><code id="mhCode"></code>
   <div class="acts"><button id="mhClose" type="button">Fechar</button><button class="play" id="mhRetry" type="button">Tentar de novo</button></div>
 </div>
+<div class="midihelp" id="resBox" role="dialog" aria-labelledby="resT" hidden>
+  <h2 id="resT">Resultado da avaliação</h2><div id="resB"></div>
+  <div class="acts"><button id="resSum" type="button">Ver resumo</button><button class="play" id="resClose" type="button">Fechar</button></div>
+</div>
+<dialog class="resumo" id="resumo" aria-labelledby="sumTitle"><header><h2 id="sumTitle"></h2><button id="sumClose" type="button">Fechar</button></header><div id="sumBody"></div></dialog>
+<dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle"><form id="alForm" method="dialog"><h2 id="alTitle"></h2><p id="alText"></p><input id="alName" type="text" maxlength="30" autocomplete="off" aria-label="Nome do aluno">
+<div class="acts"><button type="button" id="alCancel">Cancelar</button><button type="submit" class="play" id="alOk"></button></div></form></dialog>
 <script>
 const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -214,9 +276,17 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, versão MIDI 1';
+const VERSAO='Key Chord Academy, v1.6 · 27/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
+// Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
+// gVer = um acorde da lista "Já exibidos" foi tocado; gPeek = qual, com a avaliação pausada (-1: nenhum)
+let gVer=false,gPeek=-1;
+const quadro=()=>$('modo').value!=='aval'||gVer;
+let gRev=false,gDone=[],gHint=[],gUsed=false;
+// no Estudo com o teclado conectado, o acorde fica na tela até ser tocado certo; sem teclado, troca por tempo
+const espera=()=>gRun&&M.ok&&$('modo').value==='estudo';
+const isEval=()=>gRun&&$('modo').value==='aval';
 function parse(s){
   const pm=s.trim().match(/^([A-G])([#b]{0,2})\|(II|b7|b3|b2|m7|d7M|dm7b5|ddim7|dmM7|daug|dm7|d7|f9M|fm7b9|fm9|fmM9|f7b9|f9|g9s11|h9m11|k9m6b|k9m6)$/);if(pm)return parsePoli(pm);
   const m=s.trim().match(/^([A-G])([#b]{0,2})(6\/9|[^\/]*)(?:\/([A-G][#b]{0,2}))?$/);
@@ -371,7 +441,7 @@ function draw(pos,names,win,ivs){
   const w=(win&&win.length)?win:pos;
   const st=-24;
   const W=40,N=42,BW=24;const oc=+$('oct').value||3;$('kb').style.width=(100*N/(7*oc))+'%';
-  const bw=$('kb').clientWidth||1,bh=$('kb').clientHeight||1,H=Math.max(110,Math.min(420,Math.round(N*W*bh/bw))),BH=Math.round(H*0.6);$('kb').setAttribute('viewBox','0 0 '+N*W+' '+H);lastD=[pos,names,win,ivs];
+  const bw=$('kb').clientWidth||1,bh=$('kb').clientHeight||1,H=Math.max(72,Math.min(420,Math.round(N*W*bh/bw))),BH=Math.round(H*0.6);$('kb').setAttribute('viewBox','0 0 '+N*W+' '+H);lastD=[pos,names,win,ivs];
   const MC={ok:'var(--ok)',bad:'var(--alert)',held:'var(--scl)'},mkc=p=>MC[M.marks.get(p+48)];
   const col=(r,p)=>mkc(p)?mkc(p):hd[p]?'var(--'+hd[p].hand.toLowerCase()+hd[p].finger+')':(r==='r'?'var(--root)':r==='b'?'var(--bass)':r==='s'?'var(--scl)':'var(--on)');
   let out='',blk='',wi=0;
@@ -380,13 +450,13 @@ function draw(pos,names,win,ivs){
     if(WHITE.includes(pc)){
       const x=wi*W;
       out+=`<rect x="${x}" y="2" width="${W}" height="${H-4}" rx="4" fill="${r?col(r,p):'var(--key)'}" stroke="${hd[p]&&r==='r'?'var(--root)':'var(--line)'}" stroke-width="${hd[p]&&r==='r'?4:1.5}"/>`;
-      if(hd[p])out+=`<text x="${x+W/2}" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${hd[p].finger}</text>`;if(r){const iv=r!=='m'&&ivs&&ivs[pc],tx=r==='m'?mName(pc):names[pc];out+=`<text x="${x+W/2}" y="${iv?H-36:H-14}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">${tx}</text>`+(iv?`<text x="${x+W/2}" y="${H-14}" text-anchor="middle" font-size="12" font-weight="500" fill="#fff" opacity=".9">${iv}</text>`:'');}
+      if(hd[p])out+=`<text x="${x+W/2}" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${hd[p].finger}</text>`;if(r){const iv=r!=='m'&&ivs&&ivs[pc],tx=r==='m'?mName(pc):names[pc];out+=`<text x="${x+W/2}" y="${iv?H-36:H-14}" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${tx}</text>`+(iv?`<text x="${x+W/2}" y="${H-14}" text-anchor="middle" font-size="12" font-weight="500" fill="#fff" opacity=".9">${iv}</text>`:'');}
       if(pc===0)out+=`<text x="${x+W/2}" y="${H-5}" text-anchor="middle" font-size="9" fill="${r?'#fff':'#7B8598'}">C${3+Math.floor(p/12)}</text>`;
       wi++;
     }else{
       const x=wi*W-BW/2;
       blk+=`<rect x="${x}" y="2" width="${BW}" height="${BH}" rx="3" fill="${r?col(r,p):'var(--blk)'}" stroke="${r?(hd[p]&&r==='r'?'var(--root)':'#fff'):'var(--blk)'}" stroke-width="${r?(hd[p]&&r==='r'?3:2):0}"/>`;
-      if(hd[p])blk+=`<text x="${x+BW/2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${hd[p].finger}</text>`;if(r){const iv=r!=='m'&&ivs&&ivs[pc],tx=r==='m'?mName(pc):names[pc];blk+=`<text x="${x+BW/2}" y="${iv?BH-30:BH-12}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${tx}</text>`+(iv?`<text x="${x+BW/2}" y="${BH-12}" text-anchor="middle" font-size="9" font-weight="500" fill="#fff" opacity=".9">${iv}</text>`:'');}
+      if(hd[p])blk+=`<text x="${x+BW/2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${hd[p].finger}</text>`;if(r){const iv=r!=='m'&&ivs&&ivs[pc],tx=r==='m'?mName(pc):names[pc];blk+=`<text x="${x+BW/2}" y="${iv?BH-30:BH-12}" text-anchor="middle" font-size="${tx.length>2?12:15}" font-weight="700" fill="#fff">${tx}</text>`+(iv?`<text x="${x+BW/2}" y="${BH-12}" text-anchor="middle" font-size="9" font-weight="500" fill="#fff" opacity=".9">${iv}</text>`:'');}
     }
   }
   $('kb').innerHTML=out+blk;
@@ -400,15 +470,18 @@ function update(){
   if(ex.length)ce=Object.assign({},c,{iv:c.iv.concat(ex)});
   const names=spell(ce);
   cur=pos;curC=c;curNames=names;$('leg').innerHTML=c.poli?LEGP:LEG0;
-  const hw=$('how');if(c.poli){hw.textContent=howPoli(c,names,pos,!hideNotes);hw.className='how on';}else{const iv3=ivls(ce);hw.textContent=hideNotes?'':'Fórmula: '+pos.map(x=>iv3[x.p%12]).filter(Boolean).join(' ')+(c.bass!==null?'  (baixo: '+c.bassName+')':'');hw.className=hideNotes?'how':'how on';}
+  const hw=$('how'),qd=quadro();if(c.poli){hw.textContent=howPoli(c,names,pos,!hideNotes);hw.className='how on';}else{const iv3=ivls(ce);hw.textContent=hideNotes?'':'Fórmula: '+pos.map(x=>iv3[x.p%12]).filter(Boolean).join(' ')+(c.bass!==null?'  (baixo: '+c.bassName+')':'');hw.className=hideNotes?'how':'how on';}
+  if(!hideNotes&&!qd){hw.textContent='';hw.className='how';}
+  if(hideNotes&&!gHint[gI]){hw.innerHTML='<button class="dica" type="button">Dica</button>';hw.className='how on dc';}
+  else if(hideNotes&&!c.poli){const iv3=ivls(ce);hw.textContent='Fórmula: '+pos.map(x=>iv3[x.p%12]).filter(Boolean).join(' ');hw.className='how on';}
   $('name').parentElement.classList.toggle('p',!!c.poli);
-  if(c.poli){$('name').textContent='';const a=document.createElement('span'),f=document.createElement('span');a.className='res1';a.textContent=disp(polyResult(c));f.textContent=' = '+disp(c.poli.form);$('name').append(a,f);}
+  if(c.poli){$('name').textContent='';const a=document.createElement('span'),f=document.createElement('span');a.className='res1';a.textContent=disp(polyResult(c));f.textContent=hideNotes?'':' = '+disp(c.poli.form);$('name').append(a,f);}
   else $('name').textContent=disp(c.label);
   if($('vx').value&&pos.some(x=>x.iv!==undefined)){const vs=document.createElement('span');vs.className='vxn';vs.textContent=VX[$('vx').value].n;$('name').append(vs);}
   const dg=degAt(curIdx,chordStr);
   if(dg){const sp=document.createElement('span');sp.className='deg';sp.textContent=dg;$('name').prepend(sp);}
   $('notes').innerHTML=hideNotes?'':pos.map(x=>`<span class="n ${x.hand?'h'+x.hand:(x.role==='n'?'':x.role)}">${names[x.p%12]}</span>`).join('');
-  const lm=$('lab').value;const kl=lm==='int'?ivls(ce):names;
+  const lm=$('lab').value;const kl=lm==='int'?ivls(ce):lm==='none'?Array(12).fill(''):names;
   const iv2=$('lab').value==='both'?ivls(ce):null;
   if(hideNotes)draw([],kl,pos,iv2);else draw(pos,kl,null,iv2);
 }
@@ -534,12 +607,27 @@ const PROG={
 };
 function isProg(k){return k===L251||!!PROG[k];}
 function progTag(){const k=$('list').value;return k===L251?'251':PROG[k].t;}
-function chordsAny(t){const k=$('list').value;if(k===L251)return chords251(t);return PROG[k].ch.map(([sem,suf,lab,deg])=>[noteName(t,sem,deg),suf,lab]);}
+function chordsAny(t){const k=$('list').value;if(k===L251)return chords251(t);return PROG[k].ch.map(([sem,suf,lab,deg])=>[noteName(t,sem,deg),...forma(suf,lab,sem)]);}
+// cada acorde da progressão em tríade ou tétrade, com o grau escrito de acordo
+const PARA_TRI={'maj7':['',''],'7':['',''],'m7':['m',''],'m6':['m',''],'m7b5':['dim','°'],'dim7':['dim','°']};
+function forma(suf,lab,sem){
+  if($('pac').value==='tri'){
+    const x=PARA_TRI[suf];return x?[x[0],lab.replace(/(maj7|ø7|°7|m6|7)$/,'')+x[1]]:[suf,lab];
+  }
+  if(suf==='m')return ['m7',lab+'7'];
+  if(suf==='')return sem===7?['7',lab+'7']:['maj7',lab+'maj7'];   // só o V ganha a sétima menor
+  return [suf,lab];
+}
+// o que combina com a lista: jazz e as que têm sétima no nome (7 ou ø) em tétrades; as outras, em tríades
+function pacPadrao(){
+  const o=$('list').selectedOptions[0];
+  if(isProg(o.value))$('pac').value=o.parentElement.label==='Jazz'||/7|ø/.test(o.text)?'tet':'tri';
+}
 function chords251(t){
   const S=SCALES[$('t251').value];
   return [1,4,0].map(i=>{
     const iv=k=>(S[(i+k)%7]-S[i]+12)%12;
-    const suf=TET[[iv(2),iv(4),iv(6)].join()];
+    const suf=$('pac').value==='tri'?TRI[[iv(2),iv(4)].join()]:TET[[iv(2),iv(4),iv(6)].join()];
     return [i===0?t:noteName(t,S[i],i),suf,degLabel(i,suf)];
   });
 }
@@ -583,8 +671,9 @@ function fitHist(){
 }
 function histItem(x,i){
   const c=parse(x),nm=spell(c);
-  const notes=(i===gI&&hideNotes)?'':(gVoc[i]||positions(c)).map(p=>nm[p.p%12]).join(' ');
-  return '<li data-i='+i+' tabindex=0 role=button'+(i===gI?' class=cur':'')+'>'+(gTm[i]!==undefined?'<i class=tm>'+fmt(gTm[i])+' s</i>':'')+(gOk[i]?'<i class="mk ok" title="Acertou no teclado">✓</i>':gTry[i]?'<i class="mk bad" title="Tentou e não acertou">✗</i>':'')+(degAt(i,x)?'<em>'+degAt(i,x)+'</em>':'')+'<b>'+disp(c.poli?c.label:x)+'</b><span>'+notes+'</span></li>';
+  const pend=i===gI&&(gPeek<0?hideNotes:!gRev);   // ainda não respondido na Avaliação
+  const notes=pend?'':(gVoc[i]||positions(c)).map(p=>nm[p.p%12]).join(' ');
+  return '<li data-i='+i+' tabindex=0 role=button'+(i===(gPeek<0?gI:gPeek)?' class=cur':'')+'>'+(gTm[i]!==undefined?'<i class=tm>'+fmt(gTm[i])+' s</i>':'')+(gOk[i]?'<i class="mk ok" title="Acertou no teclado">✓</i>':gTry[i]||(gUsed&&gDone[i])?'<i class="mk bad" title="Tentou e não acertou">✗</i>':'')+(degAt(i,x)?'<em>'+degAt(i,x)+'</em>':'')+'<b>'+disp(c.poli?(pend?polyResult(c):c.label):x)+'</b><span>'+notes+'</span></li>';
 }
 function renderHist(){
   const n=gShown+1;
@@ -603,8 +692,9 @@ function renderHist(){
   const sc=$('hist').scrollTop;$('hist').innerHTML=html;$('hist').scrollTop=sc;
   fitHist();
 }
-function reveal(){if(!hideNotes)return;hideNotes=false;update();renderHist();}
-const CTRL=['start','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','vx','bpm','tpol','ton251','bpmn'];
+// redesenha o acorde atual mantendo o voicing ou o encadeamento em uso
+function refresh(){forcePos=gVoc[gPeek<0?gI:gPeek]||null;update();forcePos=null;}
+const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','vx','bpm','tpol','ton251','bpmn','pac'];
 function setRun(on){
   gRun=on;
   ['stop','pause','prev','next','nxl','nxr'].forEach(k=>$(k).disabled=!on);
@@ -613,24 +703,27 @@ function setRun(on){
 function resetBar(){const b=$('bar');b.style.transition='none';b.style.width='0';}
 function stopGame(msg){
   if(ac)stRelease(ac,ac.currentTime);
+  volta();
   clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);gT=null;clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);gPaused=false;$('pause').textContent='Pausar';
-  if(hideNotes){hideNotes=false;update();renderHist();}
+  gRev=false;
+  if(hideNotes){hideNotes=false;refresh();renderHist();}
   resetBar();setRun(false);
   if(msg)$('prog').innerHTML=msg;
 }
 function step(){
-  if(gI>=gQ.length){stopGame('Fim! Todos os '+gQ.length+' acordes da lista <b>“'+$('list').selectedOptions[0].text+'”</b> foram exibidos.'+okTxt()+avgTxt());return;}
-  midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=$('lab').value==='none';gPaused=false;$('pause').textContent='Pausar';gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
+  gVer=false;gPeek=-1;
+  if(gI>=gQ.length){endRun(isEval()?'Fim da avaliação.':'Fim! Todos os '+gQ.length+' acordes da lista <b>“'+$('list').selectedOptions[0].text+'”</b> foram exibidos.',true);return;}
+  midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=isEval();gRev=false;if(isEval()){gDone[gI]=gOk[gI]=gTry[gI]=gHint[gI]=false;gTm[gI]=undefined;}gPaused=false;$('pause').textContent='Pausar';gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
   if(($('enc').checked||$('vx').value)&&$('list').value!=='Poli'){
     if(!gVoc[gI]){if($('vx').value){gVoc[gI]=vpos(gQ[gI],$('vx').value);}else{const v=voice(gQ[gI],gI>0?gVoc[gI-1]:null);gVoc[gI]=v.pos;gQ[gI]=v.name;}}
     forcePos=gVoc[gI];
   }
   curIdx=gI;chordStr=gQ[gI];update();forcePos=null;
-  if($('snd').checked){const d=sndDelay();if(d<=0)play();else{gSndOn=true;gS=setTimeout(fireSound,d*1000);}}
+  if($('snd').checked&&!isEval()){const d=sndDelay();if(d<=0)play();else{gSndOn=true;gS=setTimeout(fireSound,d*1000);}}
   $('prog').textContent='Acorde '+(gI+1)+' de '+gQ.length;
   gShown=Math.max(gShown,gI);renderHist();
-  if(hideNotes)gR=setTimeout(reveal,gSecs*670);
-  resetBar();void $('bar').offsetWidth;
+  resetBar();if(espera())return;
+  void $('bar').offsetWidth;
   const b=$('bar');b.style.transition='width '+gSecs+'s linear';b.style.width='100%';
   gT=setTimeout(advance,Math.max(0,gTgt-Date.now()));
 }
@@ -654,20 +747,22 @@ $('start').addEventListener('click',()=>{
   gQ=[];for(let k=0;k<reps;k++)gQ=gQ.concat(one());gDegArr=dAcc;gStarts=dStarts;
   kbN=21;
   if($('vx').value&&$('list').value==='Poli'){$('prog').textContent='Poliacordes não usam Voicing: escolha "Fechado (padrão)".';return;}
-  if($('vx').value&&gQ.some(x=>!vpos(x,$('vx').value))){$('prog').textContent='Esse voicing precisa de acordes com sétima, terça e quinta. Use 7M, m7, 7, m7b5, Jazz, 251 ou Campo (tétrades).';return;}
-  {const pa=avgOf(gTm);if(pa!==null)gPrevAvg=pa;}gTm=[];gOk=[];gTry=[];gI=0;gShown=-1;gVoc=[];renderHist();
+  if($('vx').value&&gQ.some(x=>!vpos(x,$('vx').value))){$('prog').textContent='Esse voicing precisa de acordes com sétima, terça e quinta. Use 7M, m7, 7, m7b5, Jazz, progressões ou Campo Harmônico em Tétrades.';return;}
+  {const pa=avgOf(gTm);if(pa!==null)gPrevAvg=pa;}gTm=[];gOk=[];gTry=[];gDone=[];gHint=[];gUsed=false;$('resBox').hidden=true;gI=0;gShown=-1;gVoc=[];renderHist();
   if(!gQ.length){$('prog').textContent='Nenhum acorde nessa combinação. Ajuste as caixas e tente de novo.';return;}
-  setRun(true);step();
+  runCfg=exercicio();setRun(true);step();
 });
-$('stop').addEventListener('click',()=>stopGame('Treino interrompido.'+okTxt()+avgTxt()));
+$('stop').addEventListener('click',()=>endRun(isEval()?'Avaliação interrompida.':'Treino interrompido.',false));
 $('pause').addEventListener('click',pause);
 $('enc').addEventListener('change',()=>{['cf','c3','c5','c7'].forEach(k=>{$(k).closest('label').style.opacity=$('enc').checked?0.4:1;});});
-$('lab').addEventListener('change',update);
+$('lab').addEventListener('change',refresh);
 $('vx').addEventListener('change',()=>{const v=!!$('vx').value,dr=DROPS.includes($('vx').value);['cf','c3','c5','c7'].forEach(k=>{$(k).closest('label').style.opacity=(v&&!dr)?0.4:1;});$('enc').closest('label').style.opacity=v?0.4:1;kbN=21;update();});
 // clicar num acorde do quadro "Já exibidos" mostra esse acorde no teclado
 function pick(e){
   const li=e.target.closest('[data-i]');if(!li)return;
   const i=+li.dataset.i;
+  if(isEval()){consulta(i);return;}
+  gVer=true;
   if(gRun){const was=gPaused;clearTimeout(gT);gI=i;step();if(was)pause();return;}
   clearTimeout(gR);hideNotes=false;gI=i;curIdx=i;chordStr=gQ[i];forcePos=gVoc[i]||null;update();forcePos=null;renderHist();
   if($('snd').checked)play();
@@ -680,7 +775,7 @@ function disp(t){return String(t).replace(/dim7/g,'°7').replace(/dim(?![a-z])/g
 function fmt(v){return v.toFixed(1).replace('.',',');}
 function avgOf(a){const v=a.filter(x=>x!==undefined);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null;}
 function avgTxt(){const m=avgOf(gTm);return m===null?'':' Média geral: <b>'+fmt(m)+' s</b> por acorde.';}
-function recTime(i){if(!gRun||curHit)return;const pz=gPaused?Date.now()-gPauseAt:0,t=(Date.now()-gShowAt-gPausedMs-pz)/1000;if(t>=0&&t<3600)gTm[i]=t;renderHist();}
+function recTime(i){if(!gRun||curHit||isEval())return;const pz=gPaused?Date.now()-gPauseAt:0,t=(Date.now()-gShowAt-gPausedMs-pz)/1000;if(t>=0&&t<3600)gTm[i]=t;renderHist();}
 function renderAvg(){
   const v=gTm.filter(x=>x!==undefined),e=$('avg');
   if(!v.length){e.innerHTML=gPrevAvg!==null?'<span class="sm">Treino anterior: média '+fmt(gPrevAvg)+' s</span>':'';return;}
@@ -694,7 +789,7 @@ function renderAvg(){
   e.innerHTML=h;
 }
 // atraso do som: o acorde aparece primeiro e o som sai depois, para dar tempo de montar
-function sndDelay(){return Math.max(0,Math.min(parseFloat($('dly').value)||0,gSecs-0.5));}
+function sndDelay(){const d=Math.max(0,parseFloat($('dly').value)||0);return espera()?d:Math.max(0,Math.min(d,gSecs-0.5));}
 function fireSound(){gSndOn=false;play();}
 // intervalo antes do próximo 251 (só na lista 251)
 function gapMs(){if(!isProg($('list').value))return 0;const g=Math.min(60,Math.max(0,parseFloat($('gap251').value)||0))*1000,iv=60000/Math.min(200,Math.max(5,Number($('bpm').value)));return Math.round(g/iv)*iv;}
@@ -708,7 +803,8 @@ function startRest(){
   gT=setTimeout(advance,gDur);
 }
 function advance(){
-  clearTimeout(mAdv);midiFlush();
+  const was=gRev;clearTimeout(mAdv);midiFlush();
+  if(isEval()&&!was&&!gResting){if(!gRev)endAnswer();return;}
   if(!gResting)recTime(gI);
   if(!gResting&&gStarts.has(gI+1)&&gapMs()>0){startRest();return;}
   gResting=false;clearInterval(gTick);gI++;step();
@@ -722,22 +818,25 @@ function pause(){
     b.style.transition='none';b.style.width=getComputedStyle(b).width;
     $('pause').textContent='Continuar';
   }else{
-    gPaused=false;
+    volta();gPaused=false;
     gPausedMs+=Date.now()-gPauseAt;const rem=Math.max(0,gDur-gEl);
     gStart=Date.now()-gEl;
-    void b.offsetWidth;b.style.transition='width '+rem/1000+'s linear';b.style.width='100%';
-    gT=setTimeout(advance,rem);if(gSndOn)gS=setTimeout(fireSound,Math.max(0,sndDelay()*1000-gEl));
-    if(hideNotes)gR=setTimeout(reveal,Math.max(0,gDur*0.67-gEl));
+    if(espera()&&!gResting)resetBar();
+    else{void b.offsetWidth;b.style.transition='width '+rem/1000+'s linear';b.style.width='100%';gT=setTimeout(advance,rem);}
+    if(gSndOn)gS=setTimeout(fireSound,Math.max(0,sndDelay()*1000-gEl));
     $('pause').textContent='Pausar';
-    if(curHit&&!gResting)autoAdv();
+    if(curHit&&!gResting&&!isEval())autoAdv();
   }
 }
-function go(d){if(!gRun)return;const was=gPaused;clearTimeout(gT);midiFlush();if(d>0&&!gResting)recTime(gI);gI=Math.max(0,gI+d);step();if(was)pause();}
+function go(d){if(!gRun)return;const was=gPaused;clearTimeout(gT);
+  if(isEval()&&d>0&&!gRev&&!gResting){midiFlush();if(!gRev){if(was)pause();endAnswer();if(was)pause();}return;}
+  midiFlush();if(d>0&&!gResting)recTime(gI);gI=Math.max(0,gI+d);step();if(was)pause();}
 $('prev').addEventListener('click',()=>go(-1));
 ['next','nxl','nxr'].forEach(k=>$(k).addEventListener('click',()=>go(1)));
 document.addEventListener('keydown',e=>{if(!gRun)return;if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}else if(e.key==='ArrowRight'){e.preventDefault();go(1);}});
 window.addEventListener('resize',fitHist);
-window.addEventListener('resize',()=>{if(lastD)draw(...lastD);});
+// o espaço do teclado muda com a tela e com as opções abertas
+let kbW=0;new ResizeObserver(()=>{if(lastD)draw(...lastD);const w=$('kbw').clientWidth;if(w!==kbW){kbW=w;kbScroll();}}).observe($('kbw'));
 function kbScroll(){const wr=$('kbw'),oc=+$('oct').value||3;wr.scrollLeft=(+$('octs').value-1)*wr.clientWidth/oc;}
 function kbApply(){if(lastD)draw(...lastD);kbScroll();}
 $('oct').addEventListener('change',kbApply);$('octs').addEventListener('change',kbApply);
@@ -748,11 +847,12 @@ $('bpmn').addEventListener('change',()=>{const v=Math.min(200,Math.max(5,Number(
 new MutationObserver(()=>{const p=$('prog');p.classList.toggle('perr',/^(Nenhum acorde|Esse voicing|Poliacordes n)/.test(p.textContent));}).observe($('prog'),{childList:true,characterData:true,subtree:true});
 const DL={Drop2:'d2',Drop3:'d3',Drop24:'d24'};let lastDL=false;
 function syncDrop(){const dl=DL[$('list').value];if(dl){$('vx').value=dl;lastDL=true;}else if(lastDL){$('vx').value='';lastDL=false;}$('vx').dispatchEvent(new Event('change'));}
-$('list').addEventListener('change',()=>{syncList();syncDrop();});
+$('list').addEventListener('change',()=>{pacPadrao();syncList();syncDrop();});
 // configurações guardadas no navegador (voltam como foram deixadas)
-const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','cf','c3','c5','c7','bpm','oct','octs','adv'];
+const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','cf','c3','c5','c7','bpm','oct','octs','adv','modo','pac'];
 function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value;});localStorage.setItem('kca-cfg',JSON.stringify(o));}catch(e){}}
-function cfgLoad(){try{const o=JSON.parse(localStorage.getItem('kca-cfg')||'null');if(!o)return;CFG.forEach(k=>{if(!(k in o))return;const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!o[k];else if(e.tagName==='SELECT'){if([...e.options].some(op=>op.value===String(o[k])))e.value=o[k];}else e.value=o[k];});}catch(e){}}
+let pacNovo=false;
+function cfgLoad(){try{const o=JSON.parse(localStorage.getItem('kca-cfg')||'null');if(!o)return;pacNovo=!('pac' in o);CFG.forEach(k=>{if(!(k in o))return;const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!o[k];else if(e.tagName==='SELECT'){if([...e.options].some(op=>op.value===String(o[k])))e.value=o[k];}else e.value=o[k];});}catch(e){}}
 const DEF={};CFG.forEach(k=>{const e=$(k);DEF[k]=e.type==='checkbox'?e.checked:e.value;});
 function cfgReset(){
   if(gRun)stopGame('');
@@ -761,7 +861,7 @@ function cfgReset(){
   $('bpmn').value=Math.max(5,Number($('bpm').value));
   lastDL=!!DL[$('list').value];
   $('enc').dispatchEvent(new Event('change'));$('vx').dispatchEvent(new Event('change'));
-  syncList();update();kbScroll();
+  syncList();syncModo();update();kbScroll();
   $('prog').textContent='Configura\u00e7\u00f5es restauradas para o padr\u00e3o.';
 }
 (function(){const b=$('rst');let t=null;const off=()=>{t=null;b.textContent='Restaurar padr\u00f5es';b.classList.remove('arm');};b.addEventListener('click',()=>{if(t){clearTimeout(t);off();cfgReset();}else{b.textContent='Confirmar?';b.classList.add('arm');t=setTimeout(off,3500);}});})();
@@ -798,7 +898,17 @@ function noRoot(a){
   return a.slice(k);
 }
 const sorted=a=>uniq(a).sort((x,y)=>x-y);
-const matches=a=>{a=sorted(a);return matchCore(a)||matchCore(noRoot(a));};
+const matches1=a=>matchCore(a)||matchCore(noRoot(a));
+function matches(a){
+  a=sorted(a);
+  if(matches1(a))return true;
+  if(!isEval()||!curC.poli)return false;
+  // Avaliação: só o nome aparece, e alguns nomes têm mais de uma montagem em duas mãos. Vale qualquer uma delas
+  const c0=curC,p0=cur,nm=polyResult(c0);
+  try{
+    return Object.keys(POLI).some(t=>{curC=parse(c0.poli.rn+'|'+t);cur=polyPos(curC);return polyResult(curC)===nm&&matches1(a);});
+  }finally{curC=c0;cur=p0;}
+}
 // as notas que acabaram de chegar, sozinhas ou junto com as que continuam seguras (mão que entrou antes, nota comum com o acorde anterior)
 const withHeld=since=>M.att.concat([...M.held].filter(([,t])=>t>=since).map(([n])=>n));   // seguras desde que o acorde apareceu, ou todas (0)
 function played(){
@@ -832,17 +942,26 @@ function feed(c,t){const e=$('mfb');e.className='mfb '+c;e.textContent=t;}
 function redraw(){if(lastD)draw(...lastD);}
 function setMarks(a,f){M.marks.clear();M.held.forEach((_,n)=>M.marks.set(n,'held'));a.forEach(n=>M.marks.set(n,f(n)));}
 function okTxt(){const n=gOk.filter(Boolean).length;return n||gTry.some(Boolean)?' Acertos no teclado: <b>'+n+' de '+(gShown+1)+'</b>.':'';}
+// o teclado conectou ou caiu no meio do Estudo: passa a esperar o acerto ou volta a trocar por tempo
+function retoma(){
+  if(!gRun||isEval()||gResting)return;
+  clearTimeout(gT);resetBar();if(espera())return;
+  gDur=gSecs*1000;gStart=Date.now();gEl=0;if(gPaused)return;
+  const b=$('bar');void b.offsetWidth;b.style.transition='width '+gSecs+'s linear';b.style.width='100%';
+  gT=setTimeout(advance,gDur);
+}
+$('adv').addEventListener('change',()=>{if(gRun&&curHit&&!gPaused&&!gResting&&!isEval())autoAdv();else clearTimeout(mAdv);});
 function autoAdv(){
   clearTimeout(mAdv);if(!$('adv').checked)return;
   mAdv=setTimeout(()=>{if(!gRun||gPaused||gResting)return;clearTimeout(gT);clearTimeout(gR);clearTimeout(gS);gSndOn=false;advance();},450);
 }
 function hit(a){
   setMarks(a,()=>'ok');
-  feed('ok','Certo! '+disp(curC.poli?polyResult(curC):curC.label));
+  feed('ok','Certo! '+disp(curC.poli?polyResult(curC):curC.label)+(espera()&&!gPaused&&!$('adv').checked?'. Toque em Próximo para seguir.':''));
   if(gRun&&!gPaused&&!gResting){
     curHit=true;gOk[gI]=true;gTm[gI]=Math.max(0,(M.lastOn-gShowAt-gPausedMs)/1000);
-    clearTimeout(gR);
-    if(hideNotes)reveal();else{redraw();renderHist();}
+    if(isEval()){endAnswer();return;}
+    redraw();renderHist();
     autoAdv();
   }else redraw();
 }
@@ -850,7 +969,8 @@ function judge(){
   const att=M.att;if(!att.length)return;
   const ok=played(),carry=M.carry,all=sorted(withHeld(0)),now=sorted(withHeld(gShowAt-400));
   M.att=[];M.carry=false;
-  if(!cur||!curC||gResting||(gRun&&curHit))return;
+  if(curHit&&ok&&espera()&&!gResting){setMarks(ok,()=>'ok');redraw();return;}   // repetiu o acorde já certo
+  if(!cur||!curC||gResting||(gRun&&(curHit||gRev))||(isEval()&&gPaused))return;
   if(ok){hit(ok);return;}
   if(carry)return;                          // começou antes da troca do acorde: não conta como erro no novo
   const T=cur.map(x=>x.p%12),a=noRoot(all).every(n=>T.includes(mpc(n)))?all:now;
@@ -863,7 +983,7 @@ function judge(){
 }
 // o tempo acabou com o acorde ainda chegando: se já está certo, vale para o acorde que está saindo
 function midiFlush(){
-  if(!M.att.length||!cur||gResting||curHit||gPaused)return;
+  if(!M.att.length||!cur||gResting||curHit||gRev||gPaused)return;
   const ok=played();if(!ok)return;
   clearTimeout(M.timer);M.att=[];hit(ok);clearTimeout(mAdv);
 }
@@ -887,6 +1007,43 @@ function onMidi(e){
   clearTimeout(M.timer);
   M.timer=setTimeout(judge,cur&&curC&&played()?120:350);
 }
+// ---------- Avaliação ----------
+// fim do tempo, acerto ou Avançar: mostra a formação por um instante e segue
+function endAnswer(){
+  gRev=true;gDone[gI]=true;gUsed=gUsed||M.ok;
+  clearTimeout(gT);clearTimeout(gS);
+  if(!curHit){setMarks([],()=>'held');feed('bad',M.ok?'Não foi dessa vez. Veja a formação.':'');}
+  hideNotes=false;refresh();renderHist();resetBar();
+  if($('snd').checked)play();
+  gDur=curHit?1200:2500;gStart=Date.now();gT=setTimeout(advance,gDur);
+}
+// tocar em um acorde já respondido: pausa a avaliação e mostra esse acorde com o quadro da fórmula
+function consulta(i){
+  if(i===gI&&!gRev){if(gPeek>=0)volta();return;}
+  if(!gPaused)pause();
+  gPeek=i;gVer=true;hideNotes=false;curIdx=i;chordStr=gQ[i];refresh();renderHist();
+  $('prog').textContent='Avaliação pausada. Toque em Continuar para voltar.';
+  if($('snd').checked)play();
+}
+// volta ao acorde que estava sendo pedido
+function volta(){
+  if(gPeek<0)return;
+  if(ac)stRelease(ac,ac.currentTime);
+  gPeek=-1;gVer=false;hideNotes=isEval()&&!gRev;curIdx=gI;chordStr=gQ[gI];refresh();renderHist();
+  $('prog').textContent='Acorde '+(gI+1)+' de '+gQ.length;
+}
+function syncModo(){
+  const v=$('modo').value==='aval';
+  document.body.classList.toggle('aval',v);
+  $('dly').closest('label').style.opacity=v?0.4:1;   // na Avaliação, o som sai junto com a resposta
+}
+$('modo').addEventListener('change',()=>{
+  syncModo();gVer=false;refresh();
+  const t=Math.max(1,parseInt($('secs').value)||1)*60/Math.max(5,Number($('bpm').value));
+  $('prog').textContent=$('modo').value==='aval'?'Avaliação: '+fmt(t)+' s por acorde. Ajuste em Batidas e BPM.':M.ok?'Estudo: o acorde espera até você acertar.':'Estudo: conecte o teclado MIDI para o acorde esperar o seu acerto.';
+});
+$('how').addEventListener('click',e=>{if(!e.target.closest('.dica')||!hideNotes)return;gHint[gI]=true;refresh();});
+$('resClose').addEventListener('click',()=>{$('resBox').hidden=true;});
 // por estado: texto curto do botão, título e explicação do quadro
 // iPhone e iPad: todos os navegadores usam o motor da Apple, que não tem Web MIDI (o iPad se apresenta como Mac, mas com tela de toque)
 const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -909,7 +1066,7 @@ function updateMidiUI(){
   if(document.body.classList.contains('midi')!==M.ok){
     document.body.classList.toggle('midi',M.ok);
     if(M.ok)feed('',gRun?'Toque o acorde no teclado.':'Teclado conectado. Toque em Start para treinar.');
-    kbApply();
+    kbApply();retoma();
   }
 }
 // diagnóstico: conta tudo o que chega do teclado
@@ -987,14 +1144,208 @@ if(navigator.permissions&&navigator.requestMIDIAccess){
   navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')connectMidi();}).catch(()=>{});
 }
 
-cfgLoad();
+/* ---------- Alunos ----------
+   Cadastro só deste aplicativo. Os outros dois ficam no mesmo endereço, por isso a chave leva o nome deste.
+   Lista salva: {lista:[{id,nome}],atual:id}. O id vazio é o aluno padrão, que sempre existe. */
+const ALUNOS_KEY='keyChordAcademy.alunos';
+let alunos=[],aluno='';
+function loadAlunos(){   // devolve o último aluno escolhido
+  let d;try{d=JSON.parse(localStorage.getItem(ALUNOS_KEY));}catch(err){}
+  alunos=d&&Array.isArray(d.lista)?d.lista.filter(a=>a&&typeof a.id==='string'&&a.id&&typeof a.nome==='string'):[];
+  return d&&alunos.some(a=>a.id===d.atual)?d.atual:'';
+}
+function saveAlunos(){try{localStorage.setItem(ALUNOS_KEY,JSON.stringify({lista:alunos,atual:aluno}));return true;}catch(err){return false;}}
+const alunoNome=()=>(alunos.find(a=>a.id===aluno)||{nome:'Aluno padrão'}).nome;
+function renderAlunos(){
+  const s=$('selAluno'),opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};
+  s.replaceChildren(opt('','Aluno padrão'),...alunos.map(a=>opt(a.id,a.nome)),opt('+','Adicionar aluno…'));
+  if(aluno)s.append(opt('-','Remover '+alunoNome()+'…'));
+  s.value=aluno;
+}
+// troca de aluno: limpa o treino que está na tela, para não misturar com o do outro
+function setAluno(id){
+  if(gRun)stopGame('');
+  aluno=id;gTm=[];gPrevAvg=null;gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
+  $('resBox').hidden=true;gVer=false;renderAlunos();renderHist();update();
+  $('prog').textContent='Aluno: '+alunoNome()+'. Toque em Start para treinar.';
+}
+function openAluno(del){
+  const n=$('alName');
+  $('alunoDlg').dataset.del=del?aluno:'';
+  $('alTitle').textContent=del?'Remover '+alunoNome()+'?':'Adicionar aluno';
+  $('alText').textContent=del?'O aluno e os treinos dele no Key Chord Academy serão apagados deste aparelho. O Harmony Academy e o Key Scale Academy não mudam. Não dá para desfazer.':'O nome fica salvo só neste aparelho e vale só para o Key Chord Academy.';
+  n.hidden=del;n.value='';
+  $('alOk').textContent=del?'Remover':'Adicionar';$('alOk').classList.toggle('del',del);
+  $('alunoDlg').showModal();(del?$('alCancel'):n).focus();
+}
+function addAluno(nome){   // devolve o aviso de erro, se houver
+  nome=nome.trim().replace(/\s+/g,' ');
+  if(!nome)return 'Digite o nome do aluno.';
+  loadAlunos();
+  if(alunos.some(a=>a.nome.toLowerCase()===nome.toLowerCase()))return 'Já existe um aluno chamado '+nome+'.';
+  const id='a'+Date.now().toString(36);
+  alunos.push({id,nome});alunos.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  setAluno(id);
+  if(!saveAlunos())return 'O navegador não deixou salvar. O nome vale só até fechar a página.';
+}
+function removeAluno(id){
+  loadAlunos();alunos=alunos.filter(a=>a.id!==id);
+  loadTreinos();delete treinos.alunos[id];saveTreinos();
+  setAluno('');saveAlunos();
+}
+/* ---------- Treinos salvos, por aluno ----------
+   {v:1, alunos:{id:[{t,k,m,l,s,n,tot,fim,ok,pri,dic,ms}]}}
+   t data; k exercício (só se compara com a mesma k); m modo; l descrição; s limite de segundos por acorde (null: sem limite); ord ordem; cic ciclos;
+   n respondidos de tot; fim chegou ao fim; ok acertos; pri de primeira; dic com dica; ms tempo médio dos acertos, em s */
+const TREINOS_KEY='keyChordAcademy.treinos',MIN_SALVAR=4;
+let treinos={v:1,alunos:{}},runCfg=null,sumSel='';
+function loadTreinos(){
+  let d;try{d=JSON.parse(localStorage.getItem(TREINOS_KEY));if(d&&d.v===1&&d.alunos&&typeof d.alunos==='object')treinos=d;else if(!d)treinos={v:1,alunos:{}};}catch(err){}
+  return Array.isArray(treinos.alunos[aluno])?treinos.alunos[aluno]:(treinos.alunos[aluno]=[]);
+}
+function saveTreinos(){try{localStorage.setItem(TREINOS_KEY,JSON.stringify(treinos));return true;}catch(err){return false;}}
+const txt=id=>$(id).selectedOptions[0].text;
+// o exercício: modo, lista, tom, voicing, inversões e acidentes. Velocidade, ordem e ciclos ficam anotados, mas não separam
+function exercicio(){
+  const l=$('list').value,v=$('vx').value,k=[$('modo').value,l],d=[txt('list')],tom=()=>{k.push($('ton251').value);d.push($('ton251').value?'tom '+$('ton251').value:'todos os tons');};
+  if(l===L251){k.push($('t251').value);d.push(txt('t251'));}
+  if(isProg(l)){
+    tom();d.push(txt('pac'));
+    const orig=l===L251||PROG[l].ch.some(c=>/7|6/.test(c[1]))?'tet':'tri';   // sem marca na forma que a lista sempre teve, para seguir comparando com os treinos já salvos
+    if($('pac').value!==orig)k.push($('pac').value);
+  }
+  if(l===CAMPO){k.push($('esc').value,$('ton').value,$('tip').value);d.push($('ton').value+' '+txt('esc'),txt('tip'));}
+  if(l==='Poli'){k.push($('tpol').value);d.push(txt('tpol'));}
+  else{
+    k.push('v'+v);if(v&&DL[l]!==v)d.push(txt('vx'));
+    if($('enc').checked&&!v){k.push('enc');d.push('Encadeamento');}
+    else if(!v||DROPS.includes(v)){
+      const inv=[['cf','Root'],['c3','1ª inversão'],['c5','2ª inversão'],['c7','3ª inversão']].filter(([i])=>$(i).checked);
+      const c=inv.map(x=>x[0]).join('')||'cf';k.push(c);if(c!=='cf')d.push(inv.map(x=>x[1]).join(', '));
+    }
+  }
+  if(l!==CAMPO&&!(isProg(l)&&$('ton251').value)){
+    const b=$('cb').checked,s=$('cs').checked,r=$('cr').checked;
+    k.push('a'+(b?'b':'')+(s?'s':'')+(r?'r':''));
+    if(!(b&&s))d.push(b?'sem ♯':s?'sem ♭':'só naturais');if(r)d.push('com C♭, F♭, B♯ e E♯');
+  }
+  return {k:k.join('|'),m:$('modo').value,l:d.join(' · '),s:$('modo').value==='estudo'&&M.ok?null:gSecs,ord:txt('ord'),cic:+$('rep').value};
+}
+// o que foi respondido até agora; null se nada foi tocado no teclado
+function apura(fim){
+  const ev=isEval(),idx=gQ.map((_,i)=>i).filter(i=>ev?gDone[i]:i<=gShown&&(fim||gResting||i!==gShown||gOk[i]));
+  if(!idx.length||!(ev?gUsed:gOk.some(Boolean)||gTry.some(Boolean)))return null;
+  const ok=idx.filter(i=>gOk[i]),m=avgOf(ok.map(i=>gTm[i]));
+  const nm=x=>{const c=parse(x);return disp(c.poli?c.label:x);};
+  return {bad:uniq(idx.filter(i=>!gOk[i]).map(i=>nm(gQ[i]))),
+    r:{t:Date.now(),...runCfg,n:idx.length,tot:gQ.length,fim:!!fim,ok:ok.length,pri:ok.filter(i=>!gTry[i]).length,dic:idx.filter(i=>gHint[i]).length,ms:m===null?null:Math.round(m*100)/100}};
+}
+const pct=r=>Math.round(r.ok/r.n*100),seg=r=>r.ms===null?'–':fmt(r.ms)+' s',pl=(k,a,b)=>k+' '+(k===1?a:b);
+const dia=(t,h)=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return z(d.getDate())+'/'+z(d.getMonth()+1)+(h?' '+z(d.getHours())+':'+z(d.getMinutes()):'/'+d.getFullYear());};
+// diferença com seta e palavra; menos tempo é melhor
+function difPct(a,b){const d=pct(a)-pct(b);return d?'<span class="'+(d>0?'up">▲ ':'dn">▼ ')+pl(Math.abs(d),'ponto','pontos')+'</span>':'igual';}
+function difSeg(a,b){if(a.ms===null||b.ms===null)return '';const d=a.ms-b.ms;return Math.abs(d)<0.05?'igual':'<span class="'+(d<0?'up">▼ ':'dn">▲ ')+fmt(Math.abs(d))+' s mais '+(d<0?'rápido':'lento')+'</span>';}
+function endRun(msg,fim){
+  const ev=isEval(),a=apura(fim),semMidi=ev&&!gUsed&&gDone.some(Boolean);
+  stopGame(msg+(ev?'':okTxt()+avgTxt())+(semMidi?' Conecte o teclado MIDI para contar os acertos.':''));
+  if(!a)return;
+  const r=a.r,salva=fim||r.n>=MIN_SALVAR;let nota='',ant=null;
+  if(salva){
+    const h=loadTreinos();ant=h.filter(x=>x.k===r.k).pop()||null;h.push(r);sumSel=r.k;
+    nota=saveTreinos()?'Salvo para '+alunoNome()+'.':'O navegador não deixou salvar este resultado.';
+  }else if(ev)nota='Não foi salvo: responda pelo menos '+MIN_SALVAR+' acordes.';
+  else return;
+  $('resT').textContent=ev?'Resultado da avaliação':'Resultado do estudo';
+  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+', '+r.pri+' de primeira</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
+    +(ev?'<li>Dica usada em '+pl(r.dic,'acorde','acordes')+'</li>':'')+(r.ms===null?'':'<li>Tempo médio dos acertos: '+seg(r)+'</li>')+(a.bad.length?'<li>Para rever: <b>'+a.bad.join(', ')+'</b></li>':'')+'</ul>'
+    +(ant?'<p class="cmp">Em relação ao anterior ('+dia(ant.t)+', '+pct(ant)+'%): '+difPct(r,ant)+(difSeg(r,ant)?' e tempo '+difSeg(r,ant):'')+'.</p>':salva?'<p class="cmp">Primeiro treino salvo deste exercício.</p>':'')+'<p class="sm" id="resNota"></p>';
+  $('resNota').textContent=nota;
+  $('resBox').hidden=false;
+}
+/* ---------- Resumo ---------- */
+const MODOS={estudo:'Estudo',aval:'Avaliação'};
+// uma linha por medida, cada uma no seu gráfico. pts: [{t,v}], v null = sem acertos
+function grafico(box,titulo,pts,max,f){
+  const W=Math.max(240,box.clientWidth),H=132,L=40,R=52,T=12,B=22,n=pts.length;
+  const x=i=>L+(n>1?i*(W-L-R)/(n-1):0),y=v=>T+(1-v/max)*(H-T-B);
+  let s='',path='',pen=false,last=-1;
+  [0,max/2,max].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${f(v)}</text>`;});
+  pts.forEach((p,i)=>{if(p.v===null){pen=false;return;}path+=(pen?'L':'M')+x(i)+' '+y(p.v);pen=true;last=i;});
+  s+=`<path d="${path}" fill="none" stroke="var(--on)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(n<=40)pts.forEach((p,i)=>{if(p.v!==null)s+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="4" fill="var(--on)" stroke="var(--card)" stroke-width="2"/>`;});
+  if(last>=0)s+=`<text class="v" x="${x(last)+9}" y="${y(pts[last].v)+4}">${f(pts[last].v)}</text>`;
+  s+=`<text x="${L}" y="${H-5}">${dia(pts[0].t).slice(0,5)}</text><text x="${x(n-1)}" y="${H-5}" text-anchor="end">${dia(pts[n-1].t).slice(0,5)}</text><line class="mira" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>`;
+  box.innerHTML=`<h3>${titulo}</h3><svg width="${W}" height="${H}" role="img" aria-label="${titulo}: de ${pts[0].v===null?'sem acertos':f(pts[0].v)} a ${pts[n-1].v===null?'sem acertos':f(pts[n-1].v)} em ${n} treinos">${s}</svg><div class="dica-g" hidden></div>`;
+  const svg=box.querySelector('svg'),tip=box.querySelector('.dica-g'),mira=box.querySelector('.mira');
+  const ver=e=>{
+    const px=e.clientX-svg.getBoundingClientRect().left,i=Math.max(0,Math.min(n-1,Math.round((px-L)/((W-L-R)/Math.max(1,n-1)))));
+    mira.setAttribute('x1',x(i));mira.setAttribute('x2',x(i));mira.setAttribute('visibility','visible');
+    tip.textContent=dia(pts[i].t,1)+': '+(pts[i].v===null?'sem acertos':f(pts[i].v));tip.hidden=false;
+    tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px';
+  };
+  svg.addEventListener('pointermove',ver);svg.addEventListener('pointerdown',ver);
+  svg.addEventListener('pointerleave',()=>{tip.hidden=true;mira.setAttribute('visibility','hidden');});
+}
+const teto=m=>[1,2,4,6,10,20,40,60,100,200].find(v=>v>=m)||Math.ceil(m/100)*100;
+function renderResumo(){
+  const h=loadTreinos().slice().sort((a,b)=>a.t-b.t),by=new Map();
+  h.forEach(r=>{if(!by.has(r.k))by.set(r.k,[]);by.get(r.k).push(r);});
+  $('sumTitle').textContent='Resumo: '+alunoNome();
+  if(!h.length){$('sumBody').innerHTML='<p>Ainda não há treinos salvos. Conecte o teclado MIDI e faça um treino até o fim. Um treino interrompido também é salvo, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
+  if(!by.has(sumSel))sumSel=h[h.length-1].k;
+  const keys=[...by.keys()].sort((a,b)=>by.get(b).at(-1).t-by.get(a).at(-1).t);
+  const nome=k=>{const r=by.get(k).at(-1);return MODOS[r.m]+': '+r.l;};
+  const g=by.get(sumSel),u=g.at(-1),p=g.at(-2),z=g[0];
+  const cartao=(t,v,ls)=>'<div class="cart"><span>'+t+'</span><b>'+v+'</b>'+ls.map(x=>'<small>'+x+'</small>').join('')+'</div>';
+  const cmp=(f,d)=>p?['Anterior: '+f(p)+(d(u,p)?' ('+d(u,p)+')':'')].concat(g.length>2?['Primeiro: '+f(z)+(d(u,z)?' ('+d(u,z)+')':'')]:[]):['Primeiro treino'];
+  $('sumBody').innerHTML='<label class="selx">Exercício<select id="sumSel">'+keys.map(k=>'<option value="'+k+'">'+nome(k)+' ('+by.get(k).length+')</option>').join('')+'</select></label>'
+    +'<div class="carts">'+cartao('Acertos no último',pct(u)+'%',cmp(r=>pct(r)+'%',difPct))+cartao('Tempo médio no último',seg(u),cmp(seg,difSeg))+'</div>'
+    +(g.length>1?'<div class="graf" id="g1"></div><div class="graf" id="g2"></div>':'<p>Os gráficos de evolução aparecem a partir do segundo treino deste exercício.</p>')
+    +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>De primeira</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
+    +g.slice().reverse().map(r=>'<tr><td>'+dia(r.t,1)+(r.fim?'':' *')+'</td><td>'+r.ok+' de '+r.n+'</td><td>'+pct(r)+'%</td><td>'+r.pri+'</td><td>'+(r.m==='aval'?r.dic:'–')+'</td><td>'+seg(r)+'</td><td>'+(r.s?fmt(r.s)+' s':'sem limite')+'</td></tr>').join('')+'</tbody></table></div>'
+    +(g.some(r=>!r.fim)?'<p>* Interrompido antes do fim.</p>':'')
+    +(keys.length>1?'<h3>Todos os exercícios</h3><div class="tw"><table><thead><tr><th>Exercício</th><th>Treinos</th><th>Primeiro</th><th>Último</th><th>Tempo médio</th></tr></thead><tbody>'
+      +keys.map(k=>{const a=by.get(k);return '<tr><td><button type="button" class="lk" data-k="'+k+'">'+nome(k)+'</button></td><td>'+a.length+'</td><td>'+pct(a[0])+'%</td><td>'+pct(a.at(-1))+'%</td><td>'+seg(a.at(-1))+'</td></tr>';}).join('')+'</tbody></table></div>':'');
+  $('sumSel').value=sumSel;
+  if(g.length>1){
+    grafico($('g1'),'Percentual de acertos',g.map(r=>({t:r.t,v:pct(r)})),100,v=>Math.round(v)+'%');
+    const ts=g.map(r=>r.ms).filter(v=>v!==null);
+    if(ts.length)grafico($('g2'),'Tempo médio dos acertos (menos é melhor)',g.map(r=>({t:r.t,v:r.ms})),teto(Math.max(...ts)),v=>fmt(v)+' s');
+  }
+}
+function openResumo(){$('resBox').hidden=true;$('resumo').showModal();renderResumo();$('resumo').scrollTop=0;}
+$('sumBtn').addEventListener('click',openResumo);$('resSum').addEventListener('click',openResumo);
+$('sumClose').addEventListener('click',()=>$('resumo').close());
+$('sumBody').addEventListener('change',e=>{if(e.target.id==='sumSel'){sumSel=e.target.value;renderResumo();}});
+$('sumBody').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sumSel=b.dataset.k;renderResumo();$('resumo').scrollTop=0;}});
+window.addEventListener('resize',()=>{if($('resumo').open)renderResumo();});
+$('selAluno').addEventListener('change',e=>{
+  const v=e.target.value;
+  if(v==='+'||v==='-'){e.target.value=aluno;openAluno(v==='-');return;}
+  loadAlunos();setAluno(alunos.some(a=>a.id===v)?v:'');saveAlunos();
+});
+$('alCancel').addEventListener('click',()=>$('alunoDlg').close());
+$('alForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const del=$('alunoDlg').dataset.del,err=del?removeAluno(del):addAluno($('alName').value);
+  if(err){$('alText').textContent=err;$('alName').focus();return;}
+  $('alunoDlg').close();
+});
+// outra aba deste aplicativo mudou o cadastro ou os treinos
+window.addEventListener('storage',e=>{
+  if(e.key===ALUNOS_KEY){loadAlunos();if(aluno&&!alunos.some(a=>a.id===aluno))setAluno('');else renderAlunos();}
+  if((e.key===TREINOS_KEY||e.key===ALUNOS_KEY)&&$('resumo').open)renderResumo();
+});
+$('ver').textContent=VERSAO.split(', ')[1];
+aluno=loadAlunos();renderAlunos();
+cfgLoad();if(pacNovo)pacPadrao();   // configuração salva antes de existir a escolha
 $('bpmn').value=Math.max(5,Number($('bpm').value));
 lastDL=!!DL[$('list').value];
 $('enc').dispatchEvent(new Event('change'));
 $('vx').dispatchEvent(new Event('change'));
 CFG.forEach(k=>{$(k).addEventListener('change',cfgSave);$(k).addEventListener('input',cfgSave);});
 $('bpmn').addEventListener('change',cfgSave);$('start').addEventListener('click',cfgSave);
-syncList();
+syncList();syncModo();
 update();
 kbScroll();
 </script>
