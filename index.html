@@ -276,7 +276,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.6 · 27/12/2026';
+const VERSAO='Key Chord Academy, v1.8 · 27/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -298,7 +298,11 @@ function parse(s){
   if(m[4]){const bl=m[4][0],ba=m[4].slice(1);bassName=bl+ba;bass=(((BASE[bl]+[...ba].reduce((a,ch)=>a+(ch==='#'?1:-1),0))%12)+12)%12;}
   return {r,iv:q[0],desc:q[1],L,qk:m[3],bassName,flats:acc.includes('b')||L==='F',bass,label:L+acc+m[3]+(bassName?'/'+bassName:'')};
 }
-// posição 0 = Dó3; devolve as teclas do acorde (com baixo, se houver)
+// oitava de "Iniciar em": as posições dos acordes contam a partir dela. Vale no desenho e no som; a conferência aceita qualquer oitava
+// Piano de 88 teclas, de A0 (-27) a C8 (60), com o Dó central em C4. O acorde que passaria do C8 desce uma oitava
+const P0=-27,P1=60,oitava=()=>(+$('octs').value-3)*12;
+function encaixe(pos){let o=oitava();const m=Math.max(...pos.map(x=>x.p));while(m+o>P1)o-=12;return o;}
+// posição 0 = Dó da oitava inicial; devolve as teclas do acorde (com baixo, se houver)
 function positions(c){
   if(c.poli)return polyPos(c);
   const L=c.bass!==null?c.bass:c.r;
@@ -437,11 +441,12 @@ function vpos(name,key){
 }
 // teclado: 14 teclas brancas (Dó3 a Si4); com voicing usa 21 (Dó3 a Si5)
 function draw(pos,names,win,ivs){
-  const on={};pos.forEach(x=>on[x.p]=x.role);const hd={};pos.forEach(x=>{if(x.hand)hd[x.p]=x;});
+  const off=encaixe(pos),on={};pos.forEach(x=>on[x.p+off]=x.role);const hd={};pos.forEach(x=>{if(x.hand)hd[x.p+off]=x;});
   const w=(win&&win.length)?win:pos;
-  const st=-24;
-  const W=40,N=42,BW=24;const oc=+$('oct').value||3;$('kb').style.width=(100*N/(7*oc))+'%';
+  const st=P0;
+  const W=40,N=52,BW=24;const oc=+$('oct').value||3;$('kb').style.width=(100*N/(7*oc))+'%';
   const bw=$('kb').clientWidth||1,bh=$('kb').clientHeight||1,H=Math.max(72,Math.min(420,Math.round(N*W*bh/bw))),BH=Math.round(H*0.6);$('kb').setAttribute('viewBox','0 0 '+N*W+' '+H);lastD=[pos,names,win,ivs];
+  if(pos.length&&(oitava()-off)/12!==kbDesce){kbDesce=(oitava()-off)/12;kbScroll();}   // acorde que desceu: o teclado acompanha
   const MC={ok:'var(--ok)',bad:'var(--alert)',held:'var(--scl)'},mkc=p=>MC[M.marks.get(p+48)];
   const col=(r,p)=>mkc(p)?mkc(p):hd[p]?'var(--'+hd[p].hand.toLowerCase()+hd[p].finger+')':(r==='r'?'var(--root)':r==='b'?'var(--bass)':r==='s'?'var(--scl)':'var(--on)');
   let out='',blk='',wi=0;
@@ -461,7 +466,7 @@ function draw(pos,names,win,ivs){
   }
   $('kb').innerHTML=out+blk;
 }
-let cur=null,chordStr='Cmaj7',hideNotes=false,kbN=21,lastD=null;const LEG0=$('leg').innerHTML,LEGP='<span><i style="background:var(--l3)"></i>Mão esquerda (5 a 1)</span><span><i style="background:var(--r3)"></i>Mão direita (1 a 5)</span><span><i style="background:none;border:2px solid var(--root)"></i>Fundamental</span><span>número = dedo</span>';
+let cur=null,chordStr='Cmaj7',hideNotes=false,kbN=21,lastD=null,kbDesce=0;const LEG0=$('leg').innerHTML,LEGP='<span><i style="background:var(--l3)"></i>Mão esquerda (5 a 1)</span><span><i style="background:var(--r3)"></i>Mão direita (1 a 5)</span><span><i style="background:none;border:2px solid var(--root)"></i>Fundamental</span><span>número = dedo</span>';
 function update(){
   const c=parse(chordStr);
   if(!c){cur=null;curC=null;$('name').innerHTML='<span class="err">Cifra não reconhecida.</span>';$('notes').innerHTML='';draw([],SH);return;}
@@ -492,12 +497,13 @@ function stRelease(ctx,t){
   stGroups=[];
 }
 function stPlay(ctx,notes,mode,t0){
+  const off=encaixe(notes);
   const now=t0===undefined?ctx.currentTime+0.02:t0;
   const pl=notes.filter(x=>x.role!=='s'||mode==='arp').slice().sort((a,b)=>a.p-b.p);
   const grp=ctx.createGain();grp.connect(ctx.destination);
   stGroups.push(grp);if(stGroups.length>16)stGroups.shift();
   pl.forEach((x,i)=>{
-    const f=440*Math.pow(2,(48+x.p-69)/12);
+    const f=440*Math.pow(2,(48+x.p+off-69)/12);
     const g=ctx.createGain(),lp=ctx.createBiquadFilter();
     lp.type='lowpass';
     const s=now+(mode==='arp'?i*0.18:0),d=mode==='arp'?2.8:2.4;
@@ -522,24 +528,84 @@ function play(){
 
 // ---- treino ----
 let gT=null,gR=null,gQ=[],gI=0,gSecs=5,gRun=false,gShown=-1,gVoc=[],forcePos=null,gDeg={},gDegArr=[],gStarts=new Map(),curIdx=-1;
+// enarmônicos: o mesmo acorde (em qualquer inversão) escrito com outra fundamental, como C# e Db
+const raiz=x=>x.match(/^[A-G][#b]*/)[0];
+function enarm(a,b){
+  if(raiz(a)===raiz(b))return false;
+  const p=parse(a),q=parse(b);
+  return p.r===q.r&&p.qk===q.qk&&(!p.poli||p.poli.t===q.poli.t);
+}
+// aleatório sem enarmônicos seguidos, contando o último do ciclo anterior. Se não der, fica o sorteio com menos casos
+function sorteio(list,prev,ruim){
+  let best=null,min=Infinity;
+  for(let k=0;k<200&&min>0;k++){
+    const a=shuffle(list);let n=prev!==undefined&&ruim(prev,a[0])?1:0;
+    for(let i=1;i<a.length;i++)if(ruim(a[i-1],a[i]))n++;
+    if(n<min){min=n;best=a;}
+  }
+  return best||list;
+}
+// nas ordens fixas, os dois nomes da mesma nota ficam em voltas separadas: a ordem inteira com um nome, depois os nomes que faltaram.
+// Primeiro a nota natural; entre as alteradas, sustenidos, ou bemóis no ciclo das 4ªs
+const seguidos=(a,prev,ruim)=>a.reduce((n,x,i)=>{const p=i?a[i-1]:prev;return n+(p!==undefined&&ruim(p,x)?1:0);},0);
+// o que ainda sobrar (ciclo com ciclo, ou o fim de uma progressão com o começo da outra) muda de lugar o mínimo possível
+function conserta(a,prev,ruim){
+  for(let n=seguidos(a,prev,ruim),v=0;n>0&&v<60;v++){
+    const i=a.findIndex((x,k)=>{const p=k?a[k-1]:prev;return p!==undefined&&ruim(p,x);});let ok=null;
+    for(let d=1;d<a.length&&!ok;d++)for(const [de,para] of [[i,i+d],[i,i-d],[i-1,i-1+d],[i-1,i-1-d]]){
+      if(de<0||para<0||para>=a.length)continue;
+      const b=a.slice();b.splice(para,0,b.splice(de,1)[0]);
+      const m=seguidos(b,prev,ruim);if(m<n){ok=b;n=m;break;}
+    }
+    if(!ok)break;a=ok;
+  }
+  return a;
+}
+function voltas(list,bemol){
+  const by=new Map(),peso=n=>n.length===1?0:(n[1]==='b')===bemol?1:2;
+  list.forEach(x=>{const r=parse(x).r;if(!by.has(r))by.set(r,new Set());by.get(r).add(raiz(x));});
+  by.forEach((v,r)=>by.set(r,[...v].sort((a,b)=>peso(a)-peso(b))));
+  const out=[];list.forEach(x=>{const k=by.get(parse(x).r).indexOf(raiz(x));(out[k]=out[k]||[]).push(x);});
+  return out.filter(Boolean);
+}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 // aleatório, ciclo das quintas (C G D A...) ou das quartas (C F Bb Eb...)
-function arrange(list){
-  const r=arrange0(list);
+function arrange(list,prev,ruim){
+  ruim=ruim||enarm;
+  const c4=$('ord').value==='c4';let r=arrange0(list,prev,ruim,c4);
+  if($('ord').value==='side')for(let k=0;k<30&&seguidos(r,prev,ruim);k++)r=arrange0(list,prev,ruim,c4);   // tem sorteio: tenta outro caminho
+  if($('ord').value!=='rand'&&seguidos(r,prev,ruim)){
+    const q=arrange0(list,prev,ruim,!c4);
+    r=conserta(seguidos(q,prev,ruim)<seguidos(r,prev,ruim)?q:r,prev,ruim);
+  }
   if($('list').value!==CAMPO||!['c3','c4','c5'].includes($('ord').value))return r;
   // no campo harmônico os ciclos começam na tônica escolhida
   const tp=parse($('ton').value).r,i=r.findIndex(x=>parse(x).r===tp);
   return i>0?r.slice(i).concat(r.slice(0,i)):r;
 }
-function arrange0(list){
+function arrange0(list,prev,ruim,bemol){
   const o=$('ord').value;
-  if(o==='rand')return shuffle(list);
-  if(o==='side'){const by=new Map();list.forEach(x=>{const p=parse(x).r;if(!by.has(p))by.set(p,[]);by.get(p).push(x);});const left=new Set(by.keys());let cur=left.has(0)?0:[...left][0];const out=[];const J=[2,10,3,9,5,7];while(left.size){left.delete(cur);out.push(...by.get(cur));if(!left.size)break;const nx=shuffle(J).map(d=>(cur+d)%12).filter(p=>left.has(p));cur=nx.length?nx[0]:shuffle([...left])[0];}return out;}
+  if(o==='rand')return sorteio(list,prev,ruim);
+  if(o==='side'){
+    const J=[2,10,3,9,5,7],out=[];let cur=prev===undefined?null:parse(prev).r;
+    voltas(list,bemol).forEach(v=>{
+      const by=new Map();v.forEach(x=>{const p=parse(x).r;if(!by.has(p))by.set(p,[]);by.get(p).push(x);});
+      const left=new Set(by.keys());
+      while(left.size){
+        const nx=cur===null?[left.has(0)?0:[...left][0]]:shuffle(J).map(d=>(cur+d)%12).filter(p=>left.has(p));
+        const resto=shuffle([...left]);
+        cur=nx.length?nx[0]:resto.find(p=>p!==cur)??resto[0];
+        left.delete(cur);out.push(...by.get(cur));
+      }
+    });
+    return out;
+  }
   if($('list').value===CAMPO&&o==='def')return list;
-  if(o==='def'){const k0=x=>parse(x).r*3+(x[1]==='#'?1:x[1]==='b'?2:0);return list.map((x,j)=>[x,j]).sort((a,b)=>k0(a[0])-k0(b[0])||a[1]-b[1]).map(a=>a[0]);}
+  const porVolta=k=>voltas(list,bemol).flatMap(v=>v.map((x,j)=>[x,j]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(a=>a[0]));
+  if(o==='def')return porVolta(x=>parse(x).r);
   if(o==='c3'){const LS='CEGBDFA';const k3=x=>LS.indexOf(x[0])*3+(x[1]==='#'?1:x[1]==='b'?2:0);return list.map((x,j)=>[x,j]).sort((a,b)=>k3(a[0])-k3(b[0])||a[1]-b[1]).map(a=>a[0]);}
   const key=x=>{const i=(parse(x).r*7)%12;return o==='c5'?i:(12-i)%12;};
-  return list.map((x,j)=>[x,j]).sort((a,b)=>key(a[0])-key(b[0])||a[1]-b[1]).map(a=>a[0]);
+  return porVolta(key);
 }
 // encadeamento: escolhe a inversão/oitava com menor movimento em relação ao acorde anterior
 function voice(name,prev){
@@ -742,9 +808,13 @@ $('start').addEventListener('click',()=>{
   gDeg={};items.forEach(it=>{if(it[2])gDeg[it[0]+it[1]]=it[2];});
   const expand=its=>its.flatMap(([r,s])=>kinds.map(k=>{if(!k)return r+s;const b=bassNote(r,s,k);return b?r+s+'/'+b:null;}).filter(Boolean));
   const dAcc=[],dStarts=new Map();
-  const one=isProg($('list').value)?()=>{const out=[];arrange(roots.slice()).forEach(t=>{dStarts.set(dAcc.length,t);chordsAny(t).forEach(([r,s,l])=>expand([[r,s]]).forEach(x=>{out.push(x);dAcc.push(l);}));});return out;}:()=>arrange(expand(items));
+  let ultTom;
+  const one=isProg($('list').value)?prev=>{const out=[];const ch=new Map(roots.map(t=>[t,expand(chordsAny(t).map(c=>c.slice(0,2)))]));
+    // entre progressões, conta o tom e também o último acorde de uma com o primeiro da outra
+    const ruim=(a,b)=>enarm(a,b)||(ch.get(a).length>0&&ch.get(b).length>0&&enarm(ch.get(a).at(-1),ch.get(b)[0]));
+    ultTom=arrange(roots.slice(),ultTom,ruim);ultTom.forEach(t=>{dStarts.set(dAcc.length,t);chordsAny(t).forEach(([r,s,l])=>expand([[r,s]]).forEach(x=>{out.push(x);dAcc.push(l);}));});ultTom=ultTom.at(-1);return out;}:prev=>arrange(expand(items),prev);
   const reps=Math.min(20,Math.max(1,parseInt($('rep').value)||1));$('rep').value=reps;
-  gQ=[];for(let k=0;k<reps;k++)gQ=gQ.concat(one());gDegArr=dAcc;gStarts=dStarts;
+  gQ=[];for(let k=0;k<reps;k++)gQ=gQ.concat(one(gQ.at(-1)));gDegArr=dAcc;gStarts=dStarts;
   kbN=21;
   if($('vx').value&&$('list').value==='Poli'){$('prog').textContent='Poliacordes não usam Voicing: escolha "Fechado (padrão)".';return;}
   if($('vx').value&&gQ.some(x=>!vpos(x,$('vx').value))){$('prog').textContent='Esse voicing precisa de acordes com sétima, terça e quinta. Use 7M, m7, 7, m7b5, Jazz, progressões ou Campo Harmônico em Tétrades.';return;}
@@ -837,7 +907,7 @@ document.addEventListener('keydown',e=>{if(!gRun)return;if(e.key==='ArrowLeft'){
 window.addEventListener('resize',fitHist);
 // o espaço do teclado muda com a tela e com as opções abertas
 let kbW=0;new ResizeObserver(()=>{if(lastD)draw(...lastD);const w=$('kbw').clientWidth;if(w!==kbW){kbW=w;kbScroll();}}).observe($('kbw'));
-function kbScroll(){const wr=$('kbw'),oc=+$('oct').value||3;wr.scrollLeft=(+$('octs').value-1)*wr.clientWidth/oc;}
+function kbScroll(){const wr=$('kbw'),oc=+$('oct').value||3;wr.scrollLeft=(2+7*(+$('octs').value-kbDesce-1))*wr.clientWidth/(7*oc);}
 function kbApply(){if(lastD)draw(...lastD);kbScroll();}
 $('oct').addEventListener('change',kbApply);$('octs').addEventListener('change',kbApply);
 (function(){const wr=$('kbw');let d=null;wr.addEventListener('mousedown',e=>{d={x:e.clientX,s:wr.scrollLeft};wr.style.cursor='grabbing';});window.addEventListener('mousemove',e=>{if(d)wr.scrollLeft=d.s-(e.clientX-d.x);});window.addEventListener('mouseup',()=>{d=null;wr.style.cursor='';});})();
