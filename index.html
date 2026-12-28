@@ -315,7 +315,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.12 · 28/12/2026';
+const VERSAO='Key Chord Academy, v1.13 · 28/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1656,27 +1656,34 @@ function criaGravacoes(o){
   const prontos=new Map(); // conversões já feitas, para o segundo toque em Compartilhar ser imediato
   async function arquivo(x){
     const r=x.r,d=new Date(r.t);
-    const limpo=t=>t.replace(/♯/g,' sustenido').replace(/♭/g,' bemol').replace(/[\\/:*?"<>|#%\x00-\x1f]/g,' ').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'');
+    const limpo=t=>t.replace(/♯/g,' sustenido').replace(/♭/g,' bemol').replace(/[\\/:*?"<>|#%\x00-\x1f]/g,' ').replace(/\.{2,}/g,'.').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'');
     const n=limpo(r.nome||'')||limpo([o.nomeAluno(r.aluno),titulo(x),d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+'h'+z(d.getMinutes())].filter(Boolean).join(' - '));
-    if(/mp4/.test(r.mime))return new File([r.blob],n+'.m4a',{type:'audio/mp4'});
+    if(/mp4/.test(r.mime))return new File([r.blob],n+'.m4a',{type:'audio/x-m4a'}); // o Chrome recusa compartilhar audio/mp4
     if(!prontos.has(r.id))prontos.set(r.id,emWav(await new OfflineAudioContext(1,1,44100).decodeAudioData(await r.blob.arrayBuffer())));
     return new File([prontos.get(r.id)],n+'.wav',{type:'audio/wav'});
   }
+  function salva(f){const a=el('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+  const MAX=50*1048576; // limite do Chrome para compartilhar
   async function compartilha(x,it){
+    const novo=!/mp4/.test(x.r.mime)&&!prontos.has(x.r.id);let f;
+    if(novo)diz('Preparando o arquivo…',0,it);
+    try{f=await arquivo(x);}catch(e){diz('Não foi possível preparar o arquivo.',1,it);return;}
+    const baixei=m=>{salva(f);diz(m+' Baixei o arquivo na pasta Downloads: anexe-o na mensagem do WhatsApp ou do e-mail.',1,it);};
+    if(!navigator.canShare||!navigator.canShare({files:[f]})){baixei('Este navegador não compartilha arquivos de áudio.');return;}
+    if(f.size>MAX){baixei('A gravação passa de 50 MB, o limite do navegador para compartilhar.');return;}
     try{
-      const f=await arquivo(x);
-      if(!navigator.canShare||!navigator.canShare({files:[f]})){diz('Este navegador não compartilha arquivos de áudio. Use Baixar e anexe o arquivo na mensagem.',1,it);return;}
       await navigator.share({files:[f],title:f.name.replace(/\.\w+$/,''),text:[o.nomeAluno(x.r.aluno),x.r.nome,o.app+', '+quando(x.r.t),...(x.res.length?x.res.map(linha):[junta(x.tit,x.det)])].filter(Boolean).slice(0,14).join('\n')});
+      diz('');
     }catch(e){
-      if(e.name==='NotAllowedError')diz('O arquivo está pronto. Toque em Compartilhar de novo.',0,it); // a conversão demorou mais do que o navegador permite
-      else if(e.name!=='AbortError')diz('Não foi possível compartilhar. Use Baixar e anexe o arquivo na mensagem.',1,it);
+      if(e.name==='AbortError')diz(''); // a pessoa fechou a janela de envio
+      else if(e.name==='InvalidStateError')diz('A janela de compartilhar já está aberta.',1,it);
+      else if(novo&&e.name==='NotAllowedError')diz('O arquivo está pronto. Toque em Compartilhar de novo.',0,it); // a conversão demorou mais do que o navegador permite; no segundo toque não há conversão
+      else baixei('O navegador não deixou compartilhar ('+e.name+').');
     }
   }
   async function baixa(x,it){
-    try{
-      const f=await arquivo(x),a=el('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-      diz('O arquivo vai para a pasta Downloads.',0,it);
-    }catch(e){diz('Não foi possível preparar o arquivo.',1,it);}
+    try{salva(await arquivo(x));diz('O arquivo vai para a pasta Downloads.',0,it);}
+    catch(e){diz('Não foi possível preparar o arquivo.',1,it);}
   }
 
   /* quadro */
