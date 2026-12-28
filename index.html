@@ -315,7 +315,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.13 · 28/12/2026';
+const VERSAO='Key Chord Academy, v1.14 · 28/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1454,15 +1454,15 @@ aluno=loadAlunos();renderAlunos();
    "Começar a gravar" grava na hora, até o botão Gravar (que vira "Parar gravação") ser tocado. O MIDI traz só as notas: o som vem de uma entrada de áudio, o teclado pelo USB ou o microfone.
    Fica no IndexedDB do aplicativo: {v:2,id,aluno,t,dur (ms),mime,blob,nome,tit,det,res:[{tit,det,txt}],entrada}. nome vazio = automático.
    O que muda de um aplicativo para outro vem em "o":
-   app, db, loja, chaveEntrada, entradaAntiga; antesDe: os botões ficam à esquerda deste elemento; aluno(): id; nomeAluno(id): '' no aluno padrão;
+   app, db, loja, chaveEntrada; antesDe: os botões ficam à esquerda deste elemento; aluno(): id; nomeAluno(id): '' no aluno padrão;
    exercicio(): {tit,det} do que está escolhido; parcial(): resultado {tit,det,txt} do exercício ainda em andamento, ou null;
    antiga(r): {tit,det,res,dur,entrada} de uma gravação feita antes deste formato */
 function criaGravacoes(o){
   const OK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
   const NAO='Este navegador não grava áudio. Abra a página no Chrome, por um endereço https.';
   const TIPOS=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/webm'];
-  const g={on:false,ocupado:false,st:null,stId:'',cx:null,an:null,tique:null,pico:0,mr:null,cur:null,trava:null,dev:'',mem:[],vez:0,salvando:Promise.resolve()};
-  try{g.dev=localStorage.getItem(o.chaveEntrada)||o.entradaAntiga||'';}catch(e){}
+  const g={on:false,ocupado:false,st:null,stId:'',pedida:null,cx:null,an:null,tique:null,pico:0,mr:null,cur:null,trava:null,dev:'',devNome:'',mem:[],vez:0,salvando:Promise.resolve()};
+  try{const d=JSON.parse(localStorage.getItem(o.chaveEntrada));if(d&&d.id){g.dev=String(d.id);g.devNome=String(d.nome||'');}}catch(e){} // só o que a pessoa escolheu na lista
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
   const z=n=>String(n).padStart(2,'0');
   const relogio=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600);return (h?h+':':'')+z(Math.floor(s%3600/60))+':'+z(s%60);};
@@ -1538,13 +1538,13 @@ function criaGravacoes(o){
     clearInterval(g.tique);
     if(g.st)g.st.getTracks().forEach(t=>t.stop());
     if(g.cx)g.cx.close().catch(()=>{});
-    g.st=g.cx=g.an=null;g.stId='';q('nivel').style.width='0';
+    g.st=g.cx=g.an=g.pedida=null;g.stId='';q('nivel').style.width='0';
   }
   async function abreEntrada(id){ // sem os filtros de voz, que distorcem o som de um instrumento
-    if(g.st&&g.st.active&&g.stId===id)return;
+    if(g.st&&g.st.active&&g.pedida===id)return;
     fechaEntrada();
     const st=await navigator.mediaDevices.getUserMedia({audio:{...(id?{deviceId:{exact:id}}:{}),echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});
-    g.st=st;g.stId=id||st.getAudioTracks()[0].getSettings().deviceId||'';
+    g.st=st;g.pedida=id;g.stId=id||st.getAudioTracks()[0].getSettings().deviceId||'';
     st.getAudioTracks()[0].onended=()=>{ // cabo solto: guarda o que já foi gravado
       if(g.st!==st)return;
       if(g.on){g.cur.caiu=true;para();}else{fechaEntrada();diz('A entrada de áudio foi desconectada.',1);}
@@ -1567,25 +1567,33 @@ function criaGravacoes(o){
   async function entradas(){
     let l=[];try{l=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='communications');}catch(e){}
     ent.replaceChildren(...(l.length?l.map((d,i)=>new Option(d.label||'Entrada '+(i+1),d.deviceId)):[new Option('Toque em Testar para ver as entradas','')]));
-    if(g.dev&&l.length&&!l.some(d=>d.deviceId===g.dev))ent.add(new Option('Entrada escolhida antes (desconectada)',g.dev));
-    ent.value=g.dev;if(ent.selectedIndex<0)ent.selectedIndex=0;
+    if(g.dev&&l.length&&!l.some(d=>d.deviceId===g.dev)){const x=new Option((g.devNome||'Entrada escolhida antes')+' (desconectada)',g.dev);x.disabled=true;ent.add(x);}
+    ent.value=g.stId||alvo(l);if(ent.selectedIndex<0)ent.selectedIndex=0; // com a entrada aberta, mostra a que está em uso
     return l;
   }
-  function escolhe(id){g.dev=id;try{localStorage.setItem(o.chaveEntrada,id);}catch(e){}}
-  async function preparaEntrada(){
-    await abreEntrada(g.dev);
-    if(!g.dev){ // primeira vez: prefere o teclado, se ele aparecer como entrada
-      const u=(await entradas()).find(d=>/modx|yamaha|usb/i.test(d.label));
-      escolhe(u?u.deviceId:g.stId);
-      await abreEntrada(g.dev);
-    }
-    await entradas();
+  function escolhe(id,rotulo){g.dev=id;g.devNome=rotulo;try{localStorage.setItem(o.chaveEntrada,JSON.stringify({id,nome:rotulo}));}catch(e){}}
+  // qual entrada usar: a escolhida na lista, se estiver conectada; senão o teclado por USB; senão a padrão do aparelho ('')
+  const alvo=l=>l.some(d=>d.deviceId===g.dev)?g.dev:(l.find(d=>/modx|yamaha|usb/i.test(d.label))||{deviceId:''}).deviceId;
+  async function preparaEntrada(){ // devolve um aviso, se a entrada usada não for a esperada
+    let falhou='';
+    const abre1=async l=>{
+      const id=falhou?'':alvo(l);
+      try{await abreEntrada(id);}
+      catch(e){
+        if(!id||e.name==='NotAllowedError'||e.name==='SecurityError')throw e;
+        falhou=(l.find(d=>d.deviceId===id)||{}).label||'A entrada escolhida';await abreEntrada('');
+      }
+    };
+    try{await abre1(await entradas());await abre1(await entradas());} // os nomes só aparecem depois da permissão: confere de novo
+    finally{await entradas();} // a lista aparece mesmo quando a entrada não abre
+    const uso=g.st.getAudioTracks()[0].label||'a entrada padrão';
+    return falhou?falhou+' não abriu. Usando '+uso+'. ':g.dev&&g.pedida!==g.dev?(g.devNome||'A entrada escolhida antes')+' não está conectada. Usando '+uso+'. ':'';
   }
   const ocupa=v=>{g.ocupado=v;q('ini').disabled=q('testar').disabled=v;};
   async function testa(){
     if(g.ocupado||g.on)return;
     ocupa(true);diz('Abrindo a entrada de áudio. Se o navegador pedir, permita o microfone.');
-    try{await preparaEntrada();diz('Toque algumas notas. Se a barra se mexer, o som está chegando.');}
+    try{diz(await preparaEntrada()+'Toque algumas notas. Se a barra se mexer, o som está chegando.');}
     catch(e){fechaEntrada();diz(motivo(e),1);}
     ocupa(false);
     if(!dlg.open)fechaEntrada(); // o quadro foi fechado enquanto a entrada abria
@@ -1751,7 +1759,7 @@ function criaGravacoes(o){
   q('nova').onclick=nova;
   q('form').onsubmit=e=>{e.preventDefault();comeca();};
   q('testar').onclick=testa;
-  ent.onchange=()=>{if(ent.value){escolhe(ent.value);testa();}};
+  ent.onchange=()=>{if(ent.value){escolhe(ent.value,ent.selectedOptions[0].text);testa();}};
   q('fechar').onclick=()=>dlg.close();
   dlg.addEventListener('close',()=>{cala();if(!g.on&&!g.ocupado)fechaEntrada();}); // não deixa o microfone aberto à toa
   dlg.addEventListener('keydown',e=>e.stopPropagation()); // os atalhos do exercício não valem dentro do quadro
@@ -1774,9 +1782,8 @@ function criaGravacoes(o){
 /* ---------- Ligação das gravações com este aplicativo ---------- */
 const recEx=x=>({tit:x.l.split(' · ')[0]+' ('+MODOS[x.m]+')',det:x.l.split(' · ').slice(1).join(' · ')});
 const recRes=r=>({...recEx(r),txt:r.ok+' de '+r.n+' ('+pct(r)+'%)'+(r.ms===null||r.ms===undefined?'':', '+fmt(r.ms)+' s por acerto')});
-let entAntiga='';try{entAntiga=String(JSON.parse(localStorage.getItem('keyChordAcademy.gravacao')).dev||'');}catch(err){}
 const GV=criaGravacoes({
-  app:'Key Chord Academy',db:'keyChordAcademy',loja:'gravacoes',chaveEntrada:'keyChordAcademy.entrada',entradaAntiga:entAntiga,
+  app:'Key Chord Academy',db:'keyChordAcademy',loja:'gravacoes',chaveEntrada:'keyChordAcademy.entradaEscolhida',
   antesDe:$('start'),aluno:()=>aluno,nomeAluno:id=>(alunos.find(a=>a.id===id)||{nome:''}).nome,
   exercicio:()=>recEx(gRun?runCfg:exercicio()),
   parcial:()=>{const a=gRun&&apura(false);if(!a)return null;const r=recRes(a.r);r.txt+=', sem terminar';return r;},
