@@ -224,7 +224,7 @@ body.aval .mrow label{display:none}
 </head>
 <body>
 <main>
-<div class="hdr"><h1>Key Chord Academy</h1><div id="prog">Escolha a lista e as batidas, depois toque em Start.</div><button class="midibtn" id="midiBtn" type="button" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button><button class="midibtn grav" id="gravBtn" type="button"><span class="dot"></span><span id="gravTxt">Gravações</span></button><button id="rst" class="rst" type="button" title="Restaurar padrões">Restaurar padrões</button></div>
+<div class="hdr"><h1>Key Chord Academy</h1><div id="prog">Escolha a lista e as batidas, depois toque em Iniciar.</div><button class="midibtn" id="midiBtn" type="button" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button><button class="midibtn grav" id="gravBtn" type="button"><span class="dot"></span><span id="gravTxt">Gravações</span></button><button id="rst" class="rst" type="button" title="Restaurar padrões">Restaurar padrões</button></div>
 <div class="layout">
 <section class="card main">
   <div class="game">
@@ -256,7 +256,7 @@ body.aval .mrow label{display:none}
     </div>
     
     
-    <div class="btns"><button class="play" id="start" type="button">Start</button><button id="pause" type="button" disabled>Pausar</button><button id="stop" type="button" disabled>Parar</button><span class="sep"></span>
+    <div class="btns"><button class="play" id="start" type="button">Iniciar</button><button id="pause" type="button" disabled>Pausar</button><button id="stop" type="button" disabled>Parar</button><span class="sep"></span>
     <button id="prev" type="button" disabled>Voltar</button>
     <button id="next" type="button" disabled>Avançar</button>
     
@@ -286,7 +286,7 @@ body.aval .mrow label{display:none}
 <label class="gnome" id="gravNomeL" hidden>Nome da próxima gravação (opcional)<input id="gravNome" type="text" maxlength="60" autocomplete="off" placeholder="Em branco: aluno, exercício, data e hora"></label>
 <div class="gent"><label class="selx">Entrada de áudio<select id="gravDev"></select></label><button id="gravTeste" type="button">Testar entrada</button></div>
 <div class="gniv"><i id="gravNivel"></i></div><p id="gravMsg" aria-live="polite"></p>
-<p>Escolha o teclado, se ele aparecer na lista, ou o microfone do aparelho. O microfone também capta a voz e o som do aplicativo. A gravação começa no Start e para no fim do treino.</p></div>
+<p>Escolha o teclado, se ele aparecer na lista, ou o microfone do aparelho. O microfone também capta a voz e o som do aplicativo. A gravação começa quando você toca em Iniciar e para no fim do treino.</p></div>
 <h3>Histórico de gravações</h3><p id="gravTotal"></p><div id="gravLista"></div></dialog>
 <dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle"><form id="alForm" method="dialog"><h2 id="alTitle"></h2><p id="alText"></p><input id="alName" type="text" maxlength="30" autocomplete="off" aria-label="Nome do aluno">
 <div class="acts"><button type="button" id="alCancel">Cancelar</button><button type="submit" class="play" id="alOk"></button></div></form></dialog>
@@ -300,7 +300,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.10 · 28/12/2026';
+const VERSAO='Key Chord Academy, v1.11 · 28/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1163,7 +1163,7 @@ function updateMidiUI(){
   b.title=M.ok?'Teclado conectado: '+M.names.join(', '):MIDI_INFO[M.status][2];
   if(document.body.classList.contains('midi')!==M.ok){
     document.body.classList.toggle('midi',M.ok);
-    if(M.ok)feed('',gRun?'Toque o acorde no teclado.':'Teclado conectado. Toque em Start para treinar.');
+    if(M.ok)feed('',gRun?'Toque o acorde no teclado.':'Teclado conectado. Toque em Iniciar para treinar.');
     kbApply();retoma();
   }
 }
@@ -1265,7 +1265,7 @@ function setAluno(id){
   if(gRun)stopGame('');
   aluno=id;gTm=[];gPrevAvg=null;gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
   $('resBox').hidden=true;gVer=false;renderAlunos();renderHist();update();
-  $('prog').textContent='Aluno: '+alunoNome()+'. Toque em Start para treinar.';
+  $('prog').textContent='Aluno: '+alunoNome()+'. Toque em Iniciar para treinar.';
 }
 function openAluno(del){
   const n=$('alName');
@@ -1448,7 +1448,7 @@ $('ver').textContent=VERSAO.split(', ')[1];
 aluno=loadAlunos();renderAlunos();
 /* ---------- Gravação do áudio do exercício ----------
    O MIDI só traz as notas, não o som: o áudio vem de uma entrada do aparelho (o teclado pelo USB, se o navegador o mostrar, ou o microfone).
-   Começa no Start, pausa junto com o treino e termina com ele. Fica no IndexedDB deste aplicativo:
+   Começa no Iniciar, pausa junto com o treino e termina com ele. Fica no IndexedDB deste aplicativo:
    {id,aluno,t,dur,mime,blob,ent,l,m,treino,ok,n,ms,nome}. nome vazio = nome automático. treino = t do treino salvo no Resumo, ou null */
 const GRAV_KEY='keyChordAcademy.gravacao';
 const G={on:false,dev:'',nome:'',atual:null,falha:'',teste:null,db:null,mem:[],foco:0,lista:[]};
