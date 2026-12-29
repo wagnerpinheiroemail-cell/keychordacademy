@@ -243,11 +243,12 @@ body.aval .mrow label{display:none}
 @media (max-width:480px){.gv-row{flex-wrap:wrap}.gv-row input{flex-basis:100%}.gv-ini{flex:1}}
 /* ===== fim do bloco Gravações ===== */
 /* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
-.lt-btn{flex:none!important;display:inline-flex;align-items:center;justify-content:center;height:40px;margin:0;padding:0 13px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
-.lt-btn[hidden]{display:none}
-.lt-op{cursor:pointer;white-space:nowrap}
-.lt-op input{width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
-.lt-btn[aria-pressed="true"]{border-color:var(--gv-pri);box-shadow:inset 0 0 0 2px var(--gv-pri)}
+.lt-par{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font-size:15px;font-weight:600;line-height:1;white-space:nowrap}
+.lt-par .lt-op{display:flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:0 11px;color:inherit;font:inherit;cursor:pointer}
+.lt-par .lt-op input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
+.lt-par .lt-btn{flex:none;height:auto;min-width:0;margin:0;padding:0 12px;border:0;border-left:1px solid var(--gv-line);border-radius:0 9px 9px 0;background:none;color:inherit;font:inherit;cursor:pointer}
+.lt-par .lt-btn:disabled{color:var(--gv-mute);opacity:.6;cursor:default}
+.lt-par .lt-btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gv-pri)}
 .lt-box{flex:none;width:100%;max-width:1600px;margin:0 auto;padding:6px 10px 8px;border:1px solid var(--gv-line);border-radius:12px;background:var(--gv-card);color:var(--gv-ink);font-size:13px;line-height:1.35;text-align:left}
 .lt-box[hidden],.lt-box [hidden]{display:none!important}
 .lt-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:5px}
@@ -256,13 +257,15 @@ body.aval .mrow label{display:none}
 .lt-acts{display:flex;gap:5px;margin-left:auto}
 .lt-acts button{min-width:36px;height:34px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .lt-acts button[aria-pressed="true"]{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
-.lt-btn:focus-visible,.lt-box :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+.lt-par :focus-visible,.lt-box :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .lt-rol{position:relative;height:clamp(118px,21vh,176px);overflow-x:auto;overflow-y:hidden;border-radius:8px;background:var(--gv-bg);overscroll-behavior-x:contain;scrollbar-width:thin}
 .lt-in{height:100%}
 .lt-rol canvas{position:sticky;left:0;display:block}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
-@media (max-width:480px){.lt-btn{padding:0 10px;font-size:14px}.lt-res{flex-basis:100%;order:3}}
+@media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
+@media (max-width:1240px){.btns .lt-par{font-size:14px}.btns .lt-par .lt-op{padding:0 8px;gap:5px}.btns .lt-par .lt-btn{padding:0 8px}.btns button{padding-left:6px;padding-right:6px}}
+@media (max-width:640px){.btns{display:contents}.btns .sep{display:none}.btns .lt-par{position:sticky;bottom:0;z-index:2}}
 </style>
 </head>
 <body>
@@ -336,7 +339,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.16 · 28/12/2026';
+const VERSAO='Key Chord Academy, v1.17 · 29/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1824,16 +1827,16 @@ const GV=criaGravacoes({
    Dois tipos de exercício:
    'pulso'  há um tempo marcado (Siga-me, escala tocando, click): cada nota é comparada com o marcador dela (no tempo, adiantada, atrasada);
    'janela' o marcador é o momento em que o acorde ou a pergunta aparece: cada nota mostra quanto tempo depois dele chegou.
-   O que muda de um aplicativo para outro vem em "o": chave (localStorage); opcao(caixa): coloca a caixa nas configurações; antesDe: o botão fica à esquerda deste elemento;
+   O que muda de um aplicativo para outro vem em "o": chave (localStorage); antesDe: a caixa e o botão, juntos e sempre visíveis, ficam à esquerda deste elemento;
    poe(painel): coloca o painel na página; nome(nota): nome da nota; mudou(): o painel abriu ou fechou.
    Os horários recebidos são os de performance.now(). Por dentro, valem a partir do início do exercício e param nas pausas. */
 function criaTimeline(o){
   const FOLGA=600,ESQ=40,ST={ok:'no tempo',cedo:'adiantada',tarde:'atrasada'};
   const X={ativa:false,on:false,tipo:'pulso',tit:'',m:[],n:[],desc:0,parado:null,fim:0,zero:0,ocio:0,ult:0,pxs:80,z:1,tudo:false,segue:true,alvo:0,sel:null,alvos:[],resT:0,resN:-1};
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
-  const bt=el('button','lt-btn','Timeline');bt.type='button';bt.id='ltBtn';bt.title='Mostrar o marcador de tempo e a posição de cada nota no exercício';
-  o.antesDe.before(bt);
-  const op=el('label','lt-op'),cx=el('input');cx.type='checkbox';cx.id='ltAtiva';cx.autocomplete='off';op.append(cx,'Ativar timeline');op.title='Registrar os marcadores de tempo e a posição de cada nota. Desmarcada, não usa processamento';o.opcao(op);
+  const bt=el('button','lt-btn','Timeline');bt.type='button';bt.id='ltBtn';
+  const op=el('label','lt-op'),cx=el('input');cx.type='checkbox';cx.id='ltAtiva';cx.autocomplete='off';op.append(cx,'Ativar timeline');op.title='Registrar os marcadores de tempo e a posição de cada nota. Desmarcada, não usa processamento';
+  const par=el('div','lt-par');par.append(op,bt);o.antesDe.before(par);
   const box=el('section','lt-box');box.id='ltBox';box.hidden=true;box.setAttribute('aria-label','Timeline');
   box.innerHTML='<div class="lt-top"><b></b><span class="lt-res"></span><span class="lt-acts"><button type="button" data-k="vivo" hidden>Ao vivo</button><button type="button" data-k="tudo" aria-pressed="false">Ver tudo</button><button type="button" data-k="menos" aria-label="Diminuir o zoom">−</button><button type="button" data-k="mais" aria-label="Aumentar o zoom">+</button><button type="button" data-k="fechar">Fechar</button></span></div>'
     +'<div class="lt-rol" tabindex="0"><div class="lt-in"><canvas role="img"></canvas></div><div class="lt-vazio">Toque em Iniciar: os marcadores de tempo e as notas que você tocar aparecem aqui.</div></div>';
@@ -1988,8 +1991,8 @@ function criaTimeline(o){
     if(v){paleta=null;tit.textContent='Timeline'+(X.tit?' · '+X.tit:'');redesenha();}
     if(!ini&&o.mudou)o.mudou();
   }
-  function ativa(v,guarda){   // liga e desliga tudo: sem a caixa marcada, o botão e o painel somem
-    X.ativa=cx.checked=v;bt.hidden=!v;
+  function ativa(v,guarda){   // liga e desliga tudo: sem a caixa marcada, o botão fica apagado e o painel se fecha
+    X.ativa=cx.checked=v;bt.disabled=!v;bt.title=v?'Mostrar o marcador de tempo e a posição de cada nota no exercício':'Marque "Ativar timeline" para usar';
     if(guarda)try{localStorage.setItem(o.chave+'.ativa',v?'1':'0');}catch(e){}
     if(!v){api.limpa();if(!box.hidden)mostra(false,true);}
   }
@@ -2065,7 +2068,7 @@ function criaTimeline(o){
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
 const TL=criaTimeline({
-  chave:'keyChordAcademy.timeline',opcao:c=>{c.classList.add('chk');document.querySelector('.chkgrid .gsp').replaceWith(c);},antesDe:$('start'),poe:p=>document.querySelector('.layout').after(p),nome:n=>disp(mName(mpc(n)))
+  chave:'keyChordAcademy.timeline',antesDe:$('start'),poe:p=>document.querySelector('.layout').after(p),nome:n=>disp(mName(mpc(n)))
 });
 const tlBatida=()=>60000/Math.min(200,Math.max(5,Number($('bpm').value)));   // traços entre os marcadores: as batidas do BPM escolhido
 // a nota faz parte do acorde pedido? null: nenhum acorde está sendo pedido agora
