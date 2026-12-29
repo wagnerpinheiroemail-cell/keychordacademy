@@ -28,12 +28,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .game input[type=number]{width:62px}
 .game label.chk{flex-direction:row;align-items:center;gap:5px;font-size:.8rem;color:var(--ink)}
 .game input[type=checkbox]{width:16px;height:16px;margin:0}
-.game label.spk{position:relative;flex-direction:row;width:38px;height:38px;padding:0;gap:0;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--mute);cursor:pointer}
-.game label.spk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+/* alto-falante: mesmo ícone, formato e lugar do Key Scale Academy (canto direito do topo) */
+.hdr .spk{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.spk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .spk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.spk .on{display:none}.spk input:checked~.on{display:block}.spk input:checked~.off{display:none}
-.game label.spk:has(input:checked){color:var(--on);border-color:var(--on)}
-.game label.spk:has(input:focus-visible){outline:3px solid var(--on);outline-offset:2px}
+.spk .on{display:none}.spk input:checked~svg .on{display:block}.spk input:checked~svg .off{display:none}
+.hdr .spk:has(input:checked){background:var(--on);border-color:var(--on);color:#fff}
+.hdr .spk:has(input:focus-visible){outline:3px solid var(--on);outline-offset:2px}
 .game .bar{flex-basis:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
 .game .bar i{display:block;height:100%;width:0;background:var(--on)}
 #prog{flex-basis:100%;font-size:.85rem;font-weight:500;color:var(--ink)}
@@ -98,7 +99,6 @@ svg#kb{display:block;width:100%;height:auto;aspect-ratio:21/4}
 .rowline label:has(select){flex:1 1 0}
 .rowline select{width:100%;min-width:0}
 .rowline input[type=number]{width:58px;flex:none}
-.rowline label.spk{flex:none}
 :root{--l1:#8F3A0E;--l2:#B54A12;--l3:#CC5A16;--l4:#DE6B1F;--l5:#EE7D2B;--r1:#1F3F9E;--r2:#2B53BF;--r3:#3A66D6;--r4:#4F7BE6;--r5:#6490F0}
 .n.hL{background:#CC5A16}.n.hR{background:#3A66D6}
 .n.s{background:#7F8AA6}:root{--scl:#7F8AA6}
@@ -177,7 +177,7 @@ body.aval .mrow label{display:none}
 .how .dica{padding:3px 14px;font-weight:700;border-color:var(--on);color:var(--on)}
 .resn{font-size:2rem;font-weight:700;line-height:1.2}
 #resBox ul{margin:8px 0 0;padding-left:1.2em}
-@media (max-width:640px){.mrow{font-size:.75rem}.hdr{gap:8px}.hdr h1{font-size:.95rem}.midibtn{padding:4px 7px}#midiTxt{display:none}.midibtn::after{content:"MIDI"}body.midi .card.main{grid-template-rows:minmax(0,48fr) minmax(0,52fr)}}
+@media (max-width:640px){.mrow{font-size:.75rem}.hdr{gap:6px}.hdr h1{font-size:.9rem;max-width:92px}.hdr .spk{width:36px;height:36px}.midibtn{padding:4px 7px}#midiTxt{display:none}.midibtn::after{content:"MIDI"}body.midi .card.main{grid-template-rows:minmax(0,48fr) minmax(0,52fr)}}
 .how.dc{background:none;border-color:transparent;text-align:right}
 /* tela larga: opções e "Já exibidos" em cima; acorde, quadro, teclado e botões embaixo, na largura toda */
 @media (min-width:821px){
@@ -202,7 +202,7 @@ body.aval .mrow label{display:none}
 .chkgrid label:has(#enc){grid-column:1}
 .gsp{display:none}.metg{grid-column:6;grid-row:1/3;order:0;align-items:center}
 }
-@media (min-width:821px) and (max-height:760px){.hdr{height:38px}main{padding-top:calc(4px + env(safe-area-inset-top,0px));gap:4px}}
+@media (min-width:821px) and (max-height:760px){.hdr{height:40px}main{padding-top:calc(4px + env(safe-area-inset-top,0px));gap:4px}}
 :root{--gv-bg:var(--bg);--gv-card:var(--card);--gv-ink:var(--ink);--gv-mute:var(--mute);--gv-line:var(--line);--gv-pri:var(--on);--gv-pri-ink:#fff;--gv-foco:var(--on)}
 /* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. ===== */
 .gv-par{flex:none;display:flex}
@@ -242,11 +242,32 @@ body.aval .mrow label{display:none}
 .gv-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media (max-width:480px){.gv-row{flex-wrap:wrap}.gv-row input{flex-basis:100%}.gv-ini{flex:1}}
 /* ===== fim do bloco Gravações ===== */
+/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+.lt-btn{flex:none!important;display:inline-flex;align-items:center;justify-content:center;height:40px;margin:0;padding:0 13px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+.lt-btn[hidden]{display:none}
+.lt-op{cursor:pointer;white-space:nowrap}
+.lt-op input{width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
+.lt-btn[aria-pressed="true"]{border-color:var(--gv-pri);box-shadow:inset 0 0 0 2px var(--gv-pri)}
+.lt-box{flex:none;width:100%;max-width:1600px;margin:0 auto;padding:6px 10px 8px;border:1px solid var(--gv-line);border-radius:12px;background:var(--gv-card);color:var(--gv-ink);font-size:13px;line-height:1.35;text-align:left}
+.lt-box[hidden],.lt-box [hidden]{display:none!important}
+.lt-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:5px}
+.lt-top b{font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.lt-res{flex:1 1 260px;min-width:0;display:flex;flex-wrap:wrap;gap:0 12px;color:var(--gv-mute);font-variant-numeric:tabular-nums}
+.lt-acts{display:flex;gap:5px;margin-left:auto}
+.lt-acts button{min-width:36px;height:34px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.lt-acts button[aria-pressed="true"]{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
+.lt-btn:focus-visible,.lt-box :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+.lt-rol{position:relative;height:clamp(118px,21vh,176px);overflow-x:auto;overflow-y:hidden;border-radius:8px;background:var(--gv-bg);overscroll-behavior-x:contain;scrollbar-width:thin}
+.lt-in{height:100%}
+.lt-rol canvas{position:sticky;left:0;display:block}
+.lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
+@media (max-width:480px){.lt-btn{padding:0 10px;font-size:14px}.lt-res{flex-basis:100%;order:3}}
+/* ===== fim do bloco Timeline ===== */
 </style>
 </head>
 <body>
 <main>
-<div class="hdr"><h1>Key Chord Academy</h1><div id="prog">Escolha a lista e as batidas, depois toque em Iniciar.</div><button class="midibtn" id="midiBtn" type="button" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button><button id="rst" class="rst" type="button" title="Restaurar padrões">Restaurar padrões</button></div>
+<div class="hdr"><h1>Key Chord Academy</h1><div id="prog">Escolha a lista e as batidas, depois toque em Iniciar.</div><button class="midibtn" id="midiBtn" type="button" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button><button id="rst" class="rst" type="button" title="Restaurar padrões">Restaurar padrões</button><label class="spk" title="Som do aplicativo"><input type="checkbox" id="snd" aria-label="Som do aplicativo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="m16 9 5 6"/><path d="m21 9-5 6"/></g></svg></label></div>
 <div class="layout">
 <section class="card main">
   <div class="game">
@@ -261,7 +282,7 @@ body.aval .mrow label{display:none}
     <label>Ciclos<input id="rep" type="number" min="1" max="20" step="1" value="1"></label>
     <label>Tocar como<select id="mode"><option value="arp">Arpejo</option><option value="block" selected>Acorde</option></select></label>
     <label>Exibir nas teclas<select id="lab"><option value="note">Nota</option><option value="int">Intervalo</option><option value="both">Ambos</option><option value="none">Não exibir</option></select></label>
-    <label>Oitavas<select id="oct"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Iniciar em<select id="octs"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option><option value="6">C6</option></select></label><label class="spk" title="Tocar som"><input type="checkbox" id="snd" aria-label="Tocar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></label>
+    <label>Oitavas<select id="oct"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Iniciar em<select id="octs"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option><option value="6">C6</option></select></label>
     <label>Som após (s)<input id="dly" type="number" min="0" max="60" step="0.5" value="3"></label>
     </div>
     <div class="chkgrid">
@@ -315,7 +336,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.14 · 28/12/2026';
+const VERSAO='Key Chord Academy, v1.16 · 28/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -807,6 +828,7 @@ function setRun(on){
 }
 function resetBar(){const b=$('bar');b.style.transition='none';b.style.width='0';}
 function stopGame(msg){
+  TL.fim();
   if(ac)stRelease(ac,ac.currentTime);
   volta();
   clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);gT=null;clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);gPaused=false;$('pause').textContent='Pausar';
@@ -824,6 +846,7 @@ function step(){
     forcePos=gVoc[gI];
   }
   curIdx=gI;chordStr=gQ[gI];update();forcePos=null;
+  TL.marca({rot:curC?disp(curC.poli?polyResult(curC):curC.label):'',tq:tlBatida()});
   if($('snd').checked&&!isEval()){const d=sndDelay();if(d<=0)play();else{gSndOn=true;gS=setTimeout(fireSound,d*1000);}}
   $('prog').textContent='Acorde '+(gI+1)+' de '+gQ.length;
   gShown=Math.max(gShown,gI);renderHist();
@@ -860,6 +883,7 @@ $('start').addEventListener('click',()=>{
   {const pa=avgOf(gTm);if(pa!==null)gPrevAvg=pa;}gTm=[];gOk=[];gTry=[];gDone=[];gHint=[];gUsed=false;$('resBox').hidden=true;gI=0;gShown=-1;gVoc=[];renderHist();
   if(!gQ.length){$('prog').textContent='Nenhum acorde nessa combinação. Ajuste as caixas e tente de novo.';return;}
   runCfg=exercicio();
+  {const x=recEx(runCfg);TL.inicia({tipo:'janela',tit:x.tit+' · '+bp+' BPM',pxs:Math.max(60,100/gSecs)});}
   setRun(true);step();
 });
 $('stop').addEventListener('click',()=>endRun(isEval()?'Avaliação interrompida.':'Treino interrompido.',false));
@@ -904,6 +928,7 @@ function fireSound(){gSndOn=false;play();}
 // intervalo antes do próximo 251 (só na lista 251)
 function gapMs(){if(!isProg($('list').value))return 0;const g=Math.min(60,Math.max(0,parseFloat($('gap251').value)||0))*1000,iv=60000/Math.min(200,Math.max(5,Number($('bpm').value)));return Math.round(g/iv)*iv;}
 function startRest(){
+  TL.marca({rot:'Intervalo',tq:tlBatida()});
   gResting=true;gDur=gapMs();gStart=Date.now();
   const b=$('bar');resetBar();void b.offsetWidth;
   b.style.transition='width '+gDur/1000+'s linear';b.style.width='100%';
@@ -923,12 +948,12 @@ function pause(){
   if(!gRun)return;
   const b=$('bar');
   if(!gPaused){
-    gPaused=true;gEl=Date.now()-gStart;gPauseAt=Date.now();clearTimeout(gS);if(ac)stRelease(ac,ac.currentTime);
+    TL.pausa(true);gPaused=true;gEl=Date.now()-gStart;gPauseAt=Date.now();clearTimeout(gS);if(ac)stRelease(ac,ac.currentTime);
     clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);
     b.style.transition='none';b.style.width=getComputedStyle(b).width;
     $('pause').textContent='Continuar';
   }else{
-    volta();gPaused=false;
+    volta();gPaused=false;TL.pausa(false);
     gPausedMs+=Date.now()-gPauseAt;const rem=Math.max(0,gDur-gEl);
     gStart=Date.now()-gEl;
     if(espera()&&!gResting)resetBar();
@@ -968,6 +993,7 @@ function cfgReset(){
   if(gRun)stopGame('');
   try{localStorage.removeItem('kca-cfg');}catch(e){}
   CFG.forEach(k=>{const e=$(k);if(e.type==='checkbox')e.checked=!!DEF[k];else e.value=DEF[k];});
+  TL.desativa();
   $('bpmn').value=Math.max(5,Number($('bpm').value));
   lastDL=!!DL[$('list').value];
   $('enc').dispatchEvent(new Event('change'));$('vx').dispatchEvent(new Event('change'));
@@ -1069,7 +1095,7 @@ function hit(a){
   setMarks(a,()=>'ok');
   feed('ok','Certo! '+disp(curC.poli?polyResult(curC):curC.label)+(espera()&&!gPaused&&!$('adv').checked?'. Toque em Próximo para seguir.':''));
   if(gRun&&!gPaused&&!gResting){
-    curHit=true;gOk[gI]=true;gTm[gI]=Math.max(0,(M.lastOn-gShowAt-gPausedMs)/1000);
+    TL.resp(true);curHit=true;gOk[gI]=true;gTm[gI]=Math.max(0,(M.lastOn-gShowAt-gPausedMs)/1000);
     if(isEval()){endAnswer();return;}
     redraw();renderHist();
     autoAdv();
@@ -1111,6 +1137,7 @@ function onMidi(e){
   if(cmd!==0x90)return;
   if(n===M.lastN&&now-M.lastT<30)return;    // mesma nota recebida em dobro (duas portas)
   M.lastN=n;M.lastT=now;M.lastOn=Date.now();
+  tlNota(n,e.timeStamp);
   if(!M.att.length)setMarks([],()=>'held');
   M.held.set(n,M.lastOn);M.att.push(n);M.marks.set(n,'held');M.carry=false;
   redraw();
@@ -1122,7 +1149,7 @@ function onMidi(e){
 function endAnswer(){
   gRev=true;gDone[gI]=true;gUsed=gUsed||M.ok;
   clearTimeout(gT);clearTimeout(gS);
-  if(!curHit){setMarks([],()=>'held');feed('bad',M.ok?'Não foi dessa vez. Veja a formação.':'');}
+  if(!curHit){TL.resp(false);setMarks([],()=>'held');feed('bad',M.ok?'Não foi dessa vez. Veja a formação.':'');}
   hideNotes=false;refresh();renderHist();resetBar();
   if($('snd').checked)play();
   gDur=curHit?1200:2500;gStart=Date.now();gT=setTimeout(advance,gDur);
@@ -1275,7 +1302,7 @@ function renderAlunos(){
 // troca de aluno: limpa o treino que está na tela, para não misturar com o do outro
 function setAluno(id){
   if(gRun)stopGame('');
-  GV.trocaAluno();aluno=id;gTm=[];gPrevAvg=null;gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
+  GV.trocaAluno();TL.limpa();aluno=id;gTm=[];gPrevAvg=null;gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
   $('resBox').hidden=true;gVer=false;renderAlunos();renderHist();update();
   $('prog').textContent='Aluno: '+alunoNome()+'. Toque em Iniciar para treinar.';
 }
@@ -1791,6 +1818,262 @@ const GV=criaGravacoes({
 });
 
 
+/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+   Mostra os marcadores de tempo do exercício e onde cada nota caiu. Só funciona com a caixa "Ativar timeline" marcada:
+   desmarcada (o padrão), nada é registrado nem desenhado. Marcada, tudo é guardado mesmo com o painel fechado, até começar outro exercício.
+   Dois tipos de exercício:
+   'pulso'  há um tempo marcado (Siga-me, escala tocando, click): cada nota é comparada com o marcador dela (no tempo, adiantada, atrasada);
+   'janela' o marcador é o momento em que o acorde ou a pergunta aparece: cada nota mostra quanto tempo depois dele chegou.
+   O que muda de um aplicativo para outro vem em "o": chave (localStorage); opcao(caixa): coloca a caixa nas configurações; antesDe: o botão fica à esquerda deste elemento;
+   poe(painel): coloca o painel na página; nome(nota): nome da nota; mudou(): o painel abriu ou fechou.
+   Os horários recebidos são os de performance.now(). Por dentro, valem a partir do início do exercício e param nas pausas. */
+function criaTimeline(o){
+  const FOLGA=600,ESQ=40,ST={ok:'no tempo',cedo:'adiantada',tarde:'atrasada'};
+  const X={ativa:false,on:false,tipo:'pulso',tit:'',m:[],n:[],desc:0,parado:null,fim:0,zero:0,ocio:0,ult:0,pxs:80,z:1,tudo:false,segue:true,alvo:0,sel:null,alvos:[],resT:0,resN:-1};
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+  const bt=el('button','lt-btn','Timeline');bt.type='button';bt.id='ltBtn';bt.title='Mostrar o marcador de tempo e a posição de cada nota no exercício';
+  o.antesDe.before(bt);
+  const op=el('label','lt-op'),cx=el('input');cx.type='checkbox';cx.id='ltAtiva';cx.autocomplete='off';op.append(cx,'Ativar timeline');op.title='Registrar os marcadores de tempo e a posição de cada nota. Desmarcada, não usa processamento';o.opcao(op);
+  const box=el('section','lt-box');box.id='ltBox';box.hidden=true;box.setAttribute('aria-label','Timeline');
+  box.innerHTML='<div class="lt-top"><b></b><span class="lt-res"></span><span class="lt-acts"><button type="button" data-k="vivo" hidden>Ao vivo</button><button type="button" data-k="tudo" aria-pressed="false">Ver tudo</button><button type="button" data-k="menos" aria-label="Diminuir o zoom">−</button><button type="button" data-k="mais" aria-label="Aumentar o zoom">+</button><button type="button" data-k="fechar">Fechar</button></span></div>'
+    +'<div class="lt-rol" tabindex="0"><div class="lt-in"><canvas role="img"></canvas></div><div class="lt-vazio">Toque em Iniciar: os marcadores de tempo e as notas que você tocar aparecem aqui.</div></div>';
+  o.poe(box);
+  const q=s=>box.querySelector(s),tit=q('.lt-top b'),res=q('.lt-res'),rol=q('.lt-rol'),dentro=q('.lt-in'),cv=q('canvas'),vazio=q('.lt-vazio'),b=k=>q('[data-k="'+k+'"]');
+  const seg=(ms,c=1)=>(ms/1000).toFixed(c).replace('.',',')+' s';
+  const relogio=ms=>{const s=Math.floor(Math.abs(ms)/1000+1e-6);return (ms<0?'−':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+  const sinal=d=>(d>0?'+':d<0?'−':'')+Math.abs(d);
+
+  /* tempo */
+  const agora=()=>{
+    if(!X.on)return X.fim;
+    if(X.parado!==null)return X.parado;
+    const t=performance.now()-X.desc;return X.ocio?Math.min(t,X.ult+X.ocio):t;
+  };
+  const retoma=folga=>{if(X.parado===null)return;X.desc=performance.now()-X.parado-folga;X.parado=null;};
+  // último marcador até o instante t (−1: nenhum)
+  const indice=t=>{let a=0,z=X.m.length;while(a<z){const k=(a+z)>>1;if(X.m[k].t<=t)a=k+1;else z=k;}return a-1;};
+  const tolera=iv=>Math.min(200,Math.max(iv*.1,Math.min(60,iv*.25)));   // "no tempo", para cada lado: a mesma conta do Siga-me; nas notas rápidas, até um quarto do intervalo
+
+  /* em que marcador a nota cai: o mais perto que pede essa nota; se nenhum vizinho pede, o mais perto de todos */
+  function mede(x){
+    if(x.c)return x.c;
+    const M=X.m;let i=indice(x.t);
+    if(i<0||(i+1<M.length&&M[i+1].t-x.t<x.t-M[i].t))i++;
+    if(!M[i])return {i:-1,d:0,ok:null,s:''};
+    let best=-1;
+    for(let j=Math.max(0,i-2);j<=Math.min(M.length-1,i+2);j++){
+      const d=Math.abs(x.t-M[j].t);
+      if(M[j].pcs&&M[j].pcs.includes(x.n%12)&&d<=M[j].iv&&(best<0||d<Math.abs(x.t-M[best].t)))best=j;
+    }
+    const j=best<0?i:best,d=x.t-M[j].t,ok=x.ok!==undefined?x.ok:best>=0?true:M[j].pcs?false:null;
+    const c={i:j,d,ok,s:Math.abs(d)<=tolera(M[j].iv)?'ok':d<0?'cedo':'tarde'};
+    if(!X.on||M[M.length-1].t>x.t+M[j].iv*1.1)x.c=c;       // nenhum marcador que ainda vá chegar muda esta conta
+    return c;
+  }
+  const naJanela=x=>{const i=indice(x.t);return {i,d:i<0?0:x.t-X.m[i].t,ok:x.ok===undefined?null:x.ok,s:''};};
+  const conta=x=>X.tipo==='pulso'?mede(x):naJanela(x);
+
+  /* resumo em cima da linha */
+  function resumo(){
+    const c=cores(),out=[],bota=(t,cor)=>{const e=el('span','',t);if(cor)e.style.color=cor;out.push(e);},pl=(n,a,z)=>n+' '+(n===1?a:z);
+    if(!X.m.length&&!X.n.length);                          // nenhum exercício ainda
+    else if(X.sel)bota(descreve(X.sel),c.ink);
+    else if(X.tipo==='pulso'){
+      const k={ok:0,cedo:0,tarde:0,bad:0};let s=0,a=0,n=0;
+      X.n.forEach(x=>{const r=mede(x);if(r.ok===false)k.bad++;else if(r.ok){k[r.s]++;s+=r.d;a+=Math.abs(r.d);n++;}});
+      bota('● '+k.ok+' no tempo',c.ok);bota('◀ '+pl(k.cedo,'adiantada','adiantadas'),c.cedo);bota('▶ '+pl(k.tarde,'atrasada','atrasadas'),c.tarde);bota('× '+pl(k.bad,'errada','erradas'),c.bad);
+      if(n){const v=Math.round(s/n);bota('Desvio médio: '+Math.round(a/n)+' ms'+(Math.abs(v)>=10?', tendência a '+(v>0?'atrasar ':'adiantar ')+Math.abs(v)+' ms':''));}
+    }else{
+      const r=[];let certas=0,fora=0;
+      X.m.forEach(m=>m.rs.forEach(y=>{if(y.ok)r.push(y.t-m.t);}));
+      X.n.forEach(x=>{if(x.ok)certas++;else if(x.ok===false)fora++;});
+      bota('● '+pl(certas,'nota certa','notas certas'),c.ok);bota('× '+pl(fora,'errada','erradas'),c.bad);
+      if(r.length)bota('Tempo médio até acertar: '+seg(r.reduce((p,v)=>p+v,0)/r.length));
+    }
+    res.replaceChildren(...out);
+    cv.setAttribute('aria-label','Linha do tempo. '+res.textContent);
+  }
+  function descreve(x){
+    const r=conta(x),m=X.m[r.i],p=m&&m.rot?' de '+m.rot:'';
+    const onde=!m?'':X.tipo==='pulso'?(r.s==='ok'?'no tempo ('+sinal(Math.round(r.d))+' ms)':Math.abs(Math.round(r.d))+' ms '+ST[r.s])+', no marcador'+p:seg(r.d,2)+' depois do marcador'+p;
+    return o.nome(x.n)+(r.ok===false?' (errada)':'')+': '+onde+' · '+relogio(x.t-X.zero);
+  }
+
+  /* desenho: só o trecho visível, em um canvas que acompanha a rolagem */
+  let paleta=null;
+  function cores(){
+    if(paleta)return paleta;
+    const s=getComputedStyle(box),v=k=>s.getPropertyValue(k).trim(),e=el('i');
+    e.style.color=v('--gv-bg');box.append(e);const n=(getComputedStyle(e).color.match(/[\d.]+/g)||[0,0,0]).map(Number);e.remove();
+    const claro=n[0]*.299+n[1]*.587+n[2]*.114>140;
+    return paleta={bg:v('--gv-bg'),ink:v('--gv-ink'),mute:v('--gv-mute'),line:v('--gv-line'),pri:v('--gv-pri'),
+      ...(claro?{ok:'#14763a',cedo:'#7432d6',tarde:'#955a00',bad:'#c22f2f',faixa:'#14763a22'}:{ok:'#3ccb82',cedo:'#c9a2ff',tarde:'#f0b84a',bad:'#ff7070',faixa:'#35c27a2b'})};
+  }
+  const escala=()=>X.tudo?Math.max(1e-5,(rol.clientWidth-ESQ-50)/Math.max(1000,agora())):X.pxs*X.z/1000;   // px por ms
+  function desenha(){
+    if(box.hidden)return;
+    const W=rol.clientWidth,H=rol.clientHeight;if(!W||!H)return;
+    const T=agora(),k=escala(),c=cores(),vivo=X.on&&!X.tudo;
+    dentro.style.width=Math.max(W,X.tudo?0:Math.ceil(ESQ+T*k+(X.on?W*.3:60)))+'px';
+    if(vivo&&X.segue){rol.scrollLeft=Math.max(0,ESQ+T*k-W*.7);X.alvo=rol.scrollLeft;}
+    b('vivo').hidden=!vivo||X.segue;
+    vazio.hidden=X.m.length>0||X.n.length>0;
+    const dpr=window.devicePixelRatio||1,cw=Math.round(W*dpr),ch=Math.round(H*dpr);
+    if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;cv.style.width=W+'px';cv.style.height=H+'px';}
+    const g=cv.getContext('2d'),S=rol.scrollLeft,x=t=>ESQ+t*k-S,fonte=getComputedStyle(box).fontFamily;
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    if(vazio.hidden===false)return;
+    const linha=(px,y1,y2,cor,w=1,tr=[])=>{g.strokeStyle=cor;g.lineWidth=w;g.setLineDash(tr);g.beginPath();g.moveTo(px,y1);g.lineTo(px,y2);g.stroke();g.setLineDash([]);};
+    const texto=(t,px,y,cor,f,al='center')=>{g.font=f+' '+fonte;g.fillStyle=cor;g.textAlign=al;g.textBaseline='middle';g.fillText(t,px,y);return g.measureText(t).width;};
+    const Y0=15,Y1=35,Y2=H-19,t0=(S-ESQ)/k,t1=(S+W-ESQ)/k,M=X.m,pulso=X.tipo==='pulso';
+    // relógio do exercício
+    const passo=[1,2,5,10,15,30,60,120,300,600].find(s=>s*1000*k>=70)||1200;
+    for(let s=Math.ceil((Math.max(0,t0)-X.zero)/1000/passo)*passo;s*1000+X.zero<=Math.min(t1,T);s+=passo)if(s>=0)texto(relogio(s*1000),x(s*1000+X.zero),7,c.mute,'11px');
+    // marcadores
+    const i0=Math.max(0,indice(t0-220/k));let ultL=-99,ultR=-1e9;
+    for(let i=i0;i<M.length&&M[i].t<=t1+120/k;i++){
+      const m=M[i],px=x(m.t),forte=m.forte!==false;
+      if(pulso){
+        const tol=tolera(m.iv)*k;
+        if(!m.ent&&tol>1){g.fillStyle=c.faixa;g.fillRect(px-tol,Y1,tol*2,Y2-Y1);}
+        if(px-ultL>=(forte?3:7)){linha(px,forte?Y0+9:Y1,Y2,forte?c.mute:c.line,forte?1.5:1,m.ent?[2,3]:[]);ultL=px;}
+      }else{
+        const f=i+1<M.length?M[i+1].t:T;
+        if(m.tq*k>=8)for(let t=m.t+m.tq*Math.max(1,Math.floor((t0-m.t)/m.tq));t<Math.min(f,t1)-1;t+=m.tq)linha(x(t),Y1,Y2,c.line,1,[2,3]);
+        if(px-ultL>=3){linha(px,Y0+1,Y2,c.mute,1.5);ultL=px;}
+      }
+      if(m.rot){
+        g.font='700 13px '+fonte;const w=g.measureText(m.rot).width,a=pulso?px-w/2:px+5;
+        if(a>ultR+5){g.fillStyle=c.bg;g.fillRect(a-2,Y0,w+4,17);texto(m.rot,a,Y0+9,m.ent?c.mute:c.ink,'700 13px','left');ultR=a+w;}
+      }
+    }
+    linha(0,0,0,c.line);g.strokeStyle=c.line;g.beginPath();g.moveTo(0,Y2+.5);g.lineTo(W,Y2+.5);g.stroke();
+    // notas: a altura segue a nota, da mais grave à mais aguda do exercício
+    let lo=127,hi=0;X.n.forEach(n=>{if(n.n<lo)lo=n.n;if(n.n>hi)hi=n.n;});
+    if(hi-lo<12){const f=(12-hi+lo)/2;lo-=f;hi+=f;}
+    const y=n=>Y2-10-(n-lo)/(hi-lo)*(Y2-Y1-20),rot=[],soma=new Map();X.alvos=[];
+    for(const n of X.n){
+      if(n.t<t0-30/k||n.t>t1+30/k)continue;
+      const r=conta(n),px=x(n.t),py=y(n.n),cor=r.ok===false?c.bad:r.ok===null?c.mute:pulso?c[r.s]:c.ok;
+      X.alvos.push([px,py,n]);
+      if(pulso&&r.ok&&r.i>=0){const v=soma.get(r.i)||[0,0];v[0]+=r.d;v[1]++;soma.set(r.i,v);}
+      g.fillStyle=g.strokeStyle=cor;g.lineWidth=2.4;g.beginPath();
+      if(r.ok===false){g.moveTo(px-4,py-4);g.lineTo(px+4,py+4);g.moveTo(px+4,py-4);g.lineTo(px-4,py+4);g.stroke();}
+      else if(r.ok===null){g.lineWidth=1.8;g.arc(px,py,4,0,7);g.stroke();}
+      else if(!pulso||r.s==='ok'){g.arc(px,py,4.6,0,7);g.fill();}
+      else{const d=r.s==='cedo'?-1:1;g.moveTo(px+5*d,py);g.lineTo(px-4*d,py-5.5);g.lineTo(px-4*d,py+5.5);g.fill();}
+      if(n===X.sel){g.lineWidth=1.5;g.strokeStyle=c.ink;g.beginPath();g.arc(px,py,9,0,7);g.stroke();}
+      const w=o.nome(n.n).length*7+2;                      // o nome só aparece onde não cobre outro
+      if(!rot.some(a=>px+8<a[0]+a[2]&&px+8+w>a[0]&&Math.abs(a[1]-py)<11)){texto(o.nome(n.n),px+8,py,c.ink,'600 11px','left');rot.push([px+8,py,w]);}
+    }
+    // embaixo: o desvio em cada marcador ou o tempo até a resposta
+    ultR=-1e9;const pe=(t,px,cor)=>{g.font='600 11px '+fonte;const w=g.measureText(t).width;if(px-w/2<ultR+4)return;texto(t,px,H-8,cor,'600 11px');ultR=px+w/2;};
+    if(pulso)[...soma].sort((a,z)=>a[0]-z[0]).forEach(([i,[s,n]])=>{const d=s/n,v=Math.round(d),m=M[i];pe(sinal(v)+(m.iv*k>=64?' ms':''),x(m.t),Math.abs(d)<=tolera(m.iv)?c.ok:d<0?c.cedo:c.tarde);});
+    else for(let i=i0;i<M.length&&M[i].t<=t1;i++)M[i].rs.forEach(r=>{const cor=r.ok?c.ok:c.bad;linha(x(r.t),Y1,Y2,cor,1.5);pe((r.ok?'✓ ':'✗ ')+seg(r.t-M[i].t),x(r.t),cor);});
+    if(X.on)linha(x(T),Y0,Y2,c.pri,2.5);
+  }
+  let quadro=0;
+  function anda(){   // só gasta processamento com o painel aberto e o tempo correndo
+    quadro=0;if(box.hidden)return;
+    desenha();
+    const t=performance.now();if(X.resN!==X.n.length?t-X.resT>150:!X.on||t-X.resT>1000){X.resT=t;X.resN=X.n.length;resumo();}
+    if(X.on)quadro=requestAnimationFrame(anda);
+  }
+  const redesenha=()=>{X.resT=0;X.resN=-1;if(!quadro&&!box.hidden)quadro=requestAnimationFrame(anda);};
+
+  /* painel */
+  function mostra(v,guarda,ini){
+    box.hidden=!v;bt.setAttribute('aria-pressed',String(v));bt.setAttribute('aria-expanded',String(v));
+    if(guarda)try{localStorage.setItem(o.chave,v?'1':'0');}catch(e){}
+    if(v){paleta=null;tit.textContent='Timeline'+(X.tit?' · '+X.tit:'');redesenha();}
+    if(!ini&&o.mudou)o.mudou();
+  }
+  function ativa(v,guarda){   // liga e desliga tudo: sem a caixa marcada, o botão e o painel somem
+    X.ativa=cx.checked=v;bt.hidden=!v;
+    if(guarda)try{localStorage.setItem(o.chave+'.ativa',v?'1':'0');}catch(e){}
+    if(!v){api.limpa();if(!box.hidden)mostra(false,true);}
+  }
+  cx.onchange=()=>ativa(cx.checked,true);
+  bt.setAttribute('aria-controls','ltBox');
+  bt.onclick=()=>mostra(box.hidden,true);
+  b('fechar').onclick=()=>{mostra(false,true);bt.focus();};
+  function zoom(f){   // mantém no lugar o que está no meio da tela
+    const k=escala(),meio=(rol.scrollLeft+rol.clientWidth/2-ESQ)/k;
+    if(X.tudo){X.z=k*1000/X.pxs;X.tudo=false;b('tudo').setAttribute('aria-pressed','false');}
+    X.z=Math.min(8,Math.max(.02,X.z*f));
+    if(!X.on||!X.segue){dentro.style.width=Math.max(rol.clientWidth,ESQ+agora()*escala()+60)+'px';rol.scrollLeft=X.alvo=ESQ+meio*escala()-rol.clientWidth/2;}
+    redesenha();
+  }
+  b('mais').onclick=()=>zoom(1.5);b('menos').onclick=()=>zoom(1/1.5);
+  b('tudo').onclick=()=>{X.tudo=!X.tudo;X.segue=true;b('tudo').setAttribute('aria-pressed',String(X.tudo));if(!X.tudo)X.z=1;redesenha();};
+  b('vivo').onclick=()=>{X.segue=true;redesenha();};
+  rol.addEventListener('scroll',()=>{if(X.on&&!X.tudo&&X.segue&&Math.abs(rol.scrollLeft-X.alvo)>4)X.segue=false;if(!X.on||!X.segue)redesenha();});   // quem rola durante o exercício para de acompanhar, até tocar em "Ao vivo"
+  cv.addEventListener('click',e=>{
+    const r=cv.getBoundingClientRect(),d=a=>Math.hypot(a[0]-e.clientX+r.left,a[1]-e.clientY+r.top),p=X.alvos.reduce((m,a)=>!m||d(a)<d(m)?a:m,null);
+    X.sel=p&&d(p)<=26&&p[2]!==X.sel?p[2]:null;redesenha();
+  });
+  new ResizeObserver(redesenha).observe(rol);
+  new ResizeObserver(()=>document.documentElement.style.setProperty('--lt-h',box.offsetHeight+'px')).observe(box);   // para o que fica fixo no canto da tela subir junto
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{paleta=null;redesenha();});
+
+  const api={
+    // pxs: px por segundo no zoom normal; zero: instante que conta como 0:00; ocio: sem notas por esse tempo, o relógio espera
+    ativa:()=>X.ativa,
+    desativa(){ativa(false,true);},
+    inicia(c){
+      if(!X.ativa)return;
+      const t=performance.now();
+      Object.assign(X,{on:true,tipo:c.tipo,tit:c.tit||'',m:[],n:[],desc:t,parado:null,fim:0,zero:c.zero?c.zero-t:0,ocio:c.ocio||0,ult:0,pxs:c.pxs||80,segue:true,alvo:0,sel:null,alvos:[]});
+      if(!X.tudo)X.z=1;
+      tit.textContent='Timeline'+(X.tit?' · '+X.tit:'');redesenha();
+    },
+    // t: instante; rot: o que se pede; pcs: notas pedidas (0 a 11); iv: ms até o próximo; forte; ent: contagem de entrada; tq: ms entre os traços da janela
+    marca(m){
+      if(!X.on)return;
+      retoma(FOLGA);
+      X.m.push({iv:1000,tq:1000,rot:'',rs:[],...m,t:(m.t===undefined?performance.now():m.t)-X.desc});
+    },
+    // ok: true, false, null (não conta) ou, sem informar, pelas notas do marcador; pend: só mostra se acertou depois da resposta
+    nota(n,c={}){
+      if(!X.on||X.parado!==null)return;
+      const agr=performance.now(),t=(c.ts>0&&Math.abs(agr-c.ts)<5000?c.ts:agr)-X.desc;
+      X.n.push(c.pend?{n,t,ok:null,pend:c.ok}:{n,t,ok:c.ok});X.ult=Math.max(X.ult,t);
+    },
+    // resposta do marcador atual; o acerto vale na hora da última nota, não na da conferência
+    resp(ok,rot){
+      if(!X.on)return;
+      const T=agora(),m=X.m[indice(T)];if(!m)return;
+      const u=X.n[X.n.length-1];
+      m.rs.push({t:ok&&u&&u.t>=m.t&&T-u.t<700?u.t:T,ok});if(rot)m.rot=rot;
+      for(let i=X.n.length-1;i>=0&&X.n[i].t>=m.t;i--)if(X.n[i].pend!==undefined){X.n[i].ok=X.n[i].pend;delete X.n[i].pend;}
+      redesenha();
+    },
+    pausa(v){if(!X.on)return;if(v){if(X.parado===null)X.parado=agora();}else retoma(0);},   // um marcador novo também retoma
+    fim(){
+      if(!X.on)return;
+      X.fim=agora();X.on=false;X.parado=null;
+      X.m=X.m.filter(m=>m.t<=X.fim);                       // marcadores que não chegaram a passar
+      X.n.forEach(n=>{n.c=null;});redesenha();
+    },
+    limpa(){Object.assign(X,{on:false,tit:'',m:[],n:[],fim:0,sel:null});tit.textContent='Timeline';redesenha();}
+  };
+  let ab=false;let at=false;try{ab=localStorage.getItem(o.chave)==='1';at=localStorage.getItem(o.chave+'.ativa')==='1';}catch(e){}
+  ativa(at);bt.setAttribute('aria-pressed','false');if(at&&ab)mostra(true,false,true);
+  return api;
+}
+/* ===== fim do bloco Timeline ===== */
+
+/* ---------- Ligação da Timeline com este aplicativo ---------- */
+const TL=criaTimeline({
+  chave:'keyChordAcademy.timeline',opcao:c=>{c.classList.add('chk');document.querySelector('.chkgrid .gsp').replaceWith(c);},antesDe:$('start'),poe:p=>document.querySelector('.layout').after(p),nome:n=>disp(mName(mpc(n)))
+});
+const tlBatida=()=>60000/Math.min(200,Math.max(5,Number($('bpm').value)));   // traços entre os marcadores: as batidas do BPM escolhido
+// a nota faz parte do acorde pedido? null: nenhum acorde está sendo pedido agora
+function tlNota(n,ts){
+  const pede=gRun&&!gResting&&!gRev&&!curHit&&cur&&curC;
+  TL.nota(n,{ts,ok:pede?cur.some(x=>x.p%12===mpc(n))||!noRoot([n]).length:null,pend:isEval()&&!!pede});
+}
+
 cfgLoad();if(pacNovo)pacPadrao();   // configuração salva antes de existir a escolha
 $('bpmn').value=Math.max(5,Number($('bpm').value));
 lastDL=!!DL[$('list').value];
@@ -1798,6 +2081,8 @@ $('enc').dispatchEvent(new Event('change'));
 $('vx').dispatchEvent(new Event('change'));
 CFG.forEach(k=>{$(k).addEventListener('change',cfgSave);$(k).addEventListener('input',cfgSave);});
 $('bpmn').addEventListener('change',cfgSave);$('start').addEventListener('click',cfgSave);
+// desligar cala na hora o acorde que ainda soa, como no Key Scale Academy
+$('snd').addEventListener('change',()=>{if(!$('snd').checked&&ac)stRelease(ac,ac.currentTime);});
 syncList();syncModo();
 update();
 kbScroll();
