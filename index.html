@@ -144,6 +144,10 @@ svg#kb{display:block;width:100%;height:auto;aspect-ratio:21/4}
 .midihelp .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .mrow{display:none;flex:none;align-items:center;gap:10px;height:2.5em;font-size:.85rem;line-height:1.2}
 body.midi .mrow{display:flex}
+.mkself{display:none;flex:1 1 0;align-items:center;justify-content:center;gap:8px;font-size:.85rem;font-weight:700}
+body.marca .mkself{display:flex}body.marca .legend{display:none}
+.mkself button{padding:8px 14px;border:0;border-radius:8px;font:inherit;font-weight:700;color:#fff;background:var(--ok);cursor:pointer}.mkself #mkBad{background:var(--alert)}
+@media (max-width:640px){.mkself span{display:none}.mkself button{padding:8px 10px}}
 .mfb{flex:1 1 0;min-width:0;max-height:2.4em;overflow:hidden;font-weight:700;color:var(--mute)}
 .mfb.ok{color:var(--ok)}.mfb.bad{color:var(--alert)}
 .mrow label{flex:none;display:flex;align-items:center;gap:5px;font-size:.8rem}
@@ -314,7 +318,7 @@ body.aval .mrow label{display:none}
   <div class="disp"><div class="result"><div class="rl"><div class="name" id="name"></div><div class="notes" id="notes"></div></div><div class="how" id="how"></div></div>
   <div class="mrow"><div class="mfb" id="mfb" aria-live="polite"></div><label title="Marcado: passa para o próximo acorde assim que você acerta. Desmarcado: fica no acorde até você tocar em Próximo"><input type="checkbox" id="adv">Avançar ao acertar</label></div>
   <div class="kbwrap" id="kbw"><svg id="kb" viewBox="0 0 1680 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Teclado de piano"></svg></div>
-  <div class="lgrow"><button id="nxl" class="nx" type="button" disabled title="Avançar com a mão esquerda" aria-label="Avançar com a mão esquerda">Próximo</button><div class="legend" id="leg"><span><i style="background:var(--root)"></i>Fundamental</span><span><i style="background:var(--on)"></i>Demais notas</span><span><i style="background:var(--bass)"></i>Baixo (inversão)</span></div><button id="nxr" class="nx" type="button" disabled title="Avançar com a mão direita" aria-label="Avançar com a mão direita">Próximo</button></div></div>
+  <div class="lgrow"><button id="nxl" class="nx" type="button" disabled title="Avançar com a mão esquerda" aria-label="Avançar com a mão esquerda">Próximo</button><div class="mkself" role="group" aria-label="Tocou certo?"><span>Tocou certo?</span><button id="mkOk" type="button">Acertei</button><button id="mkBad" type="button">Errei</button></div><div class="legend" id="leg"><span><i style="background:var(--root)"></i>Fundamental</span><span><i style="background:var(--on)"></i>Demais notas</span><span><i style="background:var(--bass)"></i>Baixo (inversão)</span></div><button id="nxr" class="nx" type="button" disabled title="Avançar com a mão direita" aria-label="Avançar com a mão direita">Próximo</button></div></div>
 </section>
 <aside class="card side"><h2>Já exibidos <span id="hc"></span><button id="sumBtn" type="button">Resumo</button></h2><div class="avg" id="avg"></div><p class="empty" id="hempty">Os acordes e suas notas aparecem aqui conforme o treino avança.</p><div class="histwrap"><ol class="hist" id="hist"></ol></div><div class="ver" id="ver"></div></aside>
 </div>
@@ -340,7 +344,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.19 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.20 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -875,7 +879,7 @@ function stopGame(msg){
   if(ac)stRelease(ac,ac.currentTime);
   volta();
   clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);gT=null;clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);gPaused=false;$('pause').textContent='Pausar';
-  gRev=false;
+  gRev=false;marcaMostra(false);
   if(hideNotes){hideNotes=false;refresh();renderHist();}
   resetBar();setRun(false);
   if(msg)$('prog').innerHTML=msg;
@@ -1168,7 +1172,7 @@ function midiFlush(){
   clearTimeout(M.timer);M.att=[];hit(ok);clearTimeout(mAdv);
 }
 // acorde novo na tela
-function midiNext(){clearTimeout(mAdv);curHit=false;M.carry=M.att.length>0;setMarks([],()=>'held');feed('',M.ok?'Toque o acorde no teclado.':'');}
+function midiNext(){marcaMostra(false);clearTimeout(mAdv);curHit=false;M.carry=M.att.length>0;setMarks([],()=>'held');feed('',M.ok?'Toque o acorde no teclado.':'');}
 // as notas de um acorde chegam com até uns 350 ms entre uma e outra. Certo, responde logo; senão, espera o resto
 function onMidi(e){
   noteSignal(e);
@@ -1193,11 +1197,21 @@ function onMidi(e){
 function endAnswer(){
   gRev=true;gDone[gI]=true;gUsed=gUsed||M.ok;
   clearTimeout(gT);clearTimeout(gS);
-  if(!curHit){TL.resp(false);setMarks([],()=>'held');feed('bad',M.ok?'Não foi dessa vez. Veja a formação.':'');}
+  if(!curHit){if(M.ok)TL.resp(false);setMarks([],()=>'held');feed('bad',M.ok?'Não foi dessa vez. Veja a formação.':'');}
   hideNotes=false;refresh();renderHist();resetBar();
   if($('snd').checked)play();
-  gDur=curHit?1200:2500;gStart=Date.now();gT=setTimeout(advance,gDur);
+  const marca=!M.ok&&!curHit;
+  gDur=curHit?1200:marca?6000:2500;gStart=Date.now();gT=setTimeout(advance,gDur);
+  if(marca)marcaMostra(true);
 }
+/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o aluno marca se acertou. Sem marcar, segue adiante e o acorde não conta */
+function marcaMostra(v){document.body.classList.toggle('marca',v);}
+function marca(ok){
+  if(!gRun||!gRev||gPeek>=0)return;
+  gOk[gI]=ok;gTry[gI]=!ok;marcaMostra(false);renderHist();TL.resp(ok);
+  if(!gPaused){clearTimeout(gT);gT=setTimeout(advance,350);}
+}
+$('mkOk').addEventListener('click',()=>marca(true));$('mkBad').addEventListener('click',()=>marca(false));
 // tocar em um acorde já respondido: pausa a avaliação e mostra esse acorde com o quadro da fórmula
 function consulta(i){
   if(i===gI&&!gRev){if(gPeek>=0)volta();return;}
@@ -1221,7 +1235,7 @@ function syncModo(){
 $('modo').addEventListener('change',()=>{
   syncModo();gVer=false;refresh();
   const t=Math.max(1,parseInt($('secs').value)||1)*60/Math.max(5,Number($('bpm').value));
-  $('prog').textContent=$('modo').value==='aval'?'Avaliação: '+fmt(t)+' s por acorde. Ajuste em Batidas e BPM.':M.ok?'Estudo: o acorde espera até você acertar.':'Estudo: conecte o teclado MIDI para o acorde esperar o seu acerto.';
+  $('prog').textContent=$('modo').value==='aval'?'Avaliação: '+fmt(t)+' s por acorde. Ajuste em Batidas e BPM.'+(M.ok?'':' Sem o MIDI, você mesmo marca se acertou.'):M.ok?'Estudo: o acorde espera até você acertar.':'Estudo: sem o MIDI, os acordes trocam sozinhos no tempo escolhido.';
 });
 $('how').addEventListener('click',e=>{if(!e.target.closest('.dica')||!hideNotes)return;gHint[gI]=true;refresh();});
 $('resClose').addEventListener('click',()=>{$('resBox').hidden=true;});
@@ -1410,12 +1424,13 @@ function exercicio(){
     k.push('a'+(b?'b':'')+(s?'s':'')+(r?'r':''));
     if(!(b&&s))d.push(b?'sem ♯':s?'sem ♭':'só naturais');if(r)d.push('com C♭, F♭, B♯ e E♯');
   }
+  if($('modo').value==='aval'&&!M.ok){k.push('solo');d.push('sem MIDI');}   // marcado pelo aluno: comparado só com os iguais
   return {k:k.join('|'),m:$('modo').value,l:d.join(' · '),s:$('modo').value==='estudo'&&M.ok?null:gSecs,ord:txt('ord'),cic:+$('rep').value};
 }
 // o que foi respondido até agora; null se nada foi tocado no teclado
 function apura(fim){
-  const ev=isEval(),idx=gQ.map((_,i)=>i).filter(i=>ev?gDone[i]:i<=gShown&&(fim||gResting||i!==gShown||gOk[i]));
-  if(!idx.length||!(ev?gUsed:gOk.some(Boolean)||gTry.some(Boolean)))return null;
+  const ev=isEval(),idx=gQ.map((_,i)=>i).filter(i=>ev?(gUsed?gDone[i]:gOk[i]||gTry[i]):i<=gShown&&(fim||gResting||i!==gShown||gOk[i]));
+  if(!idx.length||!(ev&&gUsed||gOk.some(Boolean)||gTry.some(Boolean)))return null;
   const ok=idx.filter(i=>gOk[i]),m=avgOf(ok.map(i=>gTm[i]));
   const nm=x=>{const c=parse(x);return disp(c.poli?c.label:x);};
   return {bad:uniq(idx.filter(i=>!gOk[i]).map(i=>nm(gQ[i]))),
@@ -1427,8 +1442,8 @@ const dia=(t,h)=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return z(d.
 function difPct(a,b){const d=pct(a)-pct(b);return d?'<span class="'+(d>0?'up">▲ ':'dn">▼ ')+pl(Math.abs(d),'ponto','pontos')+'</span>':'igual';}
 function difSeg(a,b){if(a.ms===null||b.ms===null)return '';const d=a.ms-b.ms;return Math.abs(d)<0.05?'igual':'<span class="'+(d<0?'up">▼ ':'dn">▲ ')+fmt(Math.abs(d))+' s mais '+(d<0?'rápido':'lento')+'</span>';}
 function endRun(msg,fim){
-  const ev=isEval(),a=apura(fim),semMidi=ev&&!gUsed&&gDone.some(Boolean);
-  stopGame(msg+(ev?'':okTxt()+avgTxt())+(semMidi?' Conecte o teclado MIDI para contar os acertos.':''));
+  const ev=isEval(),a=apura(fim),semMidi=ev&&!a&&gDone.some(Boolean);
+  stopGame(msg+(ev?'':okTxt()+avgTxt())+(semMidi?' Nenhum acorde foi marcado com Acertei ou Errei.':''));
   if(!a)return;
   const r=a.r,salva=fim||r.n>=MIN_SALVAR;let nota='',ant=null;
   GV.resultado(recRes(r));
@@ -1438,7 +1453,7 @@ function endRun(msg,fim){
   }else if(ev)nota='Não foi salvo: responda pelo menos '+MIN_SALVAR+' acordes.';
   else return;
   $('resT').textContent=ev?'Resultado da avaliação':'Resultado do estudo';
-  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+', '+r.pri+' de primeira</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
+  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+(ev&&!gUsed?', marcados por você':', '+r.pri+' de primeira')+'</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
     +(ev?'<li>Dica usada em '+pl(r.dic,'acorde','acordes')+'</li>':'')+(r.ms===null?'':'<li>Tempo médio dos acertos: '+seg(r)+'</li>')+(a.bad.length?'<li>Para rever: <b>'+a.bad.join(', ')+'</b></li>':'')+'</ul>'
     +(ant?'<p class="cmp">Em relação ao anterior ('+dia(ant.t)+', '+pct(ant)+'%): '+difPct(r,ant)+(difSeg(r,ant)?' e tempo '+difSeg(r,ant):'')+'.</p>':salva?'<p class="cmp">Primeiro treino salvo deste exercício.</p>':'')+'<p class="sm" id="resNota"></p>';
   $('resNota').textContent=nota;
@@ -1473,7 +1488,7 @@ function renderResumo(){
   const h=loadTreinos().slice().sort((a,b)=>a.t-b.t),by=new Map();
   h.forEach(r=>{if(!by.has(r.k))by.set(r.k,[]);by.get(r.k).push(r);});
   $('sumTitle').textContent='Resumo: '+alunoNome();
-  if(!h.length){$('sumBody').innerHTML='<p>Ainda não há treinos salvos. Conecte o teclado MIDI e faça um treino até o fim. Um treino interrompido também é salvo, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
+  if(!h.length){$('sumBody').innerHTML='<p>Ainda não há treinos salvos. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também é salvo, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
   if(!by.has(sumSel))sumSel=h[h.length-1].k;
   const keys=[...by.keys()].sort((a,b)=>by.get(b).at(-1).t-by.get(a).at(-1).t);
   const nome=k=>{const r=by.get(k).at(-1);return MODOS[r.m]+': '+r.l;};
