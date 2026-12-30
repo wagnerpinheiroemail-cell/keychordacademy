@@ -98,7 +98,7 @@ svg#kb{display:block;width:100%;height:auto;aspect-ratio:21/4}
 .rowline label{min-width:0}
 .rowline label:has(select){flex:1 1 0}
 .rowline select{width:100%;min-width:0}
-.rowline input[type=number]{width:58px;flex:none}
+.rowline label.oit{flex:0 0 86px}
 :root{--l1:#8F3A0E;--l2:#B54A12;--l3:#CC5A16;--l4:#DE6B1F;--l5:#EE7D2B;--r1:#1F3F9E;--r2:#2B53BF;--r3:#3A66D6;--r4:#4F7BE6;--r5:#6490F0}
 .n.hL{background:#CC5A16}.n.hR{background:#3A66D6}
 .n.s{background:#7F8AA6}:root{--scl:#7F8AA6}
@@ -155,7 +155,16 @@ body.marca .mkself{display:flex}body.marca .legend{display:none}
 .hist .mk{font-style:normal;font-weight:700;margin-right:.3em}.hist .mk.ok{color:var(--ok)}.hist .mk.bad{color:var(--alert)}
 body.aval .mrow label{display:none}
 .ver{flex:none;text-align:right;font-size:.68rem;color:var(--mute);padding-top:4px}
-.side h2{display:flex;align-items:center;gap:6px}.side h2 button{margin-left:auto;padding:4px 12px}
+.side h2{display:flex;align-items:center;gap:6px}
+.usr{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
+.usr label{font-size:.72rem;color:var(--mute)}
+.usr select{width:140px;min-width:0;height:34px;padding:3px 6px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700}
+.usr button{flex:none;height:34px;padding:0 11px;font-size:.8rem;font-weight:700}
+.hdr #prog.mini{font-size:.82rem;line-height:1.12;max-height:3.36em}
+@media (max-width:1240px){.hdr{gap:9px}}
+@media (min-width:821px) and (max-width:1100px){.usr label{display:none}.usr select{width:120px}.hdr .rst{font-size:0;padding:4px 10px}.hdr .rst::before{content:"↺";font-size:1.15rem}.hdr .rst.arm::before{content:"OK?";font-size:.8rem}}
+@media (max-width:820px){.hdr{flex-wrap:wrap;height:auto;row-gap:4px}.usr{order:3;flex:1 0 100%}.usr select{flex:1}}
+@media (max-width:640px){.layout{grid-template-rows:minmax(0,81fr) minmax(0,19fr)!important}.card.main{grid-template-rows:minmax(0,44fr) minmax(0,56fr)!important}}
 .cmp{margin:10px 0 0;font-weight:500}.midihelp .sm{margin-top:6px;color:var(--mute);font-size:.85rem}
 .up{color:var(--ok);font-weight:700}.dn{color:var(--alert);font-weight:700}
 .resumo{margin:auto;width:min(680px,94vw);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0 18px 18px}
@@ -294,27 +303,49 @@ body.aval .mrow label{display:none}
 .mt-num[hidden]{display:none}
 .mt-pan :focus-visible{outline:3px solid var(--gv-foco);outline-offset:-2px}
 /* ===== fim do bloco Metrônomo ===== */
+/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+button.aj-bt{flex:none;box-sizing:border-box;display:inline-grid;place-items:center;width:34px;height:34px;min-width:0;margin:0;padding:0;border:1px solid var(--gv-line);border-radius:50%;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+.aj-dlg{margin:auto;box-sizing:border-box;width:min(760px,96vw);max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;padding:0 18px 18px;border:1px solid var(--gv-line);border-radius:14px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.5;text-align:left}
+.aj-dlg::backdrop{background:#0009}
+.aj-dlg header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:14px 0 10px;background:var(--gv-card)}
+.aj-dlg h2{margin:0;font-family:inherit;font-size:19px;font-weight:700}
+.aj-dlg h3{margin:16px 0 4px;font-size:16px;font-weight:700;color:var(--gv-ink)}
+.aj-dlg h4{margin:26px 0 6px;font-size:13px;font-weight:700;color:var(--gv-mute)}
+.aj-dlg p{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--gv-ink)}
+.aj-dlg ul,.aj-dlg ol{margin:0 0 6px;padding-left:22px}
+.aj-dlg li{margin:4px 0}
+.aj-dlg details{border-top:1px solid var(--gv-line)}
+.aj-dlg details:last-child{border-bottom:1px solid var(--gv-line)}
+.aj-dlg summary{padding:12px 2px;font-size:16px;font-weight:700;cursor:pointer}
+.aj-dlg details>div{padding:0 2px 12px}
+.aj-dlg dl{margin:0}
+.aj-dlg dt{margin-top:9px;font-weight:700}
+.aj-dlg dt:first-child{margin-top:0}
+.aj-dlg dd{margin:1px 0 0;color:var(--gv-mute)}
+.aj-dlg header button{margin:0;padding:9px 13px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.aj-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+/* ===== fim do bloco Ajuda ===== */
 @media (max-width:1240px){.btns .lt-par{font-size:14px}.btns .lt-par .lt-op{padding:0 8px;gap:5px}.btns .lt-par .lt-btn{padding:0 8px}.btns button{padding-left:6px;padding-right:6px}}
 @media (max-width:640px){.btns{display:contents}.btns .sep{display:none}.btns .lt-par{position:sticky;bottom:0;z-index:2}}
 </style>
 </head>
 <body>
 <main>
-<div class="hdr"><h1>Key Chord Academy</h1><div id="prog">Escolha a lista e toque em Iniciar.</div><button class="midibtn" id="midiBtn" type="button" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button><button id="rst" class="rst" type="button" title="Restaurar padrões">Restaurar padrões</button><label class="spk" title="Som do aplicativo"><input type="checkbox" id="snd" aria-label="Som do aplicativo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="m16 9 5 6"/><path d="m21 9-5 6"/></g></svg></label></div>
+<div class="hdr"><h1>Key Chord Academy</h1><div id="prog">Escolha a lista e toque em Iniciar.</div><div class="usr"><label for="selAluno">Usuário</label><select id="selAluno" autocomplete="off"></select><button id="sumBtn" type="button">Resultados</button></div><button class="midibtn" id="midiBtn" type="button" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button><button id="rst" class="rst" type="button" title="Restaurar padrões">Restaurar padrões</button><label class="spk" title="Som do aplicativo"><input type="checkbox" id="snd" aria-label="Som do aplicativo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="m16 9 5 6"/><path d="m21 9-5 6"/></g></svg></label></div>
 <div class="layout">
 <section class="card main">
   <div class="game">
-    <label>Usuário<select id="selAluno" autocomplete="off"></select></label>
     <label>Modo<select id="modo"><option value="estudo">Estudo</option><option value="aval">Avaliação</option></select></label>
     <label>Lista<select id="list"><optgroup label="Acordes (do mais fácil ao mais difícil)"><option value="Maiores">Major</option><option value="Menores">Minor</option><option value="7">7 (dominantes)</option><option value="m7">m7</option><option value="7M">7M (maj7)</option><option value="sus4">sus4</option><option value="sus2">sus2</option><option value="5">5</option><option value="6">6</option><option value="m6">m6</option><option value="dim">°</option><option value="aug">aug</option><option value="add9">add9</option><option value="m7b5">m7b5</option><option value="dim7">°7</option><option value="mM7">mM7</option><option value="aug7">aug7</option><option value="7-5">7-5</option><option value="7+5">7+5</option><option value="9">9</option><option value="m9">m9</option><option value="maj9">maj9</option><option value="7M(9)">7M(9)</option><option value="6/9">6/9</option><option value="11">11</option><option value="m11">m11</option><option value="maj11">maj11</option><option value="13">13</option><option value="m13">m13</option><option value="maj13">maj13</option></optgroup><optgroup label="MPB"><option value="P1625">I – VI – II – V</option><option value="251" selected>II – V – I</option><option value="P1645">I – VI – IV – V</option><option value="P13627">I – III7 – VI7 – II7 – V7</option><option value="Pb7">I – ♭VII – IV</option></optgroup><optgroup label="Jazz"><option value="251">II – V – I</option><option value="P16d25">I – VI – II – V</option><option value="P3625">III – VI – II – V – I</option><option value="Pii">IIø – V – i</option><option value="Pblues">Blues de 12 compassos</option></optgroup><optgroup label="Gospel / Worship"><option value="Pg1564">I – V – vi – IV</option><option value="Pg6415">vi – IV – I – V</option><option value="Pg1454">I – IV – V – IV</option><option value="P1625">I – vi – ii – V</option><option value="Pdim">I – #I° – ii – V</option><option value="251">II – V – I</option></optgroup><optgroup label="Outras progressões"><option value="Pcirc">Dominantes em cadeia (I–VI7–II7–V7)</option><option value="Ptri">251 com trítono (ii–♭II7–I)</option><option value="Pivm">Subdominante menor (IV–iv–I)</option><option value="Pgar">Bossa: I – II7 – ii – ♭II7</option><option value="Pback">Backdoor (iv7–♭VII7–I)</option><option value="Pmin">Menor: i – ♭VI – iiø – V</option><option value="Pand">Andaluza (i–♭VII–♭VI–V)</option></optgroup><optgroup label="Outras listas (A–Z)"><option value="Campo Harmônico">Campo Harmônico</option><option value="Drop2">Drop 2</option><option value="Drop24">Drop 2 e 4</option><option value="Drop3">Drop 3</option><option value="Jazz7">Jazz: 7M · m7 · 7</option><option value="Poli">Poliacordes</option></optgroup></select></label>
-    <div class="campo" id="c251"><label>Acordes<select id="pac"><option value="tri" selected>Tríades</option><option value="tet">Tétrades</option></select></label><label>Tipo<select id="t251"><option value="maior">Maior</option><option value="nat">Menor Natural</option><option value="harm">Menor Harmônica</option><option value="mel">Menor Melódica</option></select></label><label>Tom (I)<select id="ton251"><option value="">Todos</option><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label title="Intervalo entre progressões, em segundos">Intervalo (s)<input id="gap251" type="number" min="0" max="60" step="1" value="1"></label></div>
+    <div class="campo" id="c251"><label>Acordes<select id="pac"><option value="tri" selected>Tríades</option><option value="tet">Tétrades</option></select></label><label>Tipo<select id="t251"><option value="maior">Maior</option><option value="nat">Menor Natural</option><option value="harm">Menor Harmônica</option><option value="mel">Menor Melódica</option></select></label><label>Tom (I)<select id="ton251"><option value="">Todos</option><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label></div>
     <div class="campo" id="campo"><label>Escala<select id="esc"><option value="maior">Maior (Jônio)</option><option value="dor">Dórico</option><option value="fri">Frígio</option><option value="lid">Lídio</option><option value="mix">Mixolídio</option><option value="nat">Menor Natural (Eólio)</option><option value="loc">Lócrio</option><option value="mel">Menor Melódico</option><option value="harm">Menor Harmônica</option></select></label><label>Tonalidade<select id="ton"><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label>Acordes<select id="tip"><option value="tri">Tríades</option><option value="tet">Tétrades</option><option value="both">Ambas</option></select></label></div>
-    <div class="campo" id="cpoli"><label>Tipo<select id="tpol"><option value="cores">Todos (4 cores)</option><option value="II">II sobre I</option><option value="b7">♭VII sobre I</option><option value="b3">♭III sobre I</option><option value="b2">♭II sobre I</option><option value="m7">m7 = ♭III sobre 1 e 8</option><option value="d7M">7M = maior + menor na 3ª</option><option value="dm7">m7 = menor + maior na 3ª</option><option value="d7">7 = maior + diminuto na 3ª</option><option value="dm7b5">m7b5 = diminuto + menor na 3ª</option><option value="ddim7">°7 = diminuto + diminuto na 3ª</option><option value="dmM7">mM7 = menor + aumentado na 3ª</option><option value="daug">maj7#5 = aumentado + maior na 3ª</option><option value="decomp">Decomposições na 3ª (todas)</option><option value="f9M">7M(9) = maior + maior na 5ª</option><option value="f9">9 = maior + menor na 5ª</option><option value="fm9">m9 = menor + menor na 5ª</option><option value="fmM9">mMaj9 = menor + maior na 5ª</option><option value="f7b9">7(b9) = maior + diminuto na 5ª</option><option value="fm7b9">m7(b9) = menor + diminuto na 5ª</option><option value="decomp5">Decomposições na 5ª (todas)</option><option value="g9s11">7M(9)#11 = maior + menor na 7ª maior</option><option value="h9m11">m7(9)11 = menor + maior na 7ª menor</option><option value="decomp7">Decomposições com 9ª, 11ª e 13ª (todas)</option><option value="k9m6">m7(9)6 = m7 + menor na 9ª</option><option value="k9m6b">m7(9)6 = 7M invertido + 7M (sem fundamental)</option></select></label></div><label>Ordem<select id="ord"><option value="def">Padrão (C D E F G A B)</option><option value="rand">Aleatório</option><option value="c5">Ciclo das 5ªs</option><option value="c4">Ciclo das 4ªs</option><option value="c3">Ciclo das 3ªs</option><option value="side">Side-slipping (2ª, 3ª, 4ª)</option></select></label><label>Voicing<select id="vx"><option value="">Fechado (padrão)</option><option value="d2">Drop 2</option><option value="d3">Drop 3</option><option value="d24">Drop 2 e 4</option><option value="shA">Shell A (1 3 7)</option><option value="shB">Shell B (1 7 3)</option><option value="op1">Aberto (1 5 3 7)</option><option value="op2">Aberto (1 5 7 3)</option><option value="op3">Aberto (1 7 3 5)</option><option value="rtA">Sem fundamental A (3 5 7 9)</option><option value="rtB">Sem fundamental B (7 9 3 5)</option><option value="kb">Kenny Barron curto (1 5 9 / 3 7)</option><option value="q4">Quartas (7 3 6 9 5)</option></select></label>
+    <div class="campo" id="cpoli"><label>Tipo<select id="tpol"><option value="cores">Todos (4 cores)</option><option value="II">II sobre I</option><option value="b7">♭VII sobre I</option><option value="b3">♭III sobre I</option><option value="b2">♭II sobre I</option><option value="m7">m7 = ♭III sobre 1 e 8</option><option value="d7M">7M = maior + menor na 3ª</option><option value="dm7">m7 = menor + maior na 3ª</option><option value="d7">7 = maior + diminuto na 3ª</option><option value="dm7b5">m7b5 = diminuto + menor na 3ª</option><option value="ddim7">°7 = diminuto + diminuto na 3ª</option><option value="dmM7">mM7 = menor + aumentado na 3ª</option><option value="daug">maj7#5 = aumentado + maior na 3ª</option><option value="decomp">Decomposições na 3ª (todas)</option><option value="f9M">7M(9) = maior + maior na 5ª</option><option value="f9">9 = maior + menor na 5ª</option><option value="fm9">m9 = menor + menor na 5ª</option><option value="fmM9">mMaj9 = menor + maior na 5ª</option><option value="f7b9">7(b9) = maior + diminuto na 5ª</option><option value="fm7b9">m7(b9) = menor + diminuto na 5ª</option><option value="decomp5">Decomposições na 5ª (todas)</option><option value="g9s11">7M(9)#11 = maior + menor na 7ª maior</option><option value="h9m11">m7(9)11 = menor + maior na 7ª menor</option><option value="decomp7">Decomposições com 9ª, 11ª e 13ª (todas)</option><option value="k9m6">m7(9)6 = m7 + menor na 9ª</option><option value="k9m6b">m7(9)6 = 7M invertido + 7M (sem fundamental)</option></select></label></div><label>Ordem<select id="ord"><option value="def">Padrão (C D E F G A B)</option><option value="rand">Aleatório</option><option value="c5">Ciclo das 5ªs</option><option value="c4">Ciclo das 4ªs</option><option value="c3">Ciclo das 3ªs</option><option value="side">Side-slipping (2ª, 3ª, 4ª)</option></select></label>
     <div class="rowline">
+    <label>Voicing<select id="vx"><option value="">Fechado (padrão)</option><option value="d2">Drop 2</option><option value="d3">Drop 3</option><option value="d24">Drop 2 e 4</option><option value="shA">Shell A (1 3 7)</option><option value="shB">Shell B (1 7 3)</option><option value="op1">Aberto (1 5 3 7)</option><option value="op2">Aberto (1 5 7 3)</option><option value="op3">Aberto (1 7 3 5)</option><option value="rtA">Sem fundamental A (3 5 7 9)</option><option value="rtB">Sem fundamental B (7 9 3 5)</option><option value="kb">Kenny Barron curto (1 5 9 / 3 7)</option><option value="q4">Quartas (7 3 6 9 5)</option></select></label>
     <label>Tocar como<select id="mode"><option value="arp">Arpejo</option><option value="block" selected>Acorde</option></select></label>
     <label>Exibir nas teclas<select id="lab"><option value="note">Nota</option><option value="int">Intervalo</option><option value="both">Ambos</option><option value="none">Não exibir</option></select></label>
-    <label>Oitavas<select id="oct"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Iniciar em<select id="octs"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option><option value="6">C6</option></select></label>
-    <label>Som após (s)<input id="dly" type="number" min="0" max="60" step="0.5" value="3"></label>
+    <label class="oit">Oitavas<select id="oct"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="oit">Oitava inicial<select id="octs"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option><option value="6">C6</option></select></label>
     </div>
     <div class="chkgrid">
       <label class="chk"><input type="checkbox" id="cb" checked>Incluir ♭</label>
@@ -343,7 +374,7 @@ body.aval .mrow label{display:none}
   <div class="kbwrap" id="kbw"><svg id="kb" viewBox="0 0 1680 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Teclado de piano"></svg></div>
   <div class="lgrow"><button id="nxl" class="nx" type="button" disabled title="Avançar com a mão esquerda" aria-label="Avançar com a mão esquerda">Próximo</button><div class="mkself" role="group" aria-label="Tocou certo?"><span>Tocou certo?</span><button id="mkOk" type="button">Acertei</button><button id="mkBad" type="button">Errei</button></div><div class="legend" id="leg"><span><i style="background:var(--root)"></i>Fundamental</span><span><i style="background:var(--on)"></i>Demais notas</span><span><i style="background:var(--bass)"></i>Baixo (inversão)</span></div><button id="nxr" class="nx" type="button" disabled title="Avançar com a mão direita" aria-label="Avançar com a mão direita">Próximo</button></div></div>
 </section>
-<aside class="card side"><h2>Já exibidos <span id="hc"></span><button id="sumBtn" type="button">Resumo</button></h2><div class="avg" id="avg"></div><p class="empty" id="hempty">Os acordes e suas notas aparecem aqui conforme o treino avança.</p><div class="histwrap"><ol class="hist" id="hist"></ol></div><div class="ver" id="ver"></div></aside>
+<aside class="card side"><h2>Já exibidos <span id="hc"></span></h2><div class="avg" id="avg"></div><p class="empty" id="hempty">Os acordes e suas notas aparecem aqui conforme o treino avança.</p><div class="histwrap"><ol class="hist" id="hist"></ol></div><div class="ver" id="ver"></div></aside>
 </div>
 </main>
 <div class="mt-pan" id="mtPan" role="group" aria-label="Metrônomo" hidden>
@@ -352,6 +383,8 @@ body.aval .mrow label{display:none}
   <div class="mt-l"><label for="cont">Countdown<small>cliques antes de começar</small></label><div class="mt-n"><select id="cont" autocomplete="off"><option value="0">OFF</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></div></div>
   <div class="mt-l"><label for="secs">Trocar de acorde a cada<small id="secsN"></small></label><div class="mt-n"><button type="button" id="secsMenos" aria-label="Menos cliques por acorde">−</button><input type="number" id="secs" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="32" step="1" value="1"><button type="button" id="secsMais" aria-label="Mais cliques por acorde">+</button></div></div>
   <div class="mt-l"><label for="rep">Ciclos<small>quantas vezes a lista se repete</small></label><div class="mt-n"><select id="rep" autocomplete="off"><option value="0">Sem parar</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option><option value="100">100</option></select></div></div>
+  <div class="mt-l"><label for="gap251">Intervalo entre séries<small>segundos de pausa</small></label><div class="mt-n"><button type="button" id="gap251Menos" aria-label="Diminuir: Intervalo entre séries">−</button><input type="number" id="gap251" inputmode="decimal" enterkeyhint="done" autocomplete="off" min="0" max="60" step="1" value="1"><button type="button" id="gap251Mais" aria-label="Aumentar: Intervalo entre séries">+</button></div></div>
+  <div class="mt-l"><label for="dly">Som do acorde após<small>segundos de espera</small></label><div class="mt-n"><button type="button" id="dlyMenos" aria-label="Diminuir: Som do acorde após">−</button><input type="number" id="dly" inputmode="decimal" enterkeyhint="done" autocomplete="off" min="0" max="60" step="0.5" value="3"><button type="button" id="dlyMais" aria-label="Aumentar: Som do acorde após">+</button></div></div>
   <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clk" autocomplete="off"></label>
 </div>
 <div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
@@ -360,7 +393,7 @@ body.aval .mrow label{display:none}
 </div>
 <div class="midihelp" id="resBox" role="dialog" aria-labelledby="resT" hidden>
   <h2 id="resT">Resultado da avaliação</h2><div id="resB"></div>
-  <div class="acts"><button id="resSum" type="button">Ver resumo</button><button class="play" id="resClose" type="button">Fechar</button></div>
+  <div class="acts"><button id="resSum" type="button">Ver resultados</button><button class="play" id="resClose" type="button">Fechar</button></div>
 </div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle"><header><h2 id="sumTitle"></h2><button id="sumClose" type="button">Fechar</button></header><div id="sumBody"></div></dialog>
 <dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle"><form id="alForm" method="dialog"><h2 id="alTitle"></h2><p id="alText"></p><input id="alName" type="text" maxlength="30" autocomplete="off" aria-label="Nome do usuário">
@@ -376,8 +409,8 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.30 · 30/12/2026';
-const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
+const VERSAO='Key Chord Academy, v1.33 · 30/12/2026';
+const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
 // gVer = um acorde da lista "Já exibidos" foi tocado; gPeek = qual, com a avaliação pausada (-1: nenhum)
@@ -861,7 +894,7 @@ function renderHist(){
 }
 // redesenha o acorde atual mantendo o voicing ou o encadeamento em uso
 function refresh(){forcePos=gVoc[gPeek<0?gI:gPeek]||null;update();forcePos=null;}
-const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','vx','bpm','tpol','ton251','bpmn','bpmMenos','bpmMais','secsMenos','secsMais','pac'];
+const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','gap251Menos','gap251Mais','vx','bpm','tpol','ton251','bpmn','bpmMenos','bpmMais','secsMenos','secsMais','pac'];
 function setRun(on){
   gRun=on;
   ['stop','pause','prev','next','nxl','nxr'].forEach(k=>$(k).disabled=!on);
@@ -1021,13 +1054,20 @@ function renderAvg(){
 // atraso do som: o acorde aparece primeiro e o som sai depois, para dar tempo de montar
 function sndDelay(){const d=Math.max(0,parseFloat($('dly').value)||0);return espera()?d:Math.max(0,Math.min(d,gSecs-0.5));}
 function fireSound(){gSndOn=false;play();}
-// intervalo antes do próximo 251 (só na lista 251)
-function gapMs(){if(!isProg($('list').value))return 0;const g=Math.min(60,Math.max(0,parseFloat($('gap251').value)||0))*1000,iv=60000/Math.min(200,Math.max(5,Number($('bpm').value)));return Math.round(g/iv)*iv;}
+// os dois tempos em segundos do Metrônomo: de 0 a 60
+[['gap251',1],['dly',.5]].forEach(([k,p])=>{
+  const e=$(k),poe=v=>{e.value=Math.min(60,Math.max(0,Math.round(v/p)*p||0));},muda=d=>{poe((parseFloat(e.value)||0)+d);e.dispatchEvent(new Event('change',{bubbles:true}));};
+  e.addEventListener('focus',()=>e.select());e.addEventListener('blur',()=>poe(parseFloat(e.value)));
+  $(k+'Menos').addEventListener('click',()=>muda(-1));$(k+'Mais').addEventListener('click',()=>muda(1));
+});
+// pausa entre as séries: entre uma progressão e a próxima e, nas outras listas, entre um ciclo e o próximo
+const novaSerie=i=>gStarts.size?gStarts.has(i):gCiclo>1&&i%gCiclo===0&&(!gCic||i<gTot());
+function gapMs(){const g=Math.min(60,Math.max(0,parseFloat($('gap251').value)||0))*1000,iv=60000/Math.min(200,Math.max(5,Number($('bpm').value)));return Math.round(g/iv)*iv;}
 function startRest(){
   TL.marca({rot:'Intervalo',tq:tlBatida()});
   gResting=true;gDur=gapMs();gStart=Date.now();
   const ton=gStarts.get(gI+1);
-  const say=()=>{if(gPaused)return;const rem=Math.max(0,Math.ceil((gDur-(Date.now()-gStart))/1000));$('prog').textContent='Próxima progressão ('+ton+') em '+rem+' s';};
+  const say=()=>{if(gPaused)return;const rem=Math.max(0,Math.ceil((gDur-(Date.now()-gStart))/1000));$('prog').textContent=(ton?'Próxima progressão ('+ton+')':'Próxima série')+' em '+rem+' s';};
   say();gTick=setInterval(say,250);
   gT=setTimeout(advance,gDur);
 }
@@ -1035,7 +1075,7 @@ function advance(){
   const was=gRev;clearTimeout(mAdv);midiFlush();
   if(isEval()&&!was&&!gResting){if(!gRev)endAnswer();return;}
   if(!gResting)recTime(gI);
-  if(!gResting&&gStarts.has(gI+1)&&gapMs()>0){startRest();return;}
+  if(!gResting&&novaSerie(gI+1)&&gapMs()>0){startRest();return;}
   gResting=false;clearInterval(gTick);gI++;step();
 }
 function pause(){
@@ -1228,17 +1268,22 @@ function midiFlush(){
 // acorde novo na tela
 function midiNext(){marcaMostra(false);clearTimeout(mAdv);curHit=false;M.carry=M.att.length>0;setMarks([],()=>'held');feed('',M.ok?'Toque o acorde no teclado.':'');}
 // as notas de um acorde chegam com até uns 350 ms entre uma e outra. Certo, responde logo; senão, espera o resto
+/* Uma nota só vale de novo depois que a tecla é solta. Alguns teclados mandam cada nota duas vezes (duas portas ou canais), com pequeno atraso entre elas:
+   a repetição é ignorada com a tecla ainda pressionada, até 500 ms, para uma "nota solta" perdida não travar a tecla; já solta, só até 30 ms. */
+const notaOn=new Map();
+function repetida(n,now){const a=notaOn.get(n),r=!!a&&now-a.t<(a.seg?500:30);if(!r)notaOn.set(n,{t:now,seg:true});return r;}
+function soltou(n){const a=notaOn.get(n);if(a)a.seg=false;}
 function onMidi(e){
   noteSignal(e);
   const d=e.data;if(!d||d.length<3)return;
   const now=performance.now(),cmd=d[0]&0xf0,n=d[1];
   if(cmd===0x80||(cmd===0x90&&d[2]===0)){
-    M.held.delete(n);if(M.marks.get(n)==='held'){M.marks.delete(n);redraw();}
+    soltou(n);M.held.delete(n);if(M.marks.get(n)==='held'){M.marks.delete(n);redraw();}
     return;
   }
   if(cmd!==0x90)return;
-  if(n===M.lastN&&now-M.lastT<30)return;    // mesma nota recebida em dobro (duas portas)
-  M.lastN=n;M.lastT=now;M.lastOn=Date.now();
+  if(repetida(n,now))return;
+  M.lastOn=Date.now();
   tlNota(n,e.timeStamp);
   if(!M.att.length)setMarks([],()=>'held');
   M.held.set(n,M.lastOn);M.att.push(n);M.marks.set(n,'held');M.carry=false;
@@ -1284,7 +1329,7 @@ function volta(){
 function syncModo(){
   const v=$('modo').value==='aval';
   document.body.classList.toggle('aval',v);
-  $('dly').closest('label').style.opacity=v?0.4:1;   // na Avaliação, o som sai junto com a resposta
+  $('dly').closest('.mt-l').style.opacity=v?0.4:1;   // na Avaliação, o som sai junto com a resposta
 }
 $('modo').addEventListener('change',()=>{
   syncModo();gVer=false;refresh();
@@ -1560,7 +1605,7 @@ const teto=m=>[1,2,4,6,10,20,40,60,100,200].find(v=>v>=m)||Math.ceil(m/100)*100;
 function renderResumo(){
   const h=loadTreinos().slice().sort((a,b)=>a.t-b.t),by=new Map();
   h.forEach(r=>{if(!by.has(r.k))by.set(r.k,[]);by.get(r.k).push(r);});
-  $('sumTitle').textContent=aluno?'Resumo: '+alunoNome():'Resumo sem usuário';
+  $('sumTitle').textContent=aluno?'Resultados de '+alunoNome():'Resultados sem usuário';
   const semU=aluno?'':'<p class="semu"><span>Você está sem usuário: estes treinos somem ao fechar a página. '+(antigos()?'Há treinos salvos antes neste aparelho, e você pode trazê-los ao criar um usuário.':'Para guardar os próximos, crie um usuário.')+'</span><button type="button" data-novo>Criar usuário</button></p>';
   if(!h.length){$('sumBody').innerHTML=semU+'<p>Ainda não há treinos'+(aluno?' salvos':'')+'. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também conta, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
   if(!by.has(sumSel))sumSel=h[h.length-1].k;
@@ -1585,6 +1630,9 @@ function renderResumo(){
   }
 }
 function openResumo(){$('resBox').hidden=true;$('resumo').showModal();renderResumo();$('resumo').scrollTop=0;}
+// o aviso do topo divide a linha com o usuário: se não couber em duas linhas, a letra diminui
+const progCabe=()=>{const e=$('prog');e.classList.remove('mini');e.classList.toggle('mini',e.scrollHeight>e.clientHeight+1);};
+new MutationObserver(progCabe).observe($('prog'),{childList:true,characterData:true,subtree:true});window.addEventListener('resize',progCabe);
 $('sumBtn').addEventListener('click',openResumo);$('resSum').addEventListener('click',openResumo);
 $('sumClose').addEventListener('click',()=>$('resumo').close());
 $('sumBody').addEventListener('change',e=>{if(e.target.id==='sumSel'){sumSel=e.target.value;renderResumo();}});
@@ -2271,6 +2319,94 @@ function criaMetronomo(o){
   return {mostra,ciclos:()=>+q(o.ciclos).value||0,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
 }
 /* ===== fim do bloco Metrônomo ===== */
+/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+   O que muda de um aplicativo para outro vem em "o":
+   app; depoisDe: o botão "?" fica à direita deste elemento; objetivo: [parágrafos]; faz: [itens]; passos: [itens];
+   funcoes: [[título, [[nome, texto], ...]], ...]; troca: o campo do Metrônomo que só este aplicativo tem, [nome, texto] ou null; extras: outros campos do Metrônomo só dele;
+   fimClick: complemento do BPM; resultados: [nome do botão, texto]; semMidi: texto */
+function criaAjuda(o){
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+  const bt=el('button','aj-bt','?');bt.type='button';bt.id='ajBt';bt.title='Ajuda';bt.setAttribute('aria-label','Ajuda');o.depoisDe.after(bt);
+  const comuns=[
+    ['Metrônomo',[
+      ['Abrir e fechar','Toque em Metrônomo para ver ou esconder o painel.'],
+      ['BPM','A velocidade, em cliques por minuto.'+(o.fimClick||'')],
+      ['Cliques por compasso','De quantos em quantos cliques vem o clique mais forte.'],
+      ['Countdown','Quantos cliques contam antes de o exercício começar. Em OFF, começa na hora.'],
+      ...(o.troca?[o.troca]:[]),
+      ['Ciclos','Quantas vezes o exercício se repete, de 1 a 100. Uma barra fina mostra quanto já foi feito. Em “Sem parar”, só termina quando você tocar em Parar.'],
+      ...(o.extras||[]),
+      ['Som ativado','Liga ou desliga só o som do click. O som das notas é separado.']]],
+    ['Timeline',[
+      ['Ativar timeline','Marque antes de tocar para registrar o tempo de cada nota. Desmarcada, nada é registrado.'],
+      ['O que aparece','Uma linha do tempo com os marcadores do exercício e as notas que você tocou: no tempo, adiantadas, atrasadas ou erradas.'],
+      ['No tempo do click','No fim, mostra a porcentagem de notas tocadas dentro da folga permitida. A folga depende da velocidade e vai até 0,2 segundo para cada lado.'],
+      ['Ver tudo, − e +','Mostram o exercício inteiro ou mudam o zoom.']]],
+    ['Gravações',[
+      ['Gravar','Escolha a entrada de áudio, dê um nome, se quiser, e toque em Começar a gravar. O som vem do teclado ligado por USB, se ele aparecer na lista, ou do microfone.'],
+      ['Parar','A gravação termina sozinha no fim do exercício. Em “Sem parar”, ou se você interromper, toque em Parar gravação.'],
+      ['Gravações','Ouvir, compartilhar, baixar, renomear ou apagar o que foi gravado. Compartilhar serve para enviar ao professor.']]],
+    ['Teclado MIDI',[
+      ['Conectar','Ligue o teclado ao aparelho por USB, abra a página no Chrome ou no Edge e toque no botão do teclado. Se o navegador pedir, permita o acesso.'],
+      ['Conferir','O número ao lado de ♪ aumenta a cada nota recebida.'],
+      ['iPhone e iPad','Nesses aparelhos, os navegadores não recebem as notas do teclado. O restante funciona normalmente.'],
+      ['Sem o teclado',o.semMidi]]],
+    ['Usuário e '+o.resultados[0],[
+      ['Usuário','Crie um usuário para guardar resultados e gravações. Cada pessoa pode ter o seu. Em “Sem usuário”, tudo some ao fechar a página.'],
+      [o.resultados[0],o.resultados[1]],
+      ['Onde fica salvo','Só neste aparelho e neste navegador. Limpar os dados do site apaga tudo. Cada aplicativo tem os seus próprios usuários.']]]
+  ];
+  const dlg=el('dialog','aj-dlg');dlg.id='ajDlg';dlg.setAttribute('aria-labelledby','ajTit');
+  const cab=el('header'),h=el('h2','','Ajuda do '+o.app),f=el('button','','Fechar');h.id='ajTit';f.type='button';cab.append(h,f);
+  const lista=(t,a)=>{const l=el(t);a.forEach(x=>l.append(el('li','',x)));return l;};
+  const grupo=(t,a)=>{const g=el('section');g.append(el('h4','',t));a.forEach(([n,its])=>{const d=el('details'),c=el('div'),dl=el('dl');d.append(el('summary','',n));its.forEach(([k,v])=>dl.append(el('dt','',k),el('dd','',v)));c.append(dl);d.append(c);g.append(d);});return g;};
+  dlg.append(cab,el('h3','','Objetivo'),...o.objetivo.map(x=>el('p','',x)),el('h3','','O que dá para fazer'),lista('ul',o.faz),el('h3','','Como começar'),lista('ol',o.passos),
+    grupo('Funções do '+o.app,o.funcoes),grupo('Ferramentas dos três aplicativos',comuns));
+  document.body.append(dlg);
+  bt.onclick=()=>{dlg.showModal();dlg.scrollTop=0;};
+  f.onclick=()=>dlg.close();
+  dlg.addEventListener('keydown',e=>e.stopPropagation()); // os atalhos do exercício não valem dentro do quadro
+}
+/* ===== fim do bloco Ajuda ===== */
+criaAjuda({
+  app:'Key Chord Academy',depoisDe:$('sumBtn'),
+  objetivo:['Ajudar você a montar acordes com rapidez e segurança: do acorde maior aos voicings de jazz, em todos os tons, até reconhecer o nome e tocar sem pensar.'],
+  faz:['Ver as notas, a fórmula e o desenho no teclado de cada acorde, e ouvir como ele soa.',
+    'Treinar listas de um tipo de acorde, progressões, campos harmônicos e poliacordes.',
+    'Praticar inversões, encadeamento e voicings, como drop 2, shell e sem fundamental.',
+    'Tocar no teclado MIDI e saber na hora o que faltou ou sobrou no acorde.',
+    'Ser avaliado só pelo nome do acorde e acompanhar acertos e tempo de resposta.'],
+  passos:['Escolha a Lista de acordes e a Ordem.','Marque as inversões ou escolha um Voicing.','Ajuste no Metrônomo a velocidade e de quantos em quantos cliques o acorde muda.','Toque em Iniciar.'],
+  funcoes:[
+    ['Modos',[
+      ['Estudo','Mostra o acorde com as notas no teclado. Com o MIDI, espera você acertar. Sem o MIDI, muda no tempo do metrônomo.'],
+      ['Avaliação','Mostra só o nome do acorde, com tempo para responder. Depois aparece a formação. O botão Dica mostra as notas antes, e o uso fica anotado no resultado.']]],
+    ['O que estudar',[
+      ['Lista','Um tipo de acorde, uma progressão, o Campo Harmônico ou os poliacordes. Os campos ao lado mudam conforme a lista: escala, tom, tríades ou tétrades.'],
+      ['Ordem','Padrão, aleatória, pelos ciclos de 3ªs, 4ªs ou 5ªs, ou side-slipping.'],
+      ['Incluir ♭, Incluir ♯ e notas raras','Quais fundamentais entram na lista. C♭, F♭, B♯ e E♯ são opcionais.'],
+      ['Evitar ♯♯ e ♭♭','Troca nomes com acidente dobrado por outros mais simples.']]],
+    ['Como montar o acorde',[
+      ['Voicing','A distribuição das notas: fechado, drops, shells, abertos, sem fundamental e quartas.'],
+      ['Root, 1ª, 2ª e 3ª inversão','Quais posições entram no treino. A 3ª só vale para acordes com sétima.'],
+      ['Encadeamento','Monta cada acorde perto do anterior, com o mínimo de movimento da mão.']]],
+    ['O teclado e o som',[
+      ['Tocar como','O som sai como arpejo, nota por nota, ou como acorde.'],
+      ['Exibir nas teclas','Nota, intervalo, os dois ou nada.'],
+      ['Oitavas e Oitava inicial','O tamanho do teclado desenhado e a oitava em que ele começa.'],
+      ['Alto-falante','Liga ou desliga o som do acorde.']]],
+    ['Durante o treino',[
+      ['Pausar e Parar','Interrompem por um momento ou encerram.'],
+      ['Voltar e Avançar','Mudam de acorde. No computador, use também as setas do teclado.'],
+      ['Próximo','Os dois botões grandes fazem o mesmo, um para cada mão.'],
+      ['Avançar ao acertar','Marcado, passa sozinho para o próximo acorde quando você acerta.'],
+      ['Já exibidos','A lista dos acordes do treino. Toque em um deles para rever.'],
+      ['Restaurar padrões','Volta as opções ao começo. Pede confirmação.']]]],
+  troca:['Trocar de acorde a cada','Quantos cliques dura cada acorde.'],
+  extras:[['Intervalo entre séries','Quantos segundos de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo.'],['Som do acorde após','No Estudo, quantos segundos o aplicativo espera antes de tocar o acorde, para você tentar primeiro.']],
+  resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Compare com o anterior e veja a evolução. Um treino interrompido também conta, a partir de 4 acordes.'],
+  semMidi:'No Estudo, os acordes mudam no tempo do metrônomo. Na Avaliação, você mesmo marca Acertei ou Errei.'
+});
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
 const TL=criaTimeline({
