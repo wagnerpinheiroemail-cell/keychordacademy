@@ -36,7 +36,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hdr .spk:has(input:checked){background:var(--on);border-color:var(--on);color:#fff}
 .hdr .spk:has(input:focus-visible){outline:3px solid var(--on);outline-offset:2px}
 .game .bar{flex-basis:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.game .bar i{display:block;height:100%;width:0;background:var(--on)}
+.game .bar i{display:block;height:100%;width:0;background:var(--on);transition:width .25s}
 #prog{flex-basis:100%;font-size:.85rem;font-weight:500;color:var(--ink)}
 .result{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:30px}
 .name{font-size:clamp(1.5rem,4.4vw,2.4rem);font-weight:700;line-height:1.15}
@@ -331,7 +331,7 @@ body.aval .mrow label{display:none}
     <button id="next" type="button" disabled>Avançar</button>
     
     </div>
-    <div class="bar"><i id="bar"></i></div>
+    <div class="bar" aria-hidden="true" style="visibility:hidden"><i id="bar"></i></div>
     
   </div>
   <div class="disp"><div class="result"><div class="rl"><div class="name" id="name"></div><div class="notes" id="notes"></div></div><div class="how" id="how"></div></div>
@@ -371,7 +371,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.26 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.27 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -903,7 +903,8 @@ function clkTick(){
   }
 }
 $('clk').addEventListener('change',()=>clkSync());
-function resetBar(){const b=$('bar');b.style.transition='none';b.style.width='0';}
+// barra fina: quanto dos ciclos já foi pedido, contando o acorde da tela; em "Sem parar" não aparece
+function barra(){const n=gRun?gTot():0,b=$('bar');b.parentNode.style.visibility=n?'':'hidden';b.style.width=n?Math.min(100,(gI+1)/n*100)+'%':'0';}
 function stopGame(msg){
   TL.fim();
   if(ac)stRelease(ac,ac.currentTime);
@@ -911,7 +912,7 @@ function stopGame(msg){
   clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);gT=null;clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);gPaused=false;$('pause').textContent='Pausar';
   gRev=false;marcaMostra(false);
   if(hideNotes){hideNotes=false;refresh();renderHist();}
-  resetBar();setRun(false);
+  setRun(false);barra();
   if(msg)$('prog').innerHTML=msg;
 }
 /* Ciclos: gCic (0 = sem parar), gCiclo acordes em cada um. Cada ciclo é montado (gMais) quando o anterior chega ao último acorde; gGer: quantos já foram */
@@ -933,9 +934,7 @@ function step(){
   if($('snd').checked&&!isEval()){const d=sndDelay();if(d<=0)play();else{gSndOn=true;gS=setTimeout(fireSound,d*1000);}}
   $('prog').textContent=ondeTxt();
   gShown=Math.max(gShown,gI);renderHist();
-  resetBar();if(espera())return;
-  void $('bar').offsetWidth;
-  const b=$('bar');b.style.transition='width '+gSecs+'s linear';b.style.width='100%';
+  barra();if(espera())return;
   gT=setTimeout(advance,Math.max(0,gTgt-Date.now()));
 }
 $('start').addEventListener('click',()=>{
@@ -1022,8 +1021,6 @@ function gapMs(){if(!isProg($('list').value))return 0;const g=Math.min(60,Math.m
 function startRest(){
   TL.marca({rot:'Intervalo',tq:tlBatida()});
   gResting=true;gDur=gapMs();gStart=Date.now();
-  const b=$('bar');resetBar();void b.offsetWidth;
-  b.style.transition='width '+gDur/1000+'s linear';b.style.width='100%';
   const ton=gStarts.get(gI+1);
   const say=()=>{if(gPaused)return;const rem=Math.max(0,Math.ceil((gDur-(Date.now()-gStart))/1000));$('prog').textContent='Próxima progressão ('+ton+') em '+rem+' s';};
   say();gTick=setInterval(say,250);
@@ -1038,18 +1035,15 @@ function advance(){
 }
 function pause(){
   if(!gRun)return;
-  const b=$('bar');
   if(!gPaused){
     TL.pausa(true);gPaused=true;gEl=Date.now()-gStart;gPauseAt=Date.now();clearTimeout(gS);if(ac)stRelease(ac,ac.currentTime);
     clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);
-    b.style.transition='none';b.style.width=getComputedStyle(b).width;
     $('pause').textContent='Continuar';
   }else{
     volta();gPaused=false;TL.pausa(false);
     gPausedMs+=Date.now()-gPauseAt;const rem=Math.max(0,gDur-gEl);
     gStart=Date.now()-gEl;
-    if(espera()&&!gResting)resetBar();
-    else{void b.offsetWidth;b.style.transition='width '+rem/1000+'s linear';b.style.width='100%';gT=setTimeout(advance,rem);}
+    if(!espera()||gResting)gT=setTimeout(advance,rem);
     if(gSndOn)gS=setTimeout(fireSound,Math.max(0,sndDelay()*1000-gEl));
     $('pause').textContent='Pausar';
     if(curHit&&!gResting&&!isEval())autoAdv();
@@ -1185,9 +1179,8 @@ function okTxt(){const n=gOk.filter(Boolean).length;return n||gTry.some(Boolean)
 // o teclado conectou ou caiu no meio do Estudo: passa a esperar o acerto ou volta a trocar por tempo
 function retoma(){
   if(!gRun||isEval()||gResting)return;
-  clearTimeout(gT);resetBar();if(espera())return;
+  clearTimeout(gT);if(espera())return;
   gDur=gSecs*1000;gStart=Date.now();gEl=0;if(gPaused)return;
-  const b=$('bar');void b.offsetWidth;b.style.transition='width '+gSecs+'s linear';b.style.width='100%';
   gT=setTimeout(advance,gDur);
 }
 $('adv').addEventListener('change',()=>{if(gRun&&curHit&&!gPaused&&!gResting&&!isEval())autoAdv();else clearTimeout(mAdv);});
@@ -1254,7 +1247,7 @@ function endAnswer(){
   gRev=true;gDone[gI]=true;gUsed=gUsed||M.ok;
   clearTimeout(gT);clearTimeout(gS);
   if(!curHit){if(M.ok)TL.resp(false);setMarks([],()=>'held');feed('bad',M.ok?'Não foi dessa vez. Veja a formação.':'');}
-  hideNotes=false;refresh();renderHist();resetBar();
+  hideNotes=false;refresh();renderHist();
   if($('snd').checked)play();
   const marca=!M.ok&&!curHit;
   gDur=curHit?1200:marca?6000:2500;gStart=Date.now();gT=setTimeout(advance,gDur);
