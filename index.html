@@ -283,6 +283,7 @@ body.aval .mrow label{display:none}
 .mt-n button{width:40px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mt-n input{width:54px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;text-align:center;-moz-appearance:textfield;appearance:textfield}
 .mt-n select{width:134px;margin:0;padding:0 10px;border:0;border-radius:9px;background:var(--gv-bg);color:inherit;font:inherit;font-size:17px;font-weight:800}
+.mt-n .mt-cic{width:84px}.mt-n .mt-cic.sp{font-size:14px}
 .mt-n input::-webkit-outer-spin-button,.mt-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mt-n :disabled{opacity:.45;cursor:default}
 .mt-s{cursor:pointer}.mt-s input{flex:none;width:24px;height:24px;margin:0 8px 0 0;accent-color:var(--gv-pri)}
@@ -347,7 +348,7 @@ body.aval .mrow label{display:none}
   <div class="mt-l"><label for="comp">Cliques por compasso</label><div class="mt-n"><button type="button" id="compMenos" aria-label="Menos cliques por compasso">−</button><input type="number" id="comp" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="12" step="1" value="4"><button type="button" id="compMais" aria-label="Mais cliques por compasso">+</button></div></div>
   <div class="mt-l"><label for="cont">Countdown<small>cliques antes de começar</small></label><div class="mt-n"><select id="cont" autocomplete="off"><option value="0">OFF</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></div></div>
   <div class="mt-l"><label for="secs">Trocar de acorde a cada<small id="secsN"></small></label><div class="mt-n"><button type="button" id="secsMenos" aria-label="Menos cliques por acorde">−</button><input type="number" id="secs" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="32" step="1" value="1"><button type="button" id="secsMais" aria-label="Mais cliques por acorde">+</button></div></div>
-  <div class="mt-l"><label for="rep">Ciclos<small>quantas vezes a lista se repete</small></label><div class="mt-n"><button type="button" id="repMenos" aria-label="Menos ciclos">−</button><input type="number" id="rep" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="20" step="1" value="1"><button type="button" id="repMais" aria-label="Mais ciclos">+</button></div></div>
+  <div class="mt-l"><label for="rep">Ciclos<small>quantas vezes a lista se repete</small></label><div class="mt-n"><button type="button" id="repMenos" aria-label="Menos ciclos">−</button><input class="mt-cic" type="text" id="rep" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="9" title="De 1 a 999. Abaixo de 1: sem parar" value="1"><button type="button" id="repMais" aria-label="Mais ciclos">+</button></div></div>
   <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clk" autocomplete="off"></label>
 </div>
 <div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
@@ -371,7 +372,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.23 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.24 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -836,20 +837,21 @@ function histItem(x,i){
   const notes=pend?'':(gVoc[i]||positions(c)).map(p=>nm[p.p%12]).join(' ');
   return '<li data-i='+i+' tabindex=0 role=button'+(i===(gPeek<0?gI:gPeek)?' class=cur':'')+'>'+(gTm[i]!==undefined?'<i class=tm>'+fmt(gTm[i])+' s</i>':'')+(gOk[i]?'<i class="mk ok" title="Acertou no teclado">✓</i>':gTry[i]||(gUsed&&gDone[i])?'<i class="mk bad" title="Tentou e não acertou">✗</i>':'')+(degAt(i,x)?'<em>'+degAt(i,x)+'</em>':'')+'<b>'+disp(c.poli?(pend?polyResult(c):c.label):x)+'</b><span>'+notes+'</span></li>';
 }
+const HIST_MAX=400;
 function renderHist(){
   const n=gShown+1;
   $('hempty').style.display=n?'none':'';
-  $('hc').textContent=n?'('+n+' de '+gQ.length+')':'';renderAvg();
-  let html;
+  $('hc').textContent=n?'('+n+(gCic?' de '+gTot():'')+')':'';renderAvg();
+  let html;const de=Math.max(0,n-HIST_MAX);   // em treinos longos, só os últimos
   if(gStarts.size){
     // lista 251: cada 251 vira um bloco com o nome da tonalidade
     const groups=[];
     gQ.slice(0,n).forEach((x,i)=>{
       if(gStarts.has(i))groups.push({t:gStarts.get(i),items:[]});
-      groups[groups.length-1].items.push(histItem(x,i));
+      if(i>=de)groups[groups.length-1].items.push(histItem(x,i));
     });
-    html=groups.map(g=>'<li class=grp><div class=gh>'+gTag+' · '+g.t+'</div><ul>'+g.items.join('')+'</ul></li>').reverse().join('');
-  }else html=gQ.slice(0,n).map(histItem).reverse().join('');
+    html=groups.filter(g=>g.items.length).map(g=>'<li class=grp><div class=gh>'+gTag+' · '+g.t+'</div><ul>'+g.items.join('')+'</ul></li>').reverse().join('');
+  }else html=gQ.slice(de,n).map((x,i)=>histItem(x,i+de)).reverse().join('');
   const sc=$('hist').scrollTop;$('hist').innerHTML=html;$('hist').scrollTop=sc;
   fitHist();
 }
@@ -913,7 +915,13 @@ function stopGame(msg){
   resetBar();setRun(false);
   if(msg)$('prog').innerHTML=msg;
 }
+/* Ciclos: gCic (0 = sem parar), gCiclo acordes em cada um. Cada ciclo é montado (gMais) quando o anterior chega ao último acorde; gGer: quantos já foram */
+let gCic=1,gGer=1,gCiclo=0,gMais=null;
+function maisCiclo(){while(gMais&&gQ.length&&gI>=gQ.length-1&&(!gCic||gGer<gCic)){gQ=gQ.concat(gMais(gQ.at(-1)));gGer++;}}
+const gTot=()=>gCic?gGer<gCic?gCiclo*gCic:gQ.length:0;
+const ondeTxt=()=>'Acorde '+(gI+1)+(gCic?' de '+gTot():' · ciclo '+(Math.floor(gI/gCiclo)+1));
 function step(){
+  maisCiclo();
   gVer=false;gPeek=-1;
   if(gI>=gQ.length){endRun(isEval()?'Fim da avaliação.':'Fim! Todos os '+gQ.length+' acordes da lista <b>“'+$('list').selectedOptions[0].text+'”</b> foram exibidos.',true);return;}
   midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=isEval();gRev=false;if(isEval()){gDone[gI]=gOk[gI]=gTry[gI]=gHint[gI]=false;gTm[gI]=undefined;}gPaused=false;$('pause').textContent='Pausar';gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
@@ -924,7 +932,7 @@ function step(){
   curIdx=gI;chordStr=gQ[gI];update();forcePos=null;
   TL.marca({rot:curC?disp(curC.poli?polyResult(curC):curC.label):'',tq:tlBatida()});clkFase();
   if($('snd').checked&&!isEval()){const d=sndDelay();if(d<=0)play();else{gSndOn=true;gS=setTimeout(fireSound,d*1000);}}
-  $('prog').textContent='Acorde '+(gI+1)+' de '+gQ.length;
+  $('prog').textContent=ondeTxt();
   gShown=Math.max(gShown,gI);renderHist();
   resetBar();if(espera())return;
   void $('bar').offsetWidth;
@@ -951,8 +959,7 @@ $('start').addEventListener('click',()=>{
     // entre progressões, conta o tom e também o último acorde de uma com o primeiro da outra
     const ruim=(a,b)=>enarm(a,b)||(ch.get(a).length>0&&ch.get(b).length>0&&enarm(ch.get(a).at(-1),ch.get(b)[0]));
     ultTom=arrange(roots.slice(),ultTom,ruim);ultTom.forEach(t=>{dStarts.set(dAcc.length,t);chordsAny(t).forEach(([r,s,l])=>expand([[r,s]]).forEach(x=>{out.push(x);dAcc.push(l);}));});ultTom=ultTom.at(-1);return out;}:prev=>arrange(expand(items),prev);
-  const reps=Math.min(20,Math.max(1,parseInt($('rep').value)||1));$('rep').value=reps;
-  gQ=[];for(let k=0;k<reps;k++)gQ=gQ.concat(one(gQ.at(-1)));gDegArr=dAcc;gStarts=dStarts;
+  gCic=MT.ciclos();gGer=1;gMais=one;gQ=one();gCiclo=gQ.length;gDegArr=dAcc;gStarts=dStarts;
   kbN=21;
   if($('vx').value&&$('list').value==='Poli'){$('prog').textContent='Poliacordes não usam Voicing: escolha "Fechado (padrão)".';return;}
   if($('vx').value&&gQ.some(x=>!vpos(x,$('vx').value))){$('prog').textContent='Esse voicing precisa de acordes com sétima, terça e quinta. Use 7M, m7, 7, m7b5, Jazz, progressões ou Campo Harmônico em Tétrades.';return;}
@@ -1068,8 +1075,8 @@ $('bpmn').addEventListener('input',()=>{const v=Number($('bpmn').value);if(v>=0&
 $('bpmn').addEventListener('change',()=>{const v=Math.min(200,Math.max(5,Number($('bpmn').value)||60));$('bpmn').value=v;$('bpm').value=v;MT.mostra();});
 [['bpmMenos',-1],['bpmMais',1]].forEach(([id,d])=>$(id).addEventListener('click',()=>{const v=Number($('bpmn').value)||60;$('bpmn').value=((d<0?Math.ceil(v/5):Math.floor(v/5))+d)*5;$('bpmn').dispatchEvent(new Event('input',{bubbles:true}));$('bpmn').dispatchEvent(new Event('change',{bubbles:true}));}));
 $('bpmn').addEventListener('focus',()=>$('bpmn').select());
-// Ciclos e "Trocar de acorde a cada", no Metrônomo
-[['rep',20],['secs',32]].forEach(([k,max])=>{
+// "Trocar de acorde a cada", no Metrônomo
+[['secs',32]].forEach(([k,max])=>{
   const e=$(k),poe=v=>{e.value=Math.min(max,Math.max(1,v||1));};
   e.addEventListener('change',()=>poe(parseInt(e.value)));e.addEventListener('focus',()=>e.select());
   [['Menos',-1],['Mais',1]].forEach(([n,d])=>$(k+n).addEventListener('click',()=>{poe((parseInt(e.value)||1)+d);e.dispatchEvent(new Event('change',{bubbles:true}));}));
@@ -1275,7 +1282,7 @@ function volta(){
   if(gPeek<0)return;
   if(ac)stRelease(ac,ac.currentTime);
   gPeek=-1;gVer=false;hideNotes=isEval()&&!gRev;curIdx=gI;chordStr=gQ[gI];refresh();renderHist();
-  $('prog').textContent='Acorde '+(gI+1)+' de '+gQ.length;
+  $('prog').textContent=ondeTxt();
 }
 function syncModo(){
   const v=$('modo').value==='aval';
@@ -1475,7 +1482,7 @@ function exercicio(){
     if(!(b&&s))d.push(b?'sem ♯':s?'sem ♭':'só naturais');if(r)d.push('com C♭, F♭, B♯ e E♯');
   }
   if($('modo').value==='aval'&&!M.ok){k.push('solo');d.push('sem MIDI');}   // marcado pelo aluno: comparado só com os iguais
-  return {k:k.join('|'),m:$('modo').value,l:d.join(' · '),s:$('modo').value==='estudo'&&M.ok?null:gSecs,ord:txt('ord'),cic:+$('rep').value};
+  return {k:k.join('|'),m:$('modo').value,l:d.join(' · '),s:$('modo').value==='estudo'&&M.ok?null:gSecs,ord:txt('ord'),cic:MT.ciclos()};
 }
 // o que foi respondido até agora; null se nada foi tocado no teclado
 function apura(fim){
@@ -1484,7 +1491,7 @@ function apura(fim){
   const ok=idx.filter(i=>gOk[i]),m=avgOf(ok.map(i=>gTm[i]));
   const nm=x=>{const c=parse(x);return disp(c.poli?c.label:x);};
   return {bad:uniq(idx.filter(i=>!gOk[i]).map(i=>nm(gQ[i]))),
-    r:{t:Date.now(),...runCfg,n:idx.length,tot:gQ.length,fim:!!fim,ok:ok.length,pri:ok.filter(i=>!gTry[i]).length,dic:idx.filter(i=>gHint[i]).length,ms:m===null?null:Math.round(m*100)/100}};
+    r:{t:Date.now(),...runCfg,n:idx.length,tot:gTot()||gShown+1,fim:!!fim,ok:ok.length,pri:ok.filter(i=>!gTry[i]).length,dic:idx.filter(i=>gHint[i]).length,ms:m===null?null:Math.round(m*100)/100}};
 }
 const pct=r=>Math.round(r.ok/r.n*100),seg=r=>r.ms===null?'–':fmt(r.ms)+' s',pl=(k,a,b)=>k+' '+(k===1?a:b);
 const dia=(t,h)=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return z(d.getDate())+'/'+z(d.getMonth()+1)+(h?' '+z(d.getHours())+':'+z(d.getMinutes()):'/'+d.getFullYear());};
@@ -2176,11 +2183,14 @@ function criaTimeline(o){
    O botão recolhe e expande o quadro, que sempre começa recolhido. o = {bpm(): velocidade em uso, som: a caixa "Som ativado"}.
    compasso(): cliques por compasso, de 1 a 12; o primeiro de cada compasso soa mais agudo e mais forte (com 1, todos soam iguais).
    contagem(): cliques do countdown, de 0 (OFF) a 16; numero(n): mostra o número grande no meio da tela; 0 esconde.
+   ciclos(): de 1 a 999, ou 0 para "Sem parar"; o.ciclos é o id do campo, que aceita digitar, e os botões têm o mesmo id com Menos e Mais.
    mostra(): atualiza o botão; o aplicativo chama quando a velocidade ou o som mudam por outro caminho */
 function criaMetronomo(o){
   const q=id=>document.getElementById(id),cx=q('mt'),bt=q('mtBtn'),pan=q('mtPan'),cp=q('comp'),num=document.createElement('div');let n=4;
   num.className='mt-num';num.hidden=true;num.setAttribute('aria-hidden','true');document.body.append(num);
+  const ci=q(o.ciclos);let nc=0;
   const mostra=()=>{
+    if(document.activeElement!==ci)poeCic(lerCic());
     const v=Math.round(+cp.value);if(v>=1&&v<=12)n=v;
     q('mtVal').textContent=o.bpm();cx.classList.toggle('som',o.som.checked);
     bt.title=`${o.bpm()} BPM, ${n} ${n===1?'clique':'cliques'} por compasso, som ${o.som.checked?'ativado':'desativado'}`;
@@ -2191,6 +2201,11 @@ function criaMetronomo(o){
     pan.style.top=(r.bottom+6+h<=H-4?r.bottom+6:r.top-6-h>=4?r.top-6-h:Math.max(4,H-h-4))+'px';
   }
   function abre(v){pan.hidden=!v;bt.setAttribute('aria-expanded',String(v));if(v){mostra();lugar();}}
+  const lerCic=()=>/^\d+$/.test(ci.value.trim())?Math.min(999,+ci.value):/^sem/i.test(ci.value.trim())?0:nc;   // vazio ou inválido: fica o que estava
+  const poeCic=v=>{nc=Math.min(999,Math.max(0,v));ci.value=nc||'Sem parar';ci.classList.toggle('sp',!nc);};
+  poeCic(lerCic());
+  ci.addEventListener('change',()=>poeCic(lerCic()));ci.addEventListener('focus',()=>ci.select());
+  [['Menos',-1],['Mais',1]].forEach(([k,d])=>q(o.ciclos+k).addEventListener('click',()=>{poeCic(lerCic()+d);ci.dispatchEvent(new Event('change',{bubbles:true}));}));
   const comp=v=>{cp.value=Math.min(12,Math.max(1,v));mostra();};
   bt.addEventListener('click',()=>abre(pan.hidden));
   document.addEventListener('pointerdown',e=>{if(!pan.hidden&&!pan.contains(e.target)&&!cx.contains(e.target))abre(false);},true);
@@ -2199,13 +2214,13 @@ function criaMetronomo(o){
   addEventListener('scroll',e=>{if(!pan.hidden&&e.target.contains&&e.target.contains(cx))lugar();},true);
   pan.addEventListener('keydown',e=>{   // o que é digitado aqui não vale como atalho do exercício
     e.stopPropagation();
-    if(e.key==='Enter'&&e.target.type==='number')e.target.blur();
+    if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox')e.target.blur();
   });
   [['compMenos',-1],['compMais',1]].forEach(([id,d])=>q(id).addEventListener('click',()=>{comp(n+d);cp.dispatchEvent(new Event('change',{bubbles:true}));}));
   cp.addEventListener('input',mostra);cp.addEventListener('change',()=>comp(n));cp.addEventListener('focus',()=>cp.select());
   o.som.addEventListener('change',mostra);
   mostra();
-  return {mostra,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
+  return {mostra,ciclos:lerCic,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
 }
 /* ===== fim do bloco Metrônomo ===== */
 
@@ -2220,7 +2235,7 @@ function tlNota(n,ts){
   TL.nota(n,{ts,ok:pede?cur.some(x=>x.p%12===mpc(n))||!noRoot([n]).length:null,pend:isEval()&&!!pede});
 }
 
-const MT=criaMetronomo({bpm:()=>Math.min(200,Math.max(5,Number($('bpm').value))),som:$('clk')});
+const MT=criaMetronomo({bpm:()=>Math.min(200,Math.max(5,Number($('bpm').value))),som:$('clk'),ciclos:'rep'});
 cfgLoad();if(pacNovo)pacPadrao();   // configuração salva antes de existir a escolha
 $('bpmn').value=Math.max(5,Number($('bpm').value));MT.mostra();trocaTxt();
 lastDL=!!DL[$('list').value];
