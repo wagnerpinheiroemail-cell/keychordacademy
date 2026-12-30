@@ -177,6 +177,8 @@ body.aval .mrow label{display:none}
 .aluno{width:min(420px,94vw);padding-top:16px}
 .aluno input{width:100%;margin-top:12px;padding:9px 11px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 .aluno [hidden]{display:none}.aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
+.semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .aluno .del{background:var(--alert);border-color:var(--alert);color:#fff}
 .how .dica{padding:3px 14px;font-weight:700;border-color:var(--on);color:var(--on)}
 .resn{font-size:2rem;font-weight:700;line-height:1.2}
@@ -218,6 +220,8 @@ body.aval .mrow label{display:none}
 .gv-btn.on i{background:#fff;border-radius:2px}
 @media (max-width:480px){.gv-btn{padding:0 10px;font-size:14px}.gv-btn .gv-x{display:none}}
 .gv-dlg{margin:auto;width:min(640px,96vw);max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;padding:0 18px 18px;border:1px solid var(--gv-line);border-radius:14px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.45;text-align:left}
+.gv-aviso{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:60;max-width:92vw;padding:9px 18px;border:2px solid var(--gv-pri);border-radius:999px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;font-weight:700;text-align:center;pointer-events:none}
+.gv-aviso[hidden]{display:none}
 .gv-dlg::backdrop{background:#0009}
 .gv-dlg [hidden]{display:none!important}
 .gv-dlg header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:14px 0 10px;background:var(--gv-card)}
@@ -300,7 +304,7 @@ body.aval .mrow label{display:none}
 <div class="layout">
 <section class="card main">
   <div class="game">
-    <label>Aluno<select id="selAluno" autocomplete="off"></select></label>
+    <label>Usuário<select id="selAluno" autocomplete="off"></select></label>
     <label>Modo<select id="modo"><option value="estudo">Estudo</option><option value="aval">Avaliação</option></select></label>
     <label>Lista<select id="list"><optgroup label="Acordes (do mais fácil ao mais difícil)"><option value="Maiores">Major</option><option value="Menores">Minor</option><option value="7">7 (dominantes)</option><option value="m7">m7</option><option value="7M">7M (maj7)</option><option value="sus4">sus4</option><option value="sus2">sus2</option><option value="5">5</option><option value="6">6</option><option value="m6">m6</option><option value="dim">°</option><option value="aug">aug</option><option value="add9">add9</option><option value="m7b5">m7b5</option><option value="dim7">°7</option><option value="mM7">mM7</option><option value="aug7">aug7</option><option value="7-5">7-5</option><option value="7+5">7+5</option><option value="9">9</option><option value="m9">m9</option><option value="maj9">maj9</option><option value="7M(9)">7M(9)</option><option value="6/9">6/9</option><option value="11">11</option><option value="m11">m11</option><option value="maj11">maj11</option><option value="13">13</option><option value="m13">m13</option><option value="maj13">maj13</option></optgroup><optgroup label="MPB"><option value="P1625">I – VI – II – V</option><option value="251" selected>II – V – I</option><option value="P1645">I – VI – IV – V</option><option value="P13627">I – III7 – VI7 – II7 – V7</option><option value="Pb7">I – ♭VII – IV</option></optgroup><optgroup label="Jazz"><option value="251">II – V – I</option><option value="P16d25">I – VI – II – V</option><option value="P3625">III – VI – II – V – I</option><option value="Pii">IIø – V – i</option><option value="Pblues">Blues de 12 compassos</option></optgroup><optgroup label="Gospel / Worship"><option value="Pg1564">I – V – vi – IV</option><option value="Pg6415">vi – IV – I – V</option><option value="Pg1454">I – IV – V – IV</option><option value="P1625">I – vi – ii – V</option><option value="Pdim">I – #I° – ii – V</option><option value="251">II – V – I</option></optgroup><optgroup label="Outras progressões"><option value="Pcirc">Dominantes em cadeia (I–VI7–II7–V7)</option><option value="Ptri">251 com trítono (ii–♭II7–I)</option><option value="Pivm">Subdominante menor (IV–iv–I)</option><option value="Pgar">Bossa: I – II7 – ii – ♭II7</option><option value="Pback">Backdoor (iv7–♭VII7–I)</option><option value="Pmin">Menor: i – ♭VI – iiø – V</option><option value="Pand">Andaluza (i–♭VII–♭VI–V)</option></optgroup><optgroup label="Outras listas (A–Z)"><option value="Campo Harmônico">Campo Harmônico</option><option value="Drop2">Drop 2</option><option value="Drop24">Drop 2 e 4</option><option value="Drop3">Drop 3</option><option value="Jazz7">Jazz: 7M · m7 · 7</option><option value="Poli">Poliacordes</option></optgroup></select></label>
     <div class="campo" id="c251"><label>Acordes<select id="pac"><option value="tri" selected>Tríades</option><option value="tet">Tétrades</option></select></label><label>Tipo<select id="t251"><option value="maior">Maior</option><option value="nat">Menor Natural</option><option value="harm">Menor Harmônica</option><option value="mel">Menor Melódica</option></select></label><label>Tom (I)<select id="ton251"><option value="">Todos</option><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label title="Intervalo entre progressões, em segundos">Intervalo (s)<input id="gap251" type="number" min="0" max="60" step="1" value="1"></label></div>
@@ -359,7 +363,8 @@ body.aval .mrow label{display:none}
   <div class="acts"><button id="resSum" type="button">Ver resumo</button><button class="play" id="resClose" type="button">Fechar</button></div>
 </div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle"><header><h2 id="sumTitle"></h2><button id="sumClose" type="button">Fechar</button></header><div id="sumBody"></div></dialog>
-<dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle"><form id="alForm" method="dialog"><h2 id="alTitle"></h2><p id="alText"></p><input id="alName" type="text" maxlength="30" autocomplete="off" aria-label="Nome do aluno">
+<dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle"><form id="alForm" method="dialog"><h2 id="alTitle"></h2><p id="alText"></p><input id="alName" type="text" maxlength="30" autocomplete="off" aria-label="Nome do usuário">
+<label class="alold" id="alOldL" hidden><input type="checkbox" id="alOld" autocomplete="off"><span>Trazer para este usuário os resultados e as gravações que já estavam salvos neste aparelho sem usuário</span></label>
 <div class="acts"><button type="button" id="alCancel">Cancelar</button><button type="submit" class="play" id="alOk"></button></div></form></dialog>
 <script>
 const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -371,7 +376,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.27 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.30 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1253,7 +1258,7 @@ function endAnswer(){
   gDur=curHit?1200:marca?6000:2500;gStart=Date.now();gT=setTimeout(advance,gDur);
   if(marca)marcaMostra(true);
 }
-/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o aluno marca se acertou. Sem marcar, segue adiante e o acorde não conta */
+/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o usuário marca se acertou. Sem marcar, segue adiante e o acorde não conta */
 function marcaMostra(v){document.body.classList.toggle('marca',v);}
 function marca(ok){
   if(!gRun||!gRev||gPeek>=0)return;
@@ -1388,9 +1393,10 @@ if(navigator.permissions&&navigator.requestMIDIAccess){
   navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')connectMidi();}).catch(()=>{});
 }
 
-/* ---------- Alunos ----------
+/* ---------- Usuários (no código e nas chaves salvas, "aluno") ----------
    Cadastro só deste aplicativo. Os outros dois ficam no mesmo endereço, por isso a chave leva o nome deste.
-   Lista salva: {lista:[{id,nome}],atual:id}. O id vazio é o aluno padrão, que sempre existe. */
+   Lista salva: {lista:[{id,nome}],atual:id}. O id vazio é "Sem usuário": nada é salvo, só fica na memória até fechar a página.
+   O que foi salvo com o id vazio em versões antigas continua no aparelho e pode ser trazido para um usuário novo (antigos, levaAntigos). */
 const ALUNOS_KEY='keyChordAcademy.alunos';
 let alunos=[],aluno='';
 function loadAlunos(){   // devolve o último aluno escolhido
@@ -1399,36 +1405,51 @@ function loadAlunos(){   // devolve o último aluno escolhido
   return d&&alunos.some(a=>a.id===d.atual)?d.atual:'';
 }
 function saveAlunos(){try{localStorage.setItem(ALUNOS_KEY,JSON.stringify({lista:alunos,atual:aluno}));return true;}catch(err){return false;}}
-const alunoNome=()=>(alunos.find(a=>a.id===aluno)||{nome:'Aluno padrão'}).nome;
+const alunoNome=()=>(alunos.find(a=>a.id===aluno)||{nome:'Sem usuário'}).nome;
 function renderAlunos(){
   const s=$('selAluno'),opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};
-  s.replaceChildren(opt('','Aluno padrão'),...alunos.map(a=>opt(a.id,a.nome)),opt('+','Adicionar aluno…'));
+  s.replaceChildren(opt('','Sem usuário'),...alunos.map(a=>opt(a.id,a.nome)),opt('+','Criar usuário…'));
   if(aluno)s.append(opt('-','Remover '+alunoNome()+'…'));
   s.value=aluno;
 }
-// troca de aluno: limpa o treino que está na tela, para não misturar com o do outro
+// troca de usuário: limpa o treino que está na tela, para não misturar com o do outro
 function setAluno(id){
   if(gRun)stopGame('');
   GV.trocaAluno();TL.limpa();aluno=id;gTm=[];gPrevAvg=null;gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
   $('resBox').hidden=true;gVer=false;renderAlunos();renderHist();update();
-  $('prog').textContent='Aluno: '+alunoNome()+'. Toque em Iniciar para treinar.';
+  $('prog').textContent=(aluno?'Usuário: '+alunoNome():'Sem usuário')+'. Toque em Iniciar para treinar.';
 }
 function openAluno(del){
   const n=$('alName');
   $('alunoDlg').dataset.del=del?aluno:'';
-  $('alTitle').textContent=del?'Remover '+alunoNome()+'?':'Adicionar aluno';
-  $('alText').textContent=del?'O aluno, os treinos e as gravações dele no Key Chord Academy serão apagados deste aparelho. O Harmony Academy e o Key Scale Academy não mudam. Não dá para desfazer.':'O nome fica salvo só neste aparelho e vale só para o Key Chord Academy.';
+  $('alTitle').textContent=del?'Remover '+alunoNome()+'?':'Criar usuário';
+  $('alText').textContent=del?'O usuário, os treinos e as gravações dele no Key Chord Academy serão apagados deste aparelho. O Harmony Academy e o Key Scale Academy não mudam. Não dá para desfazer.':'A partir de agora, os treinos e as gravações ficam salvos neste usuário, só no Key Chord Academy e neste aparelho.';
+  ofereceAntigos(!del);
   n.hidden=del;n.value='';
-  $('alOk').textContent=del?'Remover':'Adicionar';$('alOk').classList.toggle('del',del);
+  $('alOk').textContent=del?'Remover':'Criar';$('alOk').classList.toggle('del',del);
   $('alunoDlg').showModal();(del?$('alCancel'):n).focus();
+}
+// o que versões antigas salvaram sem usuário (o "Aluno padrão")
+function antigos(){
+  try{const h=JSON.parse(localStorage.getItem(TREINOS_KEY));return !!(h&&h.alunos&&h.alunos['']&&h.alunos[''].length);}catch(err){return false;}
+}
+function ofereceAntigos(sim){   // já marcado só na criação do primeiro usuário
+  const l=$('alOldL');l.hidden=!sim||!antigos();$('alOld').checked=!alunos.length;
+  if(sim&&l.hidden)GV.temVelhas().then(v=>{if(v&&$('alunoDlg').open&&!$('alunoDlg').dataset.del)l.hidden=false;});
+}
+function levaAntigos(id){
+  loadTreinos();if(treinos.alunos['']){treinos.alunos[id]=treinos.alunos[''];delete treinos.alunos[''];saveTreinos();}
+  GV.levaVelhas(id);
 }
 function addAluno(nome){   // devolve o aviso de erro, se houver
   nome=nome.trim().replace(/\s+/g,' ');
-  if(!nome)return 'Digite o nome do aluno.';
+  if(!nome)return 'Digite o nome do usuário.';
   loadAlunos();
-  if(alunos.some(a=>a.nome.toLowerCase()===nome.toLowerCase()))return 'Já existe um aluno chamado '+nome+'.';
+  if(alunos.some(a=>a.nome.toLowerCase()===nome.toLowerCase()))return 'Já existe um usuário chamado '+nome+'.';
   const id='a'+Date.now().toString(36);
   alunos.push({id,nome});alunos.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const traz=!$('alOldL').hidden&&$('alOld').checked;
+  if(saveAlunos()&&traz)levaAntigos(id);
   setAluno(id);
   if(!saveAlunos())return 'O navegador não deixou salvar. O nome vale só até fechar a página.';
 }
@@ -1437,14 +1458,16 @@ function removeAluno(id){
   loadTreinos();delete treinos.alunos[id];saveTreinos();GV.esquece(id);
   setAluno('');saveAlunos();
 }
-/* ---------- Treinos salvos, por aluno ----------
+/* ---------- Treinos salvos, por usuário ----------
    {v:1, alunos:{id:[{t,k,m,l,s,n,tot,fim,ok,pri,dic,ms}]}}
    t data; k exercício (só se compara com a mesma k); m modo; l descrição; s limite de segundos por acorde (null: sem limite); ord ordem; cic ciclos;
    n respondidos de tot; fim chegou ao fim; ok acertos; pri de primeira; dic com dica; ms tempo médio dos acertos, em s */
 const TREINOS_KEY='keyChordAcademy.treinos',MIN_SALVAR=4;
+let treinosMem=[];   // sem usuário, só até fechar a página
 let treinos={v:1,alunos:{}},runCfg=null,sumSel='';
 function loadTreinos(){
   let d;try{d=JSON.parse(localStorage.getItem(TREINOS_KEY));if(d&&d.v===1&&d.alunos&&typeof d.alunos==='object')treinos=d;else if(!d)treinos={v:1,alunos:{}};}catch(err){}
+  if(!aluno)return treinosMem;
   return Array.isArray(treinos.alunos[aluno])?treinos.alunos[aluno]:(treinos.alunos[aluno]=[]);
 }
 function saveTreinos(){try{localStorage.setItem(TREINOS_KEY,JSON.stringify(treinos));return true;}catch(err){return false;}}
@@ -1473,7 +1496,7 @@ function exercicio(){
     k.push('a'+(b?'b':'')+(s?'s':'')+(r?'r':''));
     if(!(b&&s))d.push(b?'sem ♯':s?'sem ♭':'só naturais');if(r)d.push('com C♭, F♭, B♯ e E♯');
   }
-  if($('modo').value==='aval'&&!M.ok){k.push('solo');d.push('sem MIDI');}   // marcado pelo aluno: comparado só com os iguais
+  if($('modo').value==='aval'&&!M.ok){k.push('solo');d.push('sem MIDI');}   // marcado pelo usuário: comparado só com os iguais
   return {k:k.join('|'),m:$('modo').value,l:d.join(' · '),s:$('modo').value==='estudo'&&M.ok?null:gSecs,ord:txt('ord'),cic:MT.ciclos()};
 }
 // o que foi respondido até agora; null se nada foi tocado no teclado
@@ -1493,18 +1516,19 @@ function difSeg(a,b){if(a.ms===null||b.ms===null)return '';const d=a.ms-b.ms;ret
 function endRun(msg,fim){
   const ev=isEval(),a=apura(fim),semMidi=ev&&!a&&gDone.some(Boolean);
   stopGame(msg+(ev?'':okTxt()+avgTxt())+(semMidi?' Nenhum acorde foi marcado com Acertei ou Errei.':''));
+  if(fim)GV.fimExercicio();
   if(!a)return;
   const r=a.r,salva=fim||r.n>=MIN_SALVAR;let nota='',ant=null;
   GV.resultado(recRes(r));
   if(salva){
     const h=loadTreinos();ant=h.filter(x=>x.k===r.k).pop()||null;h.push(r);sumSel=r.k;
-    nota=saveTreinos()?'Salvo para '+alunoNome()+'.':'O navegador não deixou salvar este resultado.';
+    nota=!aluno?'Não foi salvo: crie um usuário para guardar os próximos treinos.':saveTreinos()?'Salvo para '+alunoNome()+'.':'O navegador não deixou salvar este resultado.';
   }else if(ev)nota='Não foi salvo: responda pelo menos '+MIN_SALVAR+' acordes.';
   else return;
   $('resT').textContent=ev?'Resultado da avaliação':'Resultado do estudo';
   $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+(ev&&!gUsed?', marcados por você':', '+r.pri+' de primeira')+'</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
     +(ev?'<li>Dica usada em '+pl(r.dic,'acorde','acordes')+'</li>':'')+(r.ms===null?'':'<li>Tempo médio dos acertos: '+seg(r)+'</li>')+(a.bad.length?'<li>Para rever: <b>'+a.bad.join(', ')+'</b></li>':'')+'</ul>'
-    +(ant?'<p class="cmp">Em relação ao anterior ('+dia(ant.t)+', '+pct(ant)+'%): '+difPct(r,ant)+(difSeg(r,ant)?' e tempo '+difSeg(r,ant):'')+'.</p>':salva?'<p class="cmp">Primeiro treino salvo deste exercício.</p>':'')+'<p class="sm" id="resNota"></p>';
+    +(ant?'<p class="cmp">Em relação ao anterior ('+dia(ant.t)+', '+pct(ant)+'%): '+difPct(r,ant)+(difSeg(r,ant)?' e tempo '+difSeg(r,ant):'')+'.</p>':salva?'<p class="cmp">Primeiro treino '+(aluno?'salvo ':'')+'deste exercício.</p>':'')+'<p class="sm" id="resNota"></p>';
   $('resNota').textContent=nota;
   $('resBox').hidden=false;
 }
@@ -1536,15 +1560,16 @@ const teto=m=>[1,2,4,6,10,20,40,60,100,200].find(v=>v>=m)||Math.ceil(m/100)*100;
 function renderResumo(){
   const h=loadTreinos().slice().sort((a,b)=>a.t-b.t),by=new Map();
   h.forEach(r=>{if(!by.has(r.k))by.set(r.k,[]);by.get(r.k).push(r);});
-  $('sumTitle').textContent='Resumo: '+alunoNome();
-  if(!h.length){$('sumBody').innerHTML='<p>Ainda não há treinos salvos. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também é salvo, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
+  $('sumTitle').textContent=aluno?'Resumo: '+alunoNome():'Resumo sem usuário';
+  const semU=aluno?'':'<p class="semu"><span>Você está sem usuário: estes treinos somem ao fechar a página. '+(antigos()?'Há treinos salvos antes neste aparelho, e você pode trazê-los ao criar um usuário.':'Para guardar os próximos, crie um usuário.')+'</span><button type="button" data-novo>Criar usuário</button></p>';
+  if(!h.length){$('sumBody').innerHTML=semU+'<p>Ainda não há treinos'+(aluno?' salvos':'')+'. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também conta, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
   if(!by.has(sumSel))sumSel=h[h.length-1].k;
   const keys=[...by.keys()].sort((a,b)=>by.get(b).at(-1).t-by.get(a).at(-1).t);
   const nome=k=>{const r=by.get(k).at(-1);return MODOS[r.m]+': '+r.l;};
   const g=by.get(sumSel),u=g.at(-1),p=g.at(-2),z=g[0];
   const cartao=(t,v,ls)=>'<div class="cart"><span>'+t+'</span><b>'+v+'</b>'+ls.map(x=>'<small>'+x+'</small>').join('')+'</div>';
   const cmp=(f,d)=>p?['Anterior: '+f(p)+(d(u,p)?' ('+d(u,p)+')':'')].concat(g.length>2?['Primeiro: '+f(z)+(d(u,z)?' ('+d(u,z)+')':'')]:[]):['Primeiro treino'];
-  $('sumBody').innerHTML='<label class="selx">Exercício<select id="sumSel">'+keys.map(k=>'<option value="'+k+'">'+nome(k)+' ('+by.get(k).length+')</option>').join('')+'</select></label>'
+  $('sumBody').innerHTML=semU+'<label class="selx">Exercício<select id="sumSel">'+keys.map(k=>'<option value="'+k+'">'+nome(k)+' ('+by.get(k).length+')</option>').join('')+'</select></label>'
     +'<div class="carts">'+cartao('Acertos no último',pct(u)+'%',cmp(r=>pct(r)+'%',difPct))+cartao('Tempo médio no último',seg(u),cmp(seg,difSeg))+'</div>'
     +(g.length>1?'<div class="graf" id="g1"></div><div class="graf" id="g2"></div>':'<p>Os gráficos de evolução aparecem a partir do segundo treino deste exercício.</p>')
     +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>De primeira</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
@@ -1563,7 +1588,7 @@ function openResumo(){$('resBox').hidden=true;$('resumo').showModal();renderResu
 $('sumBtn').addEventListener('click',openResumo);$('resSum').addEventListener('click',openResumo);
 $('sumClose').addEventListener('click',()=>$('resumo').close());
 $('sumBody').addEventListener('change',e=>{if(e.target.id==='sumSel'){sumSel=e.target.value;renderResumo();}});
-$('sumBody').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sumSel=b.dataset.k;renderResumo();$('resumo').scrollTop=0;}});
+$('sumBody').addEventListener('click',e=>{if(e.target.closest('[data-novo]')){$('resumo').close();openAluno(false);return;}const b=e.target.closest('[data-k]');if(b){sumSel=b.dataset.k;renderResumo();$('resumo').scrollTop=0;}});
 window.addEventListener('resize',()=>{if($('resumo').open)renderResumo();});
 $('selAluno').addEventListener('change',e=>{
   const v=e.target.value;
@@ -1586,10 +1611,10 @@ $('ver').textContent=VERSAO.split(', ')[1];
 aluno=loadAlunos();renderAlunos();
 /* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
    "Gravar" abre direto a nova gravação, que pede o nome e a entrada; "Gravações" abre o histórico, com "Nova gravação" dentro.
-   "Começar a gravar" grava na hora, até o botão Gravar (que vira "Parar gravação") ser tocado. O MIDI traz só as notas: o som vem de uma entrada de áudio, o teclado pelo USB ou o microfone.
+   "Começar a gravar" grava na hora, até o botão Gravar (que vira "Parar gravação") ser tocado ou o exercício chegar ao fim (fimExercicio). O MIDI traz só as notas: o som vem de uma entrada de áudio, o teclado pelo USB ou o microfone.
    Fica no IndexedDB do aplicativo: {v:2,id,aluno,t,dur (ms),mime,blob,nome,tit,det,res:[{tit,det,txt}],entrada}. nome vazio = automático.
    O que muda de um aplicativo para outro vem em "o":
-   app, db, loja, chaveEntrada; antesDe: os botões ficam à esquerda deste elemento; aluno(): id; nomeAluno(id): '' no aluno padrão;
+   app, db, loja, chaveEntrada; antesDe: os botões ficam à esquerda deste elemento; aluno(): id; nomeAluno(id): '' sem usuário (id vazio). Sem usuário, a gravação fica só na memória, até fechar a página;
    exercicio(): {tit,det} do que está escolhido; parcial(): resultado {tit,det,txt} do exercício ainda em andamento, ou null;
    antiga(r): {tit,det,res,dur,entrada} de uma gravação feita antes deste formato */
 function criaGravacoes(o){
@@ -1616,16 +1641,19 @@ function criaGravacoes(o){
   <button type="button" class="pri" data-k="nova">Nova gravação</button>
   <div data-k="prep">
     <form data-k="form"><label for="gvNome">Nome da gravação (opcional)</label>
-    <div class="gv-row"><input type="text" id="gvNome" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Em branco: aluno, exercício, data e hora"><button class="pri gv-ini" data-k="ini">Começar a gravar</button></div></form>
+    <div class="gv-row"><input type="text" id="gvNome" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Em branco: usuário, exercício, data e hora"><button class="pri gv-ini" data-k="ini">Começar a gravar</button></div></form>
     <label for="gvEnt">Entrada de áudio</label>
     <div class="gv-row"><select id="gvEnt" autocomplete="off"></select><button type="button" data-k="testar">Testar</button></div>
     <div class="gv-nivel" aria-hidden="true"><div data-k="nivel"></div></div>
     <p>Se o teclado aparecer na lista, escolha-o para gravar o som direto dele. Se não aparecer, use o microfone do aparelho, com o teclado tocando nas caixas de som.</p>
-    <p>A gravação começa na hora e continua até você tocar em Parar gravação, mesmo que faça vários exercícios.</p>
+    <p>A gravação começa na hora e termina sozinha no fim do exercício, quando os ciclos se completam. Em “Sem parar”, ou se você interromper o exercício, toque em Parar gravação.</p>
+    <p data-k="semu"><b>Você está sem usuário:</b> a gravação não fica salva e some ao fechar a página. Para guardar, crie um usuário antes de gravar.</p>
   </div>
   <p class="gv-msg" data-k="msg" aria-live="polite" hidden></p>
   <h3>Histórico</h3><p data-k="total"></p><div data-k="lista"></div>`;
   document.body.append(dlg);
+  const aviso=el('div','gv-aviso');aviso.hidden=true;aviso.setAttribute('role','status');document.body.append(aviso);let avisoT=null;
+  const avisa=t=>{aviso.textContent=t;aviso.hidden=false;clearTimeout(avisoT);avisoT=setTimeout(()=>{aviso.hidden=true;},4000);};
   const q=k=>dlg.querySelector('[data-k="'+k+'"]'),nome=dlg.querySelector('#gvNome'),ent=dlg.querySelector('#gvEnt'),msg=q('msg'),lista=q('lista');
   function diz(t,ruim,item){ // com item, o aviso aparece junto daquela gravação
     if(item)item.append(msg);else q('prep').after(msg);
@@ -1653,9 +1681,11 @@ function criaGravacoes(o){
   }
   // devolve {r: como está guardada, tit, det, res, dur, entrada}, da mais nova para a mais antiga
   async function todas(id){
-    let l=[];try{l=await tx('readonly',s=>s.getAll());}catch(e){}
+    let l=[];if(id)try{l=await tx('readonly',s=>s.getAll());}catch(e){}
     return l.concat(g.mem).filter(r=>r.aluno===id).sort((a,b)=>b.t-a.t).map(r=>({r,...(r.v===2?{tit:r.tit,det:r.det,res:r.res,dur:r.dur,entrada:r.entrada}:o.antiga(r))}));
   }
+  // gravações guardadas antes de haver usuários: ficam no aparelho até alguém trazer para um usuário
+  async function velhas(){try{return (await tx('readonly',s=>s.getAll())).filter(r=>!r.aluno);}catch(e){return [];}}
   async function apaga(id){
     if(g.mem.some(r=>r.id===id)){g.mem=g.mem.filter(r=>r.id!==id);return;}
     await tx('readwrite',s=>s.delete(id));
@@ -1746,7 +1776,7 @@ function criaGravacoes(o){
         mr.ondataavailable=e=>{if(e.data.size)partes.push(e.data);};
         mr.onstop=()=>{if(g.on&&g.cur===c){c.caiu=true;para();}g.salvando=guarda(c,new Blob(partes,{type:(mr.mimeType||mime||'audio/webm').split(';')[0]}));};
         mr.start();g.mr=mr;g.cur=c;g.on=true;
-        nome.value='';dlg.close();
+        nome.value='';aviso.hidden=true;dlg.close();
         travaTela();
       }else fechaEntrada();
     }catch(e){fechaEntrada();abre(true);diz(motivo(e),1);}
@@ -1755,12 +1785,12 @@ function criaGravacoes(o){
   function travaTela(){ // a tela apagada interromperia a gravação
     if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(g.on)g.trava=l;else l.release();}).catch(()=>{});
   }
-  // quieto: guarda sem abrir o quadro (troca de aluno). descarta: não guarda (aluno removido)
-  function para(quieto,descarta){
+  // quieto: guarda sem abrir o quadro (troca de usuário). descarta: não guarda (usuário removido). auto: o exercício terminou; só avisa, para não cobrir o resultado
+  function para(quieto,descarta,auto){
     if(!g.on)return;
     const c=g.cur;
-    try{const p=o.parcial();if(p)c.res.push(p);}catch(e){}
-    g.on=false;c.dur=Math.round(performance.now()-c.t0);c.quieto=!!quieto;c.fora=!!descarta;
+    if(!auto)try{const p=o.parcial();if(p)c.res.push(p);}catch(e){}
+    g.on=false;c.dur=Math.round(performance.now()-c.t0);c.quieto=!!quieto;c.fora=!!descarta;c.auto=!!auto;
     if(g.trava){g.trava.release().catch(()=>{});g.trava=null;}
     if(g.mr.state!=='inactive'){g.salvando=new Promise(ok=>g.mr.addEventListener('stop',()=>ok(g.salvando)));g.mr.stop();}
     botao();
@@ -1775,13 +1805,21 @@ function criaGravacoes(o){
     }
     const r={v:2,id:'g'+c.t.toString(36),aluno:c.aluno,t:c.t,dur:c.dur,mime:blob.type,blob,nome:c.nome,tit:c.tit,det:c.det,res:c.res,entrada:c.entrada};
     let t='Gravação salva.',ruim=0;
+    if(!c.aluno){ // sem usuário, nada vai para o aparelho
+      g.mem.push(r);t='Gravação pronta, mas não salva, porque você está sem usuário. Baixe ou compartilhe antes de fechar a página.';
+      if(c.quieto)avisa('Gravação encerrada. Ela está em “Sem usuário” e some ao fechar a página.');
+      else if(c.auto)avisa('Exercício terminado. '+t);
+      else{abre();diz(t);}
+      return;
+    }
     try{
       await tx('readwrite',s=>s.put(r));
       if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // pede ao navegador para não apagar sozinho
       if(c.caiu){t='A entrada de áudio foi desconectada. O que já estava gravado foi salvo.';ruim=1;}
       else if(c.pico!==null&&c.pico<.005){t='Gravação salva, mas quase sem som. Confira a entrada de áudio e o volume.';ruim=1;}
     }catch(e){g.mem.push(r);t='Não foi possível guardar a gravação no aparelho. Baixe ou compartilhe agora, antes de fechar a página.';ruim=1;}
-    if(!c.quieto||g.mem.includes(r)){abre();diz(t,ruim);}
+    if(c.auto&&!ruim)avisa('Exercício terminado. '+t);
+    else if(!c.quieto||g.mem.includes(r)){abre();diz(t,ruim);}
   }
 
   /* arquivo para enviar: m4a quando o navegador grava assim; senão WAV, que abre em qualquer aparelho */
@@ -1862,7 +1900,7 @@ function criaGravacoes(o){
     const v=++g.vez,l=await todas(o.aluno());if(v!==g.vez)return;
     cala();if(lista.contains(msg))diz('');
     lista.replaceChildren();
-    q('total').textContent=l.length?l.length+(l.length===1?' gravação, ':' gravações, ')+mb(l.reduce((a,x)=>a+x.r.blob.size,0))+'. Ficam só neste aparelho: limpar os dados do site apaga tudo.':'Ainda não há gravações deste aluno.';
+    q('total').textContent=l.length?l.length+(l.length===1?' gravação, ':' gravações, ')+mb(l.reduce((a,x)=>a+x.r.blob.size,0))+(o.aluno()?'. Ficam só neste aparelho: limpar os dados do site apaga tudo.':'. Sem usuário, somem ao fechar a página.'):o.aluno()?'Ainda não há gravações deste usuário.':'Nenhuma gravação. Para que fiquem salvas, crie um usuário.';
     l.forEach(x=>{
       const it=el('div','gv-it'),ac=el('div','gv-acts'),r=x.r,b=(t,f,c)=>{const e=el('button',c||'',t);e.type='button';e.onclick=()=>f(e);ac.append(e);};
       it.append(el('b','',r.nome||titulo(x)),el('small','',junta(quando(r.t),relogio(x.dur),mb(r.blob.size),x.entrada)));
@@ -1882,7 +1920,7 @@ function criaGravacoes(o){
     });
   }
   function abre(nova){ // nova: mostra o nome e a entrada, para começar a gravar; senão, só o histórico
-    dlg.querySelector('#gvTit').textContent='Gravações de '+(o.nomeAluno(o.aluno())||'Aluno padrão');
+    dlg.querySelector('#gvTit').textContent=o.aluno()?'Gravações de '+o.nomeAluno(o.aluno()):'Gravações sem usuário';q('semu').hidden=!!o.aluno();
     diz(OK?'':NAO,1);
     q('prep').hidden=!OK||!nova||g.on;q('nova').hidden=!OK||!!nova||g.on;
     if(!dlg.open)dlg.showModal();
@@ -1905,8 +1943,11 @@ function criaGravacoes(o){
   botao();
   return {
     resultado(x){if(g.on&&x)g.cur.res.push(x);},           // um exercício terminou durante a gravação
-    trocaAluno(){para(true);},                               // chamar antes de trocar: a gravação fica com o aluno anterior
-    async esquece(id){                                       // aluno removido
+    fimExercicio(){const c=g.cur;if(g.on)setTimeout(()=>{if(g.on&&g.cur===c)para(false,false,true);},2000);}, // chegou ao fim sozinho: dois segundos para o último som, e a gravação é guardada
+    trocaAluno(){para(true);},                               // chamar antes de trocar: a gravação fica com o usuário anterior
+    async temVelhas(){return !!(await velhas()).length;},
+    async levaVelhas(id){for(const r of await velhas()){r.aluno=id;await tx('readwrite',s=>s.put(r)).catch(()=>{});}},
+    async esquece(id){                                       // usuário removido
       if(g.on&&g.cur.aluno===id)para(true,true);
       await g.salvando;
       for(const x of await todas(id))await apaga(x.r.id).catch(()=>{});
@@ -1934,7 +1975,9 @@ const GV=criaGravacoes({
    'pulso'  há um tempo marcado (Siga-me, escala tocando, click): cada nota é comparada com o marcador dela (no tempo, adiantada, atrasada);
    'janela' o marcador é o momento em que o acorde ou a pergunta aparece: cada nota mostra quanto tempo depois dele chegou.
    O que muda de um aplicativo para outro vem em "o": chave (localStorage); antesDe: a caixa e o botão, juntos e sempre visíveis, ficam à esquerda deste elemento;
-   poe(painel): coloca o painel na página; nome(nota): nome da nota; mudou(): o painel abriu ou fechou.
+   poe(painel): coloca o painel na página; nome(nota): nome da nota; mudou(): o painel abriu ou fechou;
+   click() (opcional, para 'janela'): {t0: hora de um clique, iv: ms entre eles} do Metrônomo agora, ou null. Com ele, cada nota é comparada com o clique mais perto.
+   No fim do exercício, o resumo traz o percentual das notas tocadas que foram certas e no tempo do click.
    Os horários recebidos são os de performance.now(). Por dentro, valem a partir do início do exercício e param nas pausas. */
 function criaTimeline(o){
   const FOLGA=600,ESQ=40,ST={ok:'no tempo',cedo:'adiantada',tarde:'atrasada'};
@@ -1981,12 +2024,30 @@ function criaTimeline(o){
   }
   const naJanela=x=>{const i=indice(x.t);return {i,d:i<0?0:x.t-X.m[i].t,ok:x.ok===undefined?null:x.ok,s:''};};
   const conta=x=>X.tipo==='pulso'?mede(x):naJanela(x);
+  // notas certas e no tempo do click, entre as tocadas que contam: {n, ok, fol: maior folga, em ms, varia}. n=0: nada para medir
+  function noClick(){
+    const r={n:0,ok:0,fol:0,varia:false};
+    X.n.forEach(x=>{
+      const p=X.tipo==='pulso',c=p?mede(x):null,ok=p?c.ok:x.ok;
+      if(ok===null||ok===undefined||(p?c.i<0:x.k===undefined))return;
+      const f=tolera(p?X.m[c.i].iv:x.kv);
+      if(r.n&&Math.abs(f-r.fol)>1)r.varia=true;
+      r.fol=Math.max(r.fol,f);r.n++;if(ok&&Math.abs(p?c.d:x.k)<=f)r.ok++;
+    });
+    return r;
+  }
 
   /* resumo em cima da linha */
   function resumo(){
     const c=cores(),out=[],bota=(t,cor)=>{const e=el('span','',t);if(cor)e.style.color=cor;out.push(e);},pl=(n,a,z)=>n+' '+(n===1?a:z);
     if(!X.m.length&&!X.n.length);                          // nenhum exercício ainda
     else if(X.sel)bota(descreve(X.sel),c.ink);
+    if(!X.sel&&!X.on&&X.n.length){                         // terminou: a assertividade no tempo do click vem primeiro
+      const k=noClick(),v=k.n?Math.round(k.ok/k.n*100):0;
+      if(k.n){bota('No tempo do click: '+v+'%',v>=80?c.ok:v>=50?c.tarde:c.bad);out[0].style.fontWeight='800';bota('('+k.ok+' de '+pl(k.n,'nota','notas')+', folga de '+(k.varia?'até ':'')+'±'+seg(k.fol,2)+')');}
+      else if(X.tipo==='janela'&&o.click&&X.n.some(x=>x.ok!==null))bota('Tempo do click não medido: ligue o Som do Metrônomo');
+    }
+    if(X.sel||!X.m.length&&!X.n.length);
     else if(X.tipo==='pulso'){
       const k={ok:0,cedo:0,tarde:0,bad:0};let s=0,a=0,n=0;
       X.n.forEach(x=>{const r=mede(x);if(r.ok===false)k.bad++;else if(r.ok){k[r.s]++;s+=r.d;a+=Math.abs(r.d);n++;}});
@@ -2004,7 +2065,7 @@ function criaTimeline(o){
   }
   function descreve(x){
     const r=conta(x),m=X.m[r.i],p=m&&m.rot?' de '+m.rot:'';
-    const onde=!m?'':X.tipo==='pulso'?(r.s==='ok'?'no tempo ('+sinal(Math.round(r.d))+' ms)':Math.abs(Math.round(r.d))+' ms '+ST[r.s])+', no marcador'+p:seg(r.d,2)+' depois do marcador'+p;
+    const onde=!m?'':X.tipo==='pulso'?(r.s==='ok'?'no tempo ('+sinal(Math.round(r.d))+' ms)':Math.abs(Math.round(r.d))+' ms '+ST[r.s])+', no marcador'+p:seg(r.d,2)+' depois do marcador'+p+(x.k===undefined?'':', '+(Math.abs(x.k)<=tolera(x.kv)?'no tempo do click ('+sinal(Math.round(x.k))+' ms)':Math.abs(Math.round(x.k))+' ms '+(x.k<0?'antes':'depois')+' do click'));
     return o.nome(x.n)+(r.ok===false?' (errada)':'')+': '+onde+' · '+relogio(x.t-X.zero);
   }
 
@@ -2145,8 +2206,10 @@ function criaTimeline(o){
     // ok: true, false, null (não conta) ou, sem informar, pelas notas do marcador; pend: só mostra se acertou depois da resposta
     nota(n,c={}){
       if(!X.on||X.parado!==null)return;
-      const agr=performance.now(),t=(c.ts>0&&Math.abs(agr-c.ts)<5000?c.ts:agr)-X.desc;
-      X.n.push(c.pend?{n,t,ok:null,pend:c.ok}:{n,t,ok:c.ok});X.ult=Math.max(X.ult,t);
+      const agr=performance.now(),h=c.ts>0&&Math.abs(agr-c.ts)<5000?c.ts:agr,t=h-X.desc,x=c.pend?{n,t,ok:null,pend:c.ok}:{n,t,ok:c.ok};
+      const k=X.tipo==='janela'&&o.click?o.click():null;
+      if(k){const d=((h-k.t0)%k.iv+k.iv)%k.iv;x.k=d>k.iv/2?d-k.iv:d;x.kv=k.iv;} // desvio até o clique mais perto
+      X.n.push(x);X.ult=Math.max(X.ult,t);
     },
     // resposta do marcador atual; o acerto vale na hora da última nota, não na da conferência
     resp(ok,rot){
@@ -2161,7 +2224,7 @@ function criaTimeline(o){
     fim(){
       if(!X.on)return;
       X.fim=agora();X.on=false;X.parado=null;
-      X.m=X.m.filter(m=>m.t<=X.fim);                       // marcadores que não chegaram a passar
+      X.m=X.m.filter(m=>m.t<=X.fim+(X.tipo==='pulso'?m.iv/2:0)); // sem os marcadores que não chegaram a passar; o da última nota fica, mesmo que ela tenha vindo um pouco antes
       X.n.forEach(n=>{n.c=null;});redesenha();
     },
     limpa(){Object.assign(X,{on:false,tit:'',m:[],n:[],fim:0,sel:null});tit.textContent='Timeline';redesenha();}
@@ -2211,7 +2274,8 @@ function criaMetronomo(o){
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
 const TL=criaTimeline({
-  chave:'keyChordAcademy.timeline',antesDe:$('start'),poe:p=>document.querySelector('.layout').after(p),nome:n=>disp(mName(mpc(n)))
+  chave:'keyChordAcademy.timeline',antesDe:$('start'),poe:p=>document.querySelector('.layout').after(p),nome:n=>disp(mName(mpc(n))),
+  click:()=>clk.on?clk:null
 });
 const tlBatida=()=>60000/Math.min(200,Math.max(5,Number($('bpm').value)));   // traços entre os marcadores: as batidas do BPM escolhido
 // a nota faz parte do acorde pedido? null: nenhum acorde está sendo pedido agora
