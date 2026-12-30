@@ -339,7 +339,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.17 · 29/12/2026';
+const VERSAO='Key Chord Academy, v1.18 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1720,7 +1720,7 @@ function criaGravacoes(o){
     }
   }
   async function baixa(x,it){
-    try{salva(await arquivo(x));diz('O arquivo vai para a pasta Downloads.',0,it);}
+    try{const f=await arquivo(x);salva(f);diz('O arquivo vai para a pasta Downloads com o nome “'+f.name+'”.',0,it);}
     catch(e){diz('Não foi possível preparar o arquivo.',1,it);}
   }
 
@@ -1731,6 +1731,7 @@ function criaGravacoes(o){
     const era=som&&it.contains(som);cala();if(era)return;
     if(!g.on&&!g.ocupado)fechaEntrada();
     const a=som=el('audio');a.controls=true;a.src=URL.createObjectURL(x.r.blob);
+    a.setAttribute('controlslist','nodownload'); // o Baixar do menu do tocador salvaria com um código no lugar do nome: o certo é o nosso botão Baixar
     a.onerror=()=>{if(som===a)diz('Não foi possível tocar esta gravação.',1,it);};
     a.addEventListener('loadedmetadata',()=>{ // alguns formatos não trazem a duração: ir ao fim uma vez faz o navegador descobrir
       const toca=()=>a.play().catch(()=>{});
