@@ -283,7 +283,6 @@ body.aval .mrow label{display:none}
 .mt-n button{width:40px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mt-n input{width:54px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;text-align:center;-moz-appearance:textfield;appearance:textfield}
 .mt-n select{width:134px;margin:0;padding:0 10px;border:0;border-radius:9px;background:var(--gv-bg);color:inherit;font:inherit;font-size:17px;font-weight:800}
-.mt-n .mt-cic{width:84px}.mt-n .mt-cic.sp{font-size:14px}
 .mt-n input::-webkit-outer-spin-button,.mt-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mt-n :disabled{opacity:.45;cursor:default}
 .mt-s{cursor:pointer}.mt-s input{flex:none;width:24px;height:24px;margin:0 8px 0 0;accent-color:var(--gv-pri)}
@@ -348,7 +347,7 @@ body.aval .mrow label{display:none}
   <div class="mt-l"><label for="comp">Cliques por compasso</label><div class="mt-n"><button type="button" id="compMenos" aria-label="Menos cliques por compasso">−</button><input type="number" id="comp" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="12" step="1" value="4"><button type="button" id="compMais" aria-label="Mais cliques por compasso">+</button></div></div>
   <div class="mt-l"><label for="cont">Countdown<small>cliques antes de começar</small></label><div class="mt-n"><select id="cont" autocomplete="off"><option value="0">OFF</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></div></div>
   <div class="mt-l"><label for="secs">Trocar de acorde a cada<small id="secsN"></small></label><div class="mt-n"><button type="button" id="secsMenos" aria-label="Menos cliques por acorde">−</button><input type="number" id="secs" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="32" step="1" value="1"><button type="button" id="secsMais" aria-label="Mais cliques por acorde">+</button></div></div>
-  <div class="mt-l"><label for="rep">Ciclos<small>quantas vezes a lista se repete</small></label><div class="mt-n"><button type="button" id="repMenos" aria-label="Menos ciclos">−</button><input class="mt-cic" type="text" id="rep" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="9" title="De 1 a 999. Abaixo de 1: sem parar" value="1"><button type="button" id="repMais" aria-label="Mais ciclos">+</button></div></div>
+  <div class="mt-l"><label for="rep">Ciclos<small>quantas vezes a lista se repete</small></label><div class="mt-n"><select id="rep" autocomplete="off"><option value="0">Sem parar</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option><option value="100">100</option></select></div></div>
   <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clk" autocomplete="off"></label>
 </div>
 <div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
@@ -372,7 +371,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.25 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.26 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -857,7 +856,7 @@ function renderHist(){
 }
 // redesenha o acorde atual mantendo o voicing ou o encadeamento em uso
 function refresh(){forcePos=gVoc[gPeek<0?gI:gPeek]||null;update();forcePos=null;}
-const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','vx','bpm','tpol','ton251','bpmn','bpmMenos','bpmMais','repMenos','repMais','secsMenos','secsMais','pac'];
+const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','vx','bpm','tpol','ton251','bpmn','bpmMenos','bpmMais','secsMenos','secsMais','pac'];
 function setRun(on){
   gRun=on;
   ['stop','pause','prev','next','nxl','nxr'].forEach(k=>$(k).disabled=!on);
@@ -1091,7 +1090,7 @@ $('list').addEventListener('change',()=>{pacPadrao();syncList();syncDrop();});
 const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','cf','c3','c5','c7','bpm','oct','octs','adv','modo','pac','clk','comp','cont'];
 function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value;});localStorage.setItem('kca-cfg',JSON.stringify(o));}catch(e){}}
 let pacNovo=false;
-function cfgLoad(){try{const o=JSON.parse(localStorage.getItem('kca-cfg')||'null');if(!o)return;pacNovo=!('pac' in o);CFG.forEach(k=>{if(!(k in o))return;const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!o[k];else if(e.tagName==='SELECT'){if([...e.options].some(op=>op.value===String(o[k])))e.value=o[k];}else e.value=o[k];});}catch(e){}}
+function cfgLoad(){try{const o=JSON.parse(localStorage.getItem('kca-cfg')||'null');if(!o)return;if('rep' in o)o.rep=Math.min(100,parseInt(o.rep)||0);pacNovo=!('pac' in o);CFG.forEach(k=>{if(!(k in o))return;const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!o[k];else if(e.tagName==='SELECT'){if([...e.options].some(op=>op.value===String(o[k])))e.value=o[k];}else e.value=o[k];});}catch(e){}}
 const DEF={};CFG.forEach(k=>{const e=$(k);DEF[k]=e.type==='checkbox'?e.checked:e.value;});
 function cfgReset(){
   if(gPre)preCancela('');
@@ -2183,14 +2182,12 @@ function criaTimeline(o){
    O botão recolhe e expande o quadro, que sempre começa recolhido. o = {bpm(): velocidade em uso, som: a caixa "Som ativado"}.
    compasso(): cliques por compasso, de 1 a 12; o primeiro de cada compasso soa mais agudo e mais forte (com 1, todos soam iguais).
    contagem(): cliques do countdown, de 0 (OFF) a 16; numero(n): mostra o número grande no meio da tela; 0 esconde.
-   ciclos(): de 1 a 999, ou 0 para "Sem parar"; o.ciclos é o id do campo, que aceita digitar, e os botões têm o mesmo id com Menos e Mais.
+   ciclos(): de 1 a 100, ou 0 para "Sem parar"; o.ciclos é o id da lista.
    mostra(): atualiza o botão; o aplicativo chama quando a velocidade ou o som mudam por outro caminho */
 function criaMetronomo(o){
   const q=id=>document.getElementById(id),cx=q('mt'),bt=q('mtBtn'),pan=q('mtPan'),cp=q('comp'),num=document.createElement('div');let n=4;
   num.className='mt-num';num.hidden=true;num.setAttribute('aria-hidden','true');document.body.append(num);
-  const ci=q(o.ciclos);let nc=0;
   const mostra=()=>{
-    if(document.activeElement!==ci)poeCic(lerCic());
     const v=Math.round(+cp.value);if(v>=1&&v<=12)n=v;
     q('mtVal').textContent=o.bpm();cx.classList.toggle('som',o.som.checked);
     bt.title=`${o.bpm()} BPM, ${n} ${n===1?'clique':'cliques'} por compasso, som ${o.som.checked?'ativado':'desativado'}`;
@@ -2201,11 +2198,6 @@ function criaMetronomo(o){
     pan.style.top=(r.bottom+6+h<=H-4?r.bottom+6:r.top-6-h>=4?r.top-6-h:Math.max(4,H-h-4))+'px';
   }
   function abre(v){pan.hidden=!v;bt.setAttribute('aria-expanded',String(v));if(v){mostra();lugar();}}
-  const lerCic=()=>/^\d+$/.test(ci.value.trim())?Math.min(999,+ci.value):/^sem/i.test(ci.value.trim())?0:nc;   // vazio ou inválido: fica o que estava
-  const poeCic=v=>{nc=Math.min(999,Math.max(0,v));ci.value=nc||'Sem parar';ci.classList.toggle('sp',!nc);};
-  poeCic(lerCic());
-  ci.addEventListener('change',()=>poeCic(lerCic()));ci.addEventListener('focus',()=>ci.select());
-  [['Menos',-1],['Mais',1]].forEach(([k,d])=>q(o.ciclos+k).addEventListener('click',()=>{poeCic(lerCic()+d);ci.dispatchEvent(new Event('change',{bubbles:true}));}));
   const comp=v=>{cp.value=Math.min(12,Math.max(1,v));mostra();};
   bt.addEventListener('click',()=>abre(pan.hidden));
   document.addEventListener('pointerdown',e=>{if(!pan.hidden&&!pan.contains(e.target)&&!cx.contains(e.target))abre(false);},true);
@@ -2220,7 +2212,7 @@ function criaMetronomo(o){
   cp.addEventListener('input',mostra);cp.addEventListener('change',()=>comp(n));cp.addEventListener('focus',()=>cp.select());
   o.som.addEventListener('change',mostra);
   mostra();
-  return {mostra,ciclos:lerCic,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
+  return {mostra,ciclos:()=>+q(o.ciclos).value||0,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
 }
 /* ===== fim do bloco Metrônomo ===== */
 
