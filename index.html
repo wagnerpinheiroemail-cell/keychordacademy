@@ -264,6 +264,7 @@ body.aval .mrow label{display:none}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
 @media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
+.metg{position:relative}.metg .clkop{position:absolute;right:0;top:0;line-height:1.1}
 @media (max-width:1240px){.btns .lt-par{font-size:14px}.btns .lt-par .lt-op{padding:0 8px;gap:5px}.btns .lt-par .lt-btn{padding:0 8px}.btns button{padding-left:6px;padding-right:6px}}
 @media (max-width:640px){.btns{display:contents}.btns .sep{display:none}.btns .lt-par{position:sticky;bottom:0;z-index:2}}
 </style>
@@ -293,7 +294,7 @@ body.aval .mrow label{display:none}
       <label class="chk"><input type="checkbox" id="cs" checked>Incluir ♯</label>
       <label class="chk"><input type="checkbox" id="nd" checked>Evitar ♯♯ e ♭♭</label>
       <label class="chk"><input type="checkbox" id="cr">Incluir C♭, F♭, B♯ e E♯</label>
-      <div class="metg"><label>BPM<span class="bpmrow"><input id="bpmn" type="number" min="5" max="200" step="1" value="60" inputmode="numeric"><input id="bpm" type="range" min="0" max="200" step="1" value="60"></span></label></div><span class="gsp"></span>
+      <div class="metg"><label>BPM<span class="bpmrow"><input id="bpmn" type="number" min="5" max="200" step="1" value="60" inputmode="numeric"><input id="bpm" type="range" min="0" max="200" step="1" value="60"></span></label><label class="chk clkop" title="Som de metrônomo, na velocidade do BPM"><input type="checkbox" id="clk" autocomplete="off">Ativar click</label></div><span class="gsp"></span>
       <label class="chk" title="Monta cada acorde com o mínimo de movimento a partir do anterior"><input type="checkbox" id="enc">Encadeamento</label>
       <label class="chk"><input type="checkbox" id="cf" checked>Root</label>
       <label class="chk"><input type="checkbox" id="c3">1ª inversão</label>
@@ -339,7 +340,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.18 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.19 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastN:-1,lastT:0,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -827,8 +828,47 @@ const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','c
 function setRun(on){
   gRun=on;
   ['stop','pause','prev','next','nxl','nxr'].forEach(k=>$(k).disabled=!on);
-  CTRL.forEach(k=>$(k).disabled=on);syncList();
+  CTRL.forEach(k=>$(k).disabled=on);syncList();clkSync();
 }
+/* ---------- Ativar click: um metrônomo no BPM escolhido, do Iniciar ao Parar ----------
+   Os cliques são agendados no relógio do áudio com alguma antecedência. getOutputTimestamp diz que instante do áudio está saindo agora,
+   já com a latência que o navegador conhece. */
+const clk={on:false,t0:0,iv:0,next:0,osc:[],timer:null};
+const clkWant=()=>gRun&&!gPaused&&$('clk').checked;
+function clkStart(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});}catch(e){return;}   // sem áudio, o treino segue
+  clkCala();
+  Object.assign(clk,{on:true,t0:performance.now()+60,iv:60000/Math.min(200,Math.max(5,Number($('bpm').value))),next:0});
+  clearInterval(clk.timer);clk.timer=setInterval(clkTick,25);clkTick();
+}
+function clkCala(){clk.osc.forEach(o=>{try{o.stop();}catch(e){}});clk.osc=[];}
+function clkSync(){
+  const w=clkWant();if(w===clk.on)return;
+  if(w)clkStart();else{clk.on=false;clearInterval(clk.timer);clkCala();}
+}
+// acorde novo: quando a troca é por tempo, o click acompanha a troca, mesmo depois de Voltar ou Avançar. Nos outros casos, segue firme
+function clkFase(){
+  clkSync();if(!clk.on||espera()||isEval())return;
+  const p=((performance.now()-clk.t0)%clk.iv+clk.iv)%clk.iv;
+  if(Math.min(p,clk.iv-p)>90)clkStart();
+}
+function clkTick(){
+  const now=performance.now();
+  for(;;clk.next++){
+    const t=clk.t0+clk.next*clk.iv;
+    if(t-now>250+(ac.outputLatency||0)*1000)return;
+    if(ac.state!=='running'){if(t>now-200)return;continue;}
+    let at=ac.currentTime+(t-now)/1000-(ac.outputLatency||ac.baseLatency||0);
+    const o=ac.getOutputTimestamp?ac.getOutputTimestamp():null;
+    if(o&&o.performanceTime&&o.contextTime){const x=o.contextTime+(t-o.performanceTime)/1000;if(Math.abs(x-at)<.5)at=x;}
+    if(at<ac.currentTime-(clk.next?.02:.2))continue;   // já passou da hora: melhor calar que marcar errado; o primeiro pode sair um pouco depois
+    const s=ac.createOscillator(),g=ac.createGain(),b=Math.max(at,ac.currentTime);
+    s.frequency.value=1100;g.gain.setValueAtTime(.5,b);g.gain.exponentialRampToValueAtTime(.001,b+.05);
+    s.connect(g);g.connect(ac.destination);s.start(b);s.stop(b+.06);
+    clk.osc.push(s);s.onended=()=>{clk.osc=clk.osc.filter(x=>x!==s);};
+  }
+}
+$('clk').addEventListener('change',()=>clkSync());
 function resetBar(){const b=$('bar');b.style.transition='none';b.style.width='0';}
 function stopGame(msg){
   TL.fim();
@@ -849,7 +889,7 @@ function step(){
     forcePos=gVoc[gI];
   }
   curIdx=gI;chordStr=gQ[gI];update();forcePos=null;
-  TL.marca({rot:curC?disp(curC.poli?polyResult(curC):curC.label):'',tq:tlBatida()});
+  TL.marca({rot:curC?disp(curC.poli?polyResult(curC):curC.label):'',tq:tlBatida()});clkFase();
   if($('snd').checked&&!isEval()){const d=sndDelay();if(d<=0)play();else{gSndOn=true;gS=setTimeout(fireSound,d*1000);}}
   $('prog').textContent='Acorde '+(gI+1)+' de '+gQ.length;
   gShown=Math.max(gShown,gI);renderHist();
@@ -965,6 +1005,7 @@ function pause(){
     $('pause').textContent='Pausar';
     if(curHit&&!gResting&&!isEval())autoAdv();
   }
+  clkSync();
 }
 function go(d){if(!gRun)return;const was=gPaused;clearTimeout(gT);
   if(isEval()&&d>0&&!gRev&&!gResting){midiFlush();if(!gRev){if(was)pause();endAnswer();if(was)pause();}return;}
@@ -987,7 +1028,7 @@ const DL={Drop2:'d2',Drop3:'d3',Drop24:'d24'};let lastDL=false;
 function syncDrop(){const dl=DL[$('list').value];if(dl){$('vx').value=dl;lastDL=true;}else if(lastDL){$('vx').value='';lastDL=false;}$('vx').dispatchEvent(new Event('change'));}
 $('list').addEventListener('change',()=>{pacPadrao();syncList();syncDrop();});
 // configurações guardadas no navegador (voltam como foram deixadas)
-const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','cf','c3','c5','c7','bpm','oct','octs','adv','modo','pac'];
+const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','cf','c3','c5','c7','bpm','oct','octs','adv','modo','pac','clk'];
 function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value;});localStorage.setItem('kca-cfg',JSON.stringify(o));}catch(e){}}
 let pacNovo=false;
 function cfgLoad(){try{const o=JSON.parse(localStorage.getItem('kca-cfg')||'null');if(!o)return;pacNovo=!('pac' in o);CFG.forEach(k=>{if(!(k in o))return;const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!o[k];else if(e.tagName==='SELECT'){if([...e.options].some(op=>op.value===String(o[k])))e.value=o[k];}else e.value=o[k];});}catch(e){}}
@@ -996,7 +1037,7 @@ function cfgReset(){
   if(gRun)stopGame('');
   try{localStorage.removeItem('kca-cfg');}catch(e){}
   CFG.forEach(k=>{const e=$(k);if(e.type==='checkbox')e.checked=!!DEF[k];else e.value=DEF[k];});
-  TL.desativa();
+  TL.desativa();clkSync();
   $('bpmn').value=Math.max(5,Number($('bpm').value));
   lastDL=!!DL[$('list').value];
   $('enc').dispatchEvent(new Event('change'));$('vx').dispatchEvent(new Event('change'));
