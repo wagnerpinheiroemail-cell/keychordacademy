@@ -427,7 +427,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.51 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.52 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1675,7 +1675,7 @@ function limpaEx(n,apaga){
   const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
   ini();return d;
 }
-// Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
+// Uma linha por modo, que abre e mostra os tons dela, na ordem Dó, Dó♯, Ré... r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
 // o: {tom(chave), cols:[[grau,nome]], tit, rot, sem}. Cada tom traz os graus lado a lado: o número é o de acertos, e a cor segue o percentual do grau. sem: a linha com o que ficou sem tom
 // "Praticar mais": até 3 graus e 3 tons com menos de 80% e pelo menos MIN_COR respostas. Em gm, a chave sem tom ('.grau') é de quando ele não era guardado
 const MIN_COR=5;   // com menos respostas que isso, o grau fica em cinza e nada entra em "Praticar mais": um erro só pesaria demais
@@ -1696,7 +1696,7 @@ function linhaTons(r,o,cels){
   const s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
   return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}</td>${cels(r)}</tr>`
     +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td>')
-    +l.map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
+    +l.slice().sort((a,b)=>a.t-b.t).map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
     +(o.sem&&(resto.ok||resto.bad)?linha('',o.sem,'',cels(resto)):'');
 }
 const somaG=(a,b)=>{Object.entries(b||{}).forEach(([g,v])=>{const x=a[g]||(a[g]=[0,0]);x[0]+=v[0];x[1]+=v[1];});return a;};
@@ -1752,7 +1752,7 @@ function renderResumo(){
     +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>De primeira</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
     +g.slice().reverse().map(r=>'<tr><td>'+dia(r.t,1)+(r.fim?'':' *')+'</td><td>'+r.ok+' de '+r.n+'</td><td>'+pct(r)+'%</td><td>'+r.pri+'</td><td>'+(r.m==='aval'?r.dic:'–')+'</td><td>'+seg(r)+'</td><td>'+(r.s?fmt(r.s)+' s':'sem limite')+'</td></tr>').join('')+'</tbody></table></div>'
     +(g.some(r=>!r.fim)?'<p>* Interrompido antes do fim.</p>':'')
-    +'</div><div><h3>Por modo e tom</h3><p>Toque em uma linha para ver os tons, do que mais precisa de treino ao melhor. Nas progressões e no Campo Harmônico, cada tom mostra os acertos por grau, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. Nas outras listas não há grau, e o tom é a fundamental do acorde.</p><div class="tw"><table><thead><tr><th>Modo e lista</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead><tbody>'+porModo(h)+'</tbody></table></div>'
+    +'</div><div><h3>Por modo e tom</h3><p>Toque em uma linha para ver os tons. Nas progressões e no Campo Harmônico, cada tom mostra os acertos por grau, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. Nas outras listas não há grau, e o tom é a fundamental do acorde.</p><div class="tw"><table><thead><tr><th>Modo e lista</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead><tbody>'+porModo(h)+'</tbody></table></div>'
     +(keys.length>1?'<h3>Todos os exercícios</h3><div class="tw"><table><thead><tr><th>Exercício</th><th>Treinos</th><th>Primeiro</th><th>Último</th><th>Tempo médio</th></tr></thead><tbody>'
       +keys.map(k=>{const a=by.get(k);return '<tr><td><button type="button" class="lk" data-k="'+k+'">'+nome(k)+'</button></td><td>'+a.length+'</td><td>'+pct(a[0])+'%</td><td>'+pct(a.at(-1))+'%</td><td>'+seg(a.at(-1))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+'</div></div>';
   $('sumSel').replaceChildren(...keys.map(k=>new Option(nome(k)+' ('+by.get(k).length+')',k)));$('sumSel').value=sumSel;
