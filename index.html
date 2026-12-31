@@ -193,6 +193,7 @@ body.marca .mkself{display:flex}body.marca .legend{display:none}
 .aluno input{width:100%;margin-top:12px;padding:9px 11px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 .aluno [hidden]{display:none}.aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
+.limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .aluno .del{background:var(--alert);border-color:var(--alert);color:#fff}
 .how .dica{padding:3px 14px;font-weight:700;border-color:var(--on);color:var(--on)}
@@ -418,7 +419,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.43 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.44 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1652,6 +1653,14 @@ function grafico(box,titulo,pts,max,f){
   svg.addEventListener('pointermove',ver);svg.addEventListener('pointerdown',ver);
   svg.addEventListener('pointerleave',()=>{tip.hidden=true;mira.setAttribute('visibility','hidden');});
 }
+// "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
+function limpaEx(n,apaga){
+  const d=document.createElement('div');d.className='limpar';
+  const bt=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className='lp'+c;b.textContent=t;b.addEventListener('click',f);return b;};
+  const ini=()=>d.replaceChildren(bt('Limpar este exercício','',pede));
+  const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
+  ini();return d;
+}
 const teto=m=>[1,2,4,6,10,20,40,60,100,200].find(v=>v>=m)||Math.ceil(m/100)*100;
 function renderResumo(){
   const h=loadTreinos().slice().sort((a,b)=>a.t-b.t),by=new Map();
@@ -1674,6 +1683,9 @@ function renderResumo(){
     +(keys.length>1?'<h3>Todos os exercícios</h3><div class="tw"><table><thead><tr><th>Exercício</th><th>Treinos</th><th>Primeiro</th><th>Último</th><th>Tempo médio</th></tr></thead><tbody>'
       +keys.map(k=>{const a=by.get(k);return '<tr><td><button type="button" class="lk" data-k="'+k+'">'+nome(k)+'</button></td><td>'+a.length+'</td><td>'+pct(a[0])+'%</td><td>'+pct(a.at(-1))+'%</td><td>'+seg(a.at(-1))+'</td></tr>';}).join('')+'</tbody></table></div>':'');
   $('sumSel').value=sumSel;
+  $('sumBody').querySelector('.selx').after(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais
+    const t=loadTreinos(),k=u.k;for(let i=t.length;i--;)if(t[i].k===k)t.splice(i,1);
+    if(aluno&&!saveTreinos())loadTreinos();renderResumo();($('sumSel')||$('sumClose')).focus();}));
   if(g.length>1){
     grafico($('g1'),'Percentual de acertos',g.map(r=>({t:r.t,v:pct(r)})),100,v=>Math.round(v)+'%');
     const ts=g.map(r=>r.ms).filter(v=>v!==null);
@@ -2454,7 +2466,7 @@ criaAjuda({
       ['Restaurar padrões','Volta as opções ao começo. Pede confirmação.']]]],
   troca:['Avançar acorde a cada','Quantos cliques dura cada acorde, de 1 a 20. Há mais duas opções, que valem para todas as listas: em OFF, o acorde só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta no teclado MIDI. O Estudo e a Avaliação guardam escolhas separadas. Na Avaliação, o número é o tempo para responder. Em OFF e AUTO não há limite de tempo: se não souber, toque em Próximo para ver a resposta, que conta como erro, e de novo para seguir.'],
   extras:[['Intervalo entre séries','Quantos cliques de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo. OFF: sem pausa.'],['Som do acorde após','No Estudo, quantos cliques o aplicativo espera antes de tocar o acorde, para você tentar primeiro. OFF: toca junto com o acorde. Se o acorde mudar antes disso, o som sai um clique antes da mudança.']],
-  resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Compare com o anterior e veja a evolução. Um treino interrompido também conta, a partir de 4 acordes.'],
+  resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Compare com o anterior e veja a evolução. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
   semMidi:'No Estudo, os acordes mudam no tempo do metrônomo ou pelo botão Próximo, conforme o campo Avançar acorde a cada. O AUTO precisa do MIDI. Na Avaliação, você mesmo marca Acertei ou Errei; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
 });
 
