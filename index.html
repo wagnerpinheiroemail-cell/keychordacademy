@@ -427,7 +427,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.53 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.54 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1009,7 +1009,8 @@ function step(){
   curIdx=gI;chordStr=gQ[gI];update();forcePos=null;
   TL.marca({rot:curC?disp(curC.poli?polyResult(curC):curC.label):'',tq:tlBatida()});clkFase();
   if($('snd').checked&&!isEval()){gSndMs=emCliques(sndCl());if(!gSndMs)play();else{gSndOn=true;gS=setTimeout(fireSound,gSndMs);}}
-  $('prog').textContent=ondeTxt()+(!M.ok&&semTempo()&&!gI?' · Toque em Próximo para '+(isEval()?'ver a resposta':'seguir'):'');
+  if(!isEval()&&!M.ok&&runSolo()&&!gOk[gI]&&!gTry[gI])marcaMostra(true,semTempo());
+  $('prog').textContent=ondeTxt()+(!M.ok&&semTempo()&&!gI?isEval()?' · Toque em Próximo para ver a resposta':troca()==='auto'?' · Marque se acertou para seguir':' · Marque se acertou e toque em Próximo':'');
   gShown=Math.max(gShown,gI);renderHist();
   barra();if(espera())return;
   gT=setTimeout(advance,Math.max(0,gTgt-Date.now()));
@@ -1164,7 +1165,7 @@ $('bpmn').addEventListener('focus',()=>$('bpmn').select());
 // "Avançar acorde a cada", no Metrônomo
 function modoTxt(){
   const t=(semTempo()?1:troca())*60/Math.max(5,Number($('bpm').value));
-  $('prog').textContent=$('modo').value==='aval'?'Avaliação: '+(troca()==='off'?'o acorde muda quando você toca em Próximo.':troca()==='auto'?'o acorde muda quando você acerta.':fmt(t)+' s por acorde.')+' Ajuste no Metrônomo.'+(M.ok?'':' Sem o MIDI, você mesmo marca se acertou.'):'Estudo: '+(troca()==='off'?'o acorde muda quando você toca em Próximo.':troca()==='auto'?'o acorde muda quando você acerta.':fmt(t)+' s por acorde.')+' Ajuste no Metrônomo.';
+  $('prog').textContent=$('modo').value==='aval'?'Avaliação: '+(troca()==='off'?'o acorde muda quando você toca em Próximo.':troca()==='auto'?'o acorde muda quando você acerta.':fmt(t)+' s por acorde.')+' Ajuste no Metrônomo.'+(M.ok?'':' Sem o MIDI, você mesmo marca se acertou.'):'Estudo: '+(troca()==='off'?'o acorde muda quando você toca em Próximo.':troca()==='auto'?'o acorde muda quando você acerta.':fmt(t)+' s por acorde.')+' Ajuste no Metrônomo.'+(M.ok?'':' Sem o MIDI, você mesmo marca se acertou.');
 }
 function trocaTxt(){
   const n=troca(),e=$('modo').value!=='aval';$('trcBox').hidden=!e;$('secsBox').hidden=e;$('secsN').parentNode.htmlFor=e?'trc':'secs';
@@ -1176,6 +1177,7 @@ function trocaTxt(){
 }
 // pode mudar no meio do Estudo: vale já para o acorde da tela
 $('trc').addEventListener('change',()=>{
+  marcaRever();
   trocaTxt();clearTimeout(mAdv);if(!gRun||isEval())return;
   if(!semTempo())gSecs=troca()*tlBatida()/1000;
   if(runCfg)runCfg.s=semTempo()?null:gSecs;
@@ -1281,7 +1283,7 @@ function whyBad(a){
 function feed(c,t){const e=$('mfb');e.className='mfb '+c;e.textContent=t;}
 function redraw(){if(lastD)draw(...lastD);}
 function setMarks(a,f){M.marks.clear();M.held.forEach((_,n)=>M.marks.set(n,'held'));a.forEach(n=>M.marks.set(n,f(n)));}
-function okTxt(){const n=gOk.filter(Boolean).length;return n||gTry.some(Boolean)?' Acertos no teclado: <b>'+n+' de '+(gShown+1)+'</b>.':'';}
+function okTxt(){const n=gOk.filter(Boolean).length;return n||gTry.some(Boolean)?runSolo()?' Acertos marcados: <b>'+n+' de '+gQ.filter((_,i)=>gOk[i]||gTry[i]).length+'</b>.':' Acertos no teclado: <b>'+n+' de '+(gShown+1)+'</b>.':'';}
 // a troca mudou no meio do Estudo: o acorde da tela espera ou passa a durar os cliques escolhidos, na batida do click
 function retoma(){
   if(!gRun||isEval()||gResting)return;
@@ -1298,6 +1300,7 @@ function hit(a){
   setMarks(a,()=>'ok');
   feed('ok','Certo! '+disp(curC.poli?polyResult(curC):curC.label)+(espera()&&!gPaused&&troca()==='off'?'. Toque em Próximo para seguir.':''));
   if(gRun&&!gPaused&&!gResting){
+    if(!isEval())marcaMostra(false);
     TL.resp(true);curHit=true;gOk[gI]=true;gTm[gI]=Math.max(0,(M.lastOn-gShowAt-gPausedMs)/1000);
     if(isEval()){endAnswer();return;}
     redraw();renderHist();
@@ -1364,14 +1367,19 @@ function endAnswer(){
   if(marca)marcaMostra(true);
   gDur=curHit?1200:2500;gStart=Date.now();if(!parado())gT=setTimeout(advance,gDur);
 }
-/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o usuário marca se acertou. O exercício só avança depois disso. gMarca: falta marcar */
+/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o usuário marca se acertou. A Avaliação só avança depois disso. No Estudo, em OFF e AUTO também;
+   com um número de cliques, o acorde muda no tempo e só conta o que foi marcado. gMarca: falta marcar, e o exercício espera */
 let gMarca=false;
-function marcaMostra(v){gMarca=v;document.body.classList.toggle('marca',v);['next','nxl','nxr'].forEach(k=>$(k).disabled=v||!gRun);}
+function marcaMostra(v,trava=v){gMarca=trava;document.body.classList.toggle('marca',v);['next','nxl','nxr'].forEach(k=>$(k).disabled=trava||!gRun);}
+const runSolo=()=>!!runCfg&&/\|solo$/.test(runCfg.k);   // o treino em andamento é marcado pelo usuário
 function marca(ok){
-  if(!gRun||!gRev||gPeek>=0)return;
+  if(!gRun||gPeek>=0||(isEval()?!gRev:!document.body.classList.contains('marca')))return;
   gOk[gI]=ok;gTry[gI]=!ok;marcaMostra(false);renderHist();TL.resp(ok);
+  if(!isEval()){if(troca()==='auto'&&!gPaused&&!gResting)autoAdv();return;}
   if(!gPaused){clearTimeout(gT);if(!parado()){gDur=350;gStart=Date.now();gT=setTimeout(advance,gDur);}}
 }
+// no Estudo, a troca do Avançar ou o teclado que conecta no meio mudam se o acorde da tela espera a marca
+function marcaRever(){if(gRun&&!isEval()&&document.body.classList.contains('marca'))marcaMostra(!M.ok,!M.ok&&semTempo());}
 $('mkOk').addEventListener('click',()=>marca(true));$('mkBad').addEventListener('click',()=>marca(false));
 // tocar em um acorde já respondido: pausa a avaliação e mostra esse acorde com o quadro da fórmula
 function consulta(i){
@@ -1445,7 +1453,7 @@ function bindMidi(){
   // o navegador abre a entrada quando o ouvinte é adicionado: remover e adicionar a cada mudança de estado
   // faz a entrada reabrir se o teclado caiu e voltou (só adicionar de novo o mesmo ouvinte não tem efeito)
   ins.forEach(i=>{i.removeEventListener('midimessage',onMidi);i.addEventListener('midimessage',onMidi);});
-  M.names=ins.map(i=>i.name||'MIDI');M.ok=ins.length>0;M.status=M.ok?'ok':'nodev';
+  M.names=ins.map(i=>i.name||'MIDI');M.ok=ins.length>0;M.status=M.ok?'ok':'nodev';marcaRever();
   if(was!==M.ok){M.held.clear();M.att=[];M.marks.clear();}
   updateMidiUI();
 }
@@ -1602,12 +1610,12 @@ function exercicio(){
     k.push('a'+(b?'b':'')+(s?'s':'')+(r?'r':''));
     if(!(b&&s))d.push(b?'sem ♯':s?'sem ♭':'só naturais');if(r)d.push('com C♭, F♭, B♯ e E♯');
   }
-  if($('modo').value==='aval'&&!M.ok){k.push('solo');d.push('sem MIDI');}   // marcado pelo usuário: comparado só com os iguais
+  if(!M.ok){k.push('solo');d.push('sem MIDI');}   // marcado pelo usuário: comparado só com os iguais
   return {k:k.join('|'),m:$('modo').value,l:d.join(' · '),s:semTempo()?null:gSecs,ord:txt('ord'),cic:MT.ciclos()};
 }
 // o que foi respondido até agora; null se nada foi tocado no teclado
 function apura(fim){
-  const ev=isEval(),idx=gQ.map((_,i)=>i).filter(i=>ev?(gUsed?gDone[i]:gOk[i]||gTry[i]):i<=gShown&&(fim||gResting||i!==gShown||gOk[i]));
+  const ev=isEval(),idx=gQ.map((_,i)=>i).filter(i=>ev?(gUsed?gDone[i]:gOk[i]||gTry[i]):runSolo()?gOk[i]||gTry[i]:i<=gShown&&(fim||gResting||i!==gShown||gOk[i]));
   if(!idx.length||!(ev&&gUsed||gOk.some(Boolean)||gTry.some(Boolean)))return null;
   const ok=idx.filter(i=>gOk[i]),m=avgOf(ok.map(i=>gTm[i]));
   const nm=x=>{const c=parse(x);return disp(c.poli?c.label:x);};
@@ -1638,7 +1646,7 @@ function endRun(msg,fim){
   }else if(ev)nota='Não foi salvo: responda pelo menos '+MIN_SALVAR+' acordes.';
   else return;
   $('resT').textContent=ev?'Resultado da avaliação':'Resultado do estudo';
-  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+(ev&&!gUsed?', marcados por você':', '+r.pri+' de primeira')+'</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
+  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+(ev&&!gUsed||!ev&&runSolo()?', marcados por você':', '+r.pri+' de primeira')+'</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
     +(ev?'<li>Dica usada em '+pl(r.dic,'acorde','acordes')+'</li>':'')+(r.ms===null?'':'<li>Tempo médio dos acertos: '+seg(r)+'</li>')+(a.bad.length?'<li>Para rever: <b>'+a.bad.join(', ')+'</b></li>':'')+'</ul>'
     +(ant?'<p class="cmp">Em relação ao anterior ('+dia(ant.t)+', '+pct(ant)+'%): '+difPct(r,ant)+(difSeg(r,ant)?' e tempo '+difSeg(r,ant):'')+'.</p>':salva?'<p class="cmp">Primeiro treino '+(aluno?'salvo ':'')+'deste exercício.</p>':'')+'<p class="sm" id="resNota"></p>';
   $('resNota').textContent=nota;
@@ -1741,7 +1749,7 @@ function renderResumo(){
   $('sumTitle').textContent=aluno?'Resultados de '+alunoNome():'Resultados sem usuário';
   const semU=aluno?'':'<p class="semu"><span>Você está sem usuário: estes treinos somem ao fechar a página. '+(antigos()?'Há treinos salvos antes neste aparelho, e você pode trazê-los ao criar um usuário.':'Para guardar os próximos, crie um usuário.')+'</span><button type="button" data-novo>Criar usuário</button></p>';
   $('sumFilter').hidden=!h.length;$('sumLimpa').replaceChildren();
-  if(!h.length){$('sumBody').innerHTML=semU+'<p>Ainda não há treinos'+(aluno?' salvos':'')+'. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também conta, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
+  if(!h.length){$('sumBody').innerHTML=semU+'<p>Ainda não há treinos'+(aluno?' salvos':'')+'. Faça um treino até o fim com o teclado MIDI, ou sem ele, marcando se acertou. Um treino interrompido também conta, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
   if(!by.has(sumSel))sumSel=h[h.length-1].k;
   const nome=k=>{const r=by.get(k).at(-1);return MODOS[r.m]+': '+r.l;};
   const keys=[...by.keys()].sort((a,b)=>ordemEx(nome(a),nome(b)));
@@ -2541,7 +2549,7 @@ criaAjuda({
   troca:['Avançar acorde a cada','Quantos cliques dura cada acorde, de 1 a 20. Há mais duas opções, que valem para todas as listas: em OFF, o acorde só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta no teclado MIDI. O Estudo e a Avaliação guardam escolhas separadas. Na Avaliação, o número é o tempo para responder. Em OFF e AUTO não há limite de tempo: se não souber, toque em Próximo para ver a resposta, que conta como erro, e de novo para seguir.'],
   extras:[['Intervalo entre séries','Quantos cliques de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo. OFF: sem pausa.'],['Som do acorde após','No Estudo, quantos cliques o aplicativo espera antes de tocar o acorde, para você tentar primeiro. OFF: toca junto com o acorde. Se o acorde mudar antes disso, o som sai um clique antes da mudança.']],
   resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os que estão abaixo de 80%, com pelo menos 5 respostas. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
-  semMidi:'No Estudo, os acordes mudam no tempo do metrônomo ou pelo botão Próximo, conforme o campo Avançar acorde a cada. O AUTO precisa do MIDI. Na Avaliação, você mesmo marca Acertei ou Errei, e o próximo acorde só vem depois disso; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
+  semMidi:'No Estudo e na Avaliação, você mesmo marca Acertei ou Errei, e o treino entra em Resultados. No Estudo com um número de cliques, o acorde muda no tempo e só conta o que você marcar; em OFF, marque e toque em Próximo; em AUTO, ele muda quando você marca. Na Avaliação, o próximo acorde só vem depois de marcar; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
 });
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
