@@ -79,6 +79,7 @@ svg#kb{display:block;width:100%;height:auto;aspect-ratio:21/4}
 .hist span{color:var(--mute);font-size:.85em;margin-left:.4em}
 .btns{flex-basis:100%;display:flex;gap:6px;align-items:center}
 .btns button{flex:1 1 auto;white-space:nowrap;padding:6px 8px}
+.ic{display:block;width:22px;height:22px;margin:auto;fill:currentColor}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
 .hist li{cursor:pointer}
 .hist li:hover{background:var(--bg)}
@@ -369,9 +370,9 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
     </div>
     
     
-    <div class="btns"><button class="play" id="start" type="button">Iniciar</button><button id="pause" type="button" disabled>Pausar</button><button id="stop" type="button" disabled>Parar</button><span class="sep"></span>
-    <button id="prev" type="button" disabled>Voltar</button>
-    <button id="next" type="button" disabled>Avançar</button>
+    <div class="btns"><button class="play" id="start" type="button" title="Iniciar" aria-label="Iniciar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><button id="pause" type="button" title="Pausar" aria-label="Pausar" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button><button id="stop" type="button" title="Parar" aria-label="Parar" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13v13h-13z"/></svg></button><span class="sep"></span>
+    <button id="prev" type="button" title="Voltar" aria-label="Voltar" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+    <button id="next" type="button" title="Avançar" aria-label="Avançar" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h3v16h-3zM4 4v16l11-8z"/></svg></button>
     
     </div>
     <div class="bar" aria-hidden="true" style="visibility:hidden"><i id="bar"></i></div>
@@ -417,7 +418,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.39 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.40 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -974,7 +975,7 @@ function stopGame(msg){
   TL.fim();
   if(ac)stRelease(ac,ac.currentTime);
   volta();
-  clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);gT=null;clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);gPaused=false;$('pause').textContent='Pausar';
+  clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);gT=null;clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);gPaused=false;pausaUI(false);
   gRev=false;marcaMostra(false);
   if(hideNotes){hideNotes=false;refresh();renderHist();}
   setRun(false);barra();
@@ -989,7 +990,7 @@ function step(){
   maisCiclo();
   gVer=false;gPeek=-1;
   if(gI>=gQ.length){endRun(isEval()?'Fim da avaliação.':'Fim! Todos os '+gQ.length+' acordes da lista <b>“'+$('list').selectedOptions[0].text+'”</b> foram exibidos.',true);return;}
-  midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=isEval();gRev=false;if(isEval()){gDone[gI]=gOk[gI]=gTry[gI]=gHint[gI]=false;gTm[gI]=undefined;}gPaused=false;$('pause').textContent='Pausar';gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
+  midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=isEval();gRev=false;if(isEval()){gDone[gI]=gOk[gI]=gTry[gI]=gHint[gI]=false;gTm[gI]=undefined;}gPaused=false;pausaUI(false);gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
   if(($('enc').checked||$('vx').value)&&$('list').value!=='Poli'){
     if(!gVoc[gI]){if($('vx').value){gVoc[gI]=vpos(gQ[gI],$('vx').value);}else{const v=voice(gQ[gI],gI>0?gVoc[gI-1]:null);gVoc[gI]=v.pos;gQ[gI]=v.name;}}
     forcePos=gVoc[gI];
@@ -1108,19 +1109,22 @@ function advance(){
   if(!gResting&&novaSerie(gI+1)&&gapMs()>0){startRest();return;}
   gResting=false;clearInterval(gTick);gI++;step();
 }
+// o botão de pausa mostra as duas barras; com o treino pausado, o triângulo de continuar
+const IC_PAUSA=$('pause').innerHTML,IC_PLAY=$('start').innerHTML;
+function pausaUI(on){const b=$('pause'),n=on?'Continuar':'Pausar';b.innerHTML=on?IC_PLAY:IC_PAUSA;b.title=n;b.setAttribute('aria-label',n);b.classList.toggle('play',on);}
 function pause(){
   if(!gRun)return;
   if(!gPaused){
     TL.pausa(true);gPaused=true;gEl=Date.now()-gStart;gPauseAt=Date.now();clearTimeout(gS);if(ac)stRelease(ac,ac.currentTime);
     clearTimeout(gT);clearTimeout(gR);clearTimeout(mAdv);
-    $('pause').textContent='Continuar';
+    pausaUI(true);
   }else{
     volta();gPaused=false;TL.pausa(false);
     gPausedMs+=Date.now()-gPauseAt;const rem=Math.max(0,gDur-gEl);
     gStart=Date.now()-gEl;
     if(!espera()||gResting)gT=setTimeout(advance,rem);
     if(gSndOn)gS=setTimeout(fireSound,Math.max(0,sndDelay()*1000-gEl));
-    $('pause').textContent='Pausar';
+    pausaUI(false);
     if(curHit&&!gResting&&!isEval())autoAdv();
   }
   clkSync();
@@ -2438,8 +2442,8 @@ criaAjuda({
       ['Oitavas e Oitava inicial','O tamanho do teclado desenhado e a oitava em que ele começa.'],
       ['Alto-falante','Liga ou desliga o som do acorde.']]],
     ['Durante o treino',[
-      ['Pausar e Parar','Interrompem por um momento ou encerram.'],
-      ['Voltar e Avançar','Mudam de acorde. No computador, use também as setas do teclado.'],
+      ['Iniciar, Pausar e Parar','O triângulo inicia, as duas barras pausam e o quadrado encerra. Com o treino pausado, as barras viram um triângulo: toque nele para continuar.'],
+      ['Voltar e Avançar','Os triângulos com um traço ao lado mudam de acorde. No computador, use também as setas do teclado.'],
       ['Próximo','Os dois botões grandes fazem o mesmo, um para cada mão.'],
       ['Já exibidos','A lista dos acordes do treino. Toque em um deles para rever.'],
       ['Restaurar padrões','Volta as opções ao começo. Pede confirmação.']]]],
