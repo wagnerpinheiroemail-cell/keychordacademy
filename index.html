@@ -95,19 +95,27 @@ svg#kb{display:block;width:100%;height:auto;aspect-ratio:21/4}
 .chkgrid label.chk{font-size:clamp(.66rem,2.9vw,.8rem);white-space:nowrap}
 @media (max-width:640px){.chkgrid{grid-template-columns:repeat(2,max-content) minmax(0,1fr);gap:5px 12px}.gsp{display:none}}
 .rowline{flex-basis:100%;display:flex;flex-wrap:nowrap;gap:8px;align-items:flex-end}
-.rowline label{min-width:0}
+.rowline label{min-width:0}.rowline label[hidden]{display:none}
 .rowline label:has(select){flex:1 1 0}
 .rowline select{width:100%;min-width:0}
-.rowline label.oit{flex:0 0 86px}
+@media (max-width:640px){.rowline label.oit{flex:0 0 86px}}
 :root{--l1:#8F3A0E;--l2:#B54A12;--l3:#CC5A16;--l4:#DE6B1F;--l5:#EE7D2B;--r1:#1F3F9E;--r2:#2B53BF;--r3:#3A66D6;--r4:#4F7BE6;--r5:#6490F0}
 .n.hL{background:#CC5A16}.n.hR{background:#3A66D6}
 .n.s{background:#7F8AA6}:root{--scl:#7F8AA6}
-.how{display:block;visibility:hidden;flex:none;font-size:.85rem;line-height:1.35;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;height:calc(2*1.35em + 12px);overflow-y:auto}.how.on{visibility:visible}
+.how{display:block;white-space:pre-line;visibility:hidden;flex:none;font-size:.85rem;line-height:1.35;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;height:calc(2*1.35em + 12px);overflow-y:auto}.how.on{visibility:visible}
 /* três quadros de tamanho fixo: controles | resultado e teclado | já exibidos */
 .layout{grid-template-rows:minmax(0,1fr)}
 .card.main{align-self:stretch;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;min-height:0;overflow:hidden}
 .game>label,.campo.on>label{flex:1 1 110px;min-width:0}
 .game>label select,.campo.on>label select,.game>label input[type=number],.campo.on input[type=number]{width:100%;min-width:0}
+/* Largura de cada campo: a do maior item da lista ou, se for mais largo, a do nome do campo. Lista, Escala, Tipo, Ordem e Voicing encolhem se faltar espaço */
+@media (min-width:641px){
+.game label:has(>select){max-width:max-content}
+.game label:has(>:is(#modo,#ton,#tip,#pac,#ton251,#mode,#lab,#enc0,#oct,#octs)){flex:0 0 max-content}
+.rowline label:has(>#vx){flex:0 1 max-content}
+.game label>select{padding-left:6px;padding-right:14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%231d2438'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
+.game :is(#modo,#tip,#pac,#mode,#lab,#oct,#octs,#enc0){padding-left:4px;padding-right:11px;background-position:right 2px center}
+}
 .game{min-height:0;overflow-y:auto;align-content:flex-start;padding:6px;gap:4px 8px}
 .game select,.game input[type=number]{padding:3px 6px;font-size:.85rem}
 .disp{min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
@@ -337,7 +345,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <section class="card main">
   <div class="game">
     <label>Modo<select id="modo"><option value="estudo">Estudo</option><option value="aval">Avaliação</option></select></label>
-    <label>Lista<select id="list"><optgroup label="Acordes (do mais fácil ao mais difícil)"><option value="Maiores">Major</option><option value="Menores">Minor</option><option value="7">7 (dominantes)</option><option value="m7">m7</option><option value="7M">7M (maj7)</option><option value="sus4">sus4</option><option value="sus2">sus2</option><option value="5">5</option><option value="6">6</option><option value="m6">m6</option><option value="dim">°</option><option value="aug">aug</option><option value="add9">add9</option><option value="m7b5">m7b5</option><option value="dim7">°7</option><option value="mM7">mM7</option><option value="aug7">aug7</option><option value="7-5">7-5</option><option value="7+5">7+5</option><option value="9">9</option><option value="m9">m9</option><option value="maj9">maj9</option><option value="7M(9)">7M(9)</option><option value="6/9">6/9</option><option value="11">11</option><option value="m11">m11</option><option value="maj11">maj11</option><option value="13">13</option><option value="m13">m13</option><option value="maj13">maj13</option></optgroup><optgroup label="MPB"><option value="P1625">I – VI – II – V</option><option value="251" selected>II – V – I</option><option value="P1645">I – VI – IV – V</option><option value="P13627">I – III7 – VI7 – II7 – V7</option><option value="Pb7">I – ♭VII – IV</option></optgroup><optgroup label="Jazz"><option value="251">II – V – I</option><option value="P16d25">I – VI – II – V</option><option value="P3625">III – VI – II – V – I</option><option value="Pii">IIø – V – i</option><option value="Pblues">Blues de 12 compassos</option></optgroup><optgroup label="Gospel / Worship"><option value="Pg1564">I – V – vi – IV</option><option value="Pg6415">vi – IV – I – V</option><option value="Pg1454">I – IV – V – IV</option><option value="P1625">I – vi – ii – V</option><option value="Pdim">I – #I° – ii – V</option><option value="251">II – V – I</option></optgroup><optgroup label="Outras progressões"><option value="Pcirc">Dominantes em cadeia (I–VI7–II7–V7)</option><option value="Ptri">251 com trítono (ii–♭II7–I)</option><option value="Pivm">Subdominante menor (IV–iv–I)</option><option value="Pgar">Bossa: I – II7 – ii – ♭II7</option><option value="Pback">Backdoor (iv7–♭VII7–I)</option><option value="Pmin">Menor: i – ♭VI – iiø – V</option><option value="Pand">Andaluza (i–♭VII–♭VI–V)</option></optgroup><optgroup label="Outras listas (A–Z)"><option value="Campo Harmônico">Campo Harmônico</option><option value="Drop2">Drop 2</option><option value="Drop24">Drop 2 e 4</option><option value="Drop3">Drop 3</option><option value="Jazz7">Jazz: 7M · m7 · 7</option><option value="Poli">Poliacordes</option></optgroup></select></label>
+    <label>Lista<select id="list"><optgroup label="Acordes (do mais fácil ao mais difícil)"><option value="Maiores">Major</option><option value="Menores">Minor</option><option value="7">7 (dominantes)</option><option value="m7">m7</option><option value="7M">7M (maj7)</option><option value="sus4">sus4</option><option value="sus2">sus2</option><option value="5">5</option><option value="6">6</option><option value="m6">m6</option><option value="dim">°</option><option value="aug">aug</option><option value="add9">add9</option><option value="m7b5">m7b5</option><option value="dim7">°7</option><option value="mM7">mM7</option><option value="aug7">aug7</option><option value="7-5">7-5</option><option value="7+5">7+5</option><option value="9">9</option><option value="m9">m9</option><option value="maj9">maj9</option><option value="7M(9)">7M(9)</option><option value="6/9">6/9</option><option value="11">11</option><option value="m11">m11</option><option value="maj11">maj11</option><option value="13">13</option><option value="m13">m13</option><option value="maj13">maj13</option></optgroup><optgroup label="MPB"><option value="P1625">I – VI – II – V</option><option value="251" selected>II – V – I</option><option value="P1645">I – VI – IV – V</option><option value="P13627">I – III7 – VI7 – II7 – V7</option><option value="Pb7">I – ♭VII – IV</option></optgroup><optgroup label="Jazz"><option value="251">II – V – I</option><option value="P16d25">I – VI – II – V</option><option value="P3625">III – VI – II – V – I</option><option value="Pii">IIø – V – i</option></optgroup><optgroup label="Blues"><option value="Pbl3">Blues maior: I7 – IV7 – V7</option><option value="Pbl12">Blues maior, 12 compassos</option><option value="Pbm4">Blues menor: i7 – iv7 – ♭VI7 – V7</option><option value="Pbm12">Blues menor, 12 compassos</option><option value="Pblues">Blues jazz, 12 compassos</option></optgroup><optgroup label="Gospel / Worship"><option value="Pg1564">I – V – vi – IV</option><option value="Pg6415">vi – IV – I – V</option><option value="Pg1454">I – IV – V – IV</option><option value="P1625">I – vi – ii – V</option><option value="Pdim">I – #I° – ii – V</option><option value="251">II – V – I</option></optgroup><optgroup label="Outras progressões"><option value="Pcirc">Dominantes em cadeia (I–VI7–II7–V7)</option><option value="Ptri">251 com trítono (ii–♭II7–I)</option><option value="Pivm">Subdominante menor (IV–iv–I)</option><option value="Pgar">Bossa: I – II7 – ii – ♭II7</option><option value="Pback">Backdoor (iv7–♭VII7–I)</option><option value="Pmin">Menor: i – ♭VI – iiø – V</option><option value="Pand">Andaluza (i–♭VII–♭VI–V)</option></optgroup><optgroup label="Outras listas (A–Z)"><option value="Campo Harmônico">Campo Harmônico</option><option value="Drop2">Drop 2</option><option value="Drop24">Drop 2 e 4</option><option value="Drop3">Drop 3</option><option value="Jazz7">Jazz: 7M · m7 · 7</option><option value="Poli">Poliacordes</option></optgroup></select></label>
     <div class="campo" id="c251"><label>Acordes<select id="pac"><option value="tri" selected>Tríades</option><option value="tet">Tétrades</option></select></label><label>Tipo<select id="t251"><option value="maior">Maior</option><option value="nat">Menor Natural</option><option value="harm">Menor Harmônica</option><option value="mel">Menor Melódica</option></select></label><label>Tom (I)<select id="ton251"><option value="">Todos</option><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label></div>
     <div class="campo" id="campo"><label>Escala<select id="esc"><option value="maior">Maior (Jônio)</option><option value="dor">Dórico</option><option value="fri">Frígio</option><option value="lid">Lídio</option><option value="mix">Mixolídio</option><option value="nat">Menor Natural (Eólio)</option><option value="loc">Lócrio</option><option value="mel">Menor Melódico</option><option value="harm">Menor Harmônica</option></select></label><label>Tonalidade<select id="ton"><option>C</option><option>C#</option><option>Db</option><option>D</option><option>D#</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>Gb</option><option>G</option><option>G#</option><option>Ab</option><option>A</option><option>A#</option><option>Bb</option><option>B</option></select></label><label>Acordes<select id="tip"><option value="tri">Tríades</option><option value="tet">Tétrades</option><option value="both">Ambas</option></select></label></div>
     <div class="campo" id="cpoli"><label>Tipo<select id="tpol"><option value="cores">Todos (4 cores)</option><option value="II">II sobre I</option><option value="b7">♭VII sobre I</option><option value="b3">♭III sobre I</option><option value="b2">♭II sobre I</option><option value="m7">m7 = ♭III sobre 1 e 8</option><option value="d7M">7M = maior + menor na 3ª</option><option value="dm7">m7 = menor + maior na 3ª</option><option value="d7">7 = maior + diminuto na 3ª</option><option value="dm7b5">m7b5 = diminuto + menor na 3ª</option><option value="ddim7">°7 = diminuto + diminuto na 3ª</option><option value="dmM7">mM7 = menor + aumentado na 3ª</option><option value="daug">maj7#5 = aumentado + maior na 3ª</option><option value="decomp">Decomposições na 3ª (todas)</option><option value="f9M">7M(9) = maior + maior na 5ª</option><option value="f9">9 = maior + menor na 5ª</option><option value="fm9">m9 = menor + menor na 5ª</option><option value="fmM9">mMaj9 = menor + maior na 5ª</option><option value="f7b9">7(b9) = maior + diminuto na 5ª</option><option value="fm7b9">m7(b9) = menor + diminuto na 5ª</option><option value="decomp5">Decomposições na 5ª (todas)</option><option value="g9s11">7M(9)#11 = maior + menor na 7ª maior</option><option value="h9m11">m7(9)11 = menor + maior na 7ª menor</option><option value="decomp7">Decomposições com 9ª, 11ª e 13ª (todas)</option><option value="k9m6">m7(9)6 = m7 + menor na 9ª</option><option value="k9m6b">m7(9)6 = 7M invertido + 7M (sem fundamental)</option></select></label></div><label>Ordem<select id="ord"><option value="def">Padrão (C D E F G A B)</option><option value="rand">Aleatório</option><option value="c5">Ciclo das 5ªs</option><option value="c4">Ciclo das 4ªs</option><option value="c3">Ciclo das 3ªs</option><option value="side">Side-slipping (2ª, 3ª, 4ª)</option></select></label>
@@ -345,6 +353,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
     <label>Voicing<select id="vx"><option value="">Fechado (padrão)</option><option value="d2">Drop 2</option><option value="d3">Drop 3</option><option value="d24">Drop 2 e 4</option><option value="shA">Shell A (1 3 7)</option><option value="shB">Shell B (1 7 3)</option><option value="op1">Aberto (1 5 3 7)</option><option value="op2">Aberto (1 5 7 3)</option><option value="op3">Aberto (1 7 3 5)</option><option value="rtA">Sem fundamental A (3 5 7 9)</option><option value="rtB">Sem fundamental B (7 9 3 5)</option><option value="kb">Kenny Barron curto (1 5 9 / 3 7)</option><option value="q4">Quartas (7 3 6 9 5)</option></select></label>
     <label>Tocar como<select id="mode"><option value="arp">Arpejo</option><option value="block" selected>Acorde</option></select></label>
     <label>Exibir nas teclas<select id="lab"><option value="note">Nota</option><option value="int">Intervalo</option><option value="both">Ambos</option><option value="none">Não exibir</option></select></label>
+    <label id="enc0L" hidden title="A posição do primeiro acorde. As dos outros saem do caminho mais curto">Inversão inicial<select id="enc0"><option value="0">Root</option><option value="1">1ª inversão</option><option value="2">2ª inversão</option><option value="3">3ª inversão</option></select></label>
     <label class="oit">Oitavas<select id="oct"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="oit">Oitava inicial<select id="octs"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option><option value="6">C6</option></select></label>
     </div>
     <div class="chkgrid">
@@ -409,7 +418,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Key Chord Academy, v1.33 · 30/12/2026';
+const VERSAO='Key Chord Academy, v1.36 · 30/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -608,7 +617,7 @@ function update(){
   if(ex.length)ce=Object.assign({},c,{iv:c.iv.concat(ex)});
   const names=spell(ce);
   cur=pos;curC=c;curNames=names;$('leg').innerHTML=c.poli?LEGP:LEG0;
-  const hw=$('how'),qd=quadro();if(c.poli){hw.textContent=howPoli(c,names,pos,!hideNotes);hw.className='how on';}else{const iv3=ivls(ce);hw.textContent=hideNotes?'':'Fórmula: '+pos.map(x=>iv3[x.p%12]).filter(Boolean).join(' ')+(c.bass!==null?'  (baixo: '+c.bassName+')':'');hw.className=hideNotes?'how':'how on';}
+  const hw=$('how'),qd=quadro();if(c.poli){hw.textContent=howPoli(c,names,pos,!hideNotes);hw.className='how on';}else{const iv3=ivls(ce);hw.textContent=hideNotes?'':'Fórmula: '+pos.map(x=>iv3[x.p%12]).filter(Boolean).join(' ')+(c.bass!==null?'  (baixo: '+c.bassName+')':'')+caminho(pos,names);hw.className=hideNotes?'how':'how on';}
   if(!hideNotes&&!qd){hw.textContent='';hw.className='how';}
   if(hideNotes&&!gHint[gI]){hw.innerHTML='<button class="dica" type="button">Dica</button>';hw.className='how on dc';}
   else if(hideNotes&&!c.poli){const iv3=ivls(ce);hw.textContent='Fórmula: '+pos.map(x=>iv3[x.p%12]).filter(Boolean).join(' ');hw.className='how on';}
@@ -745,22 +754,36 @@ function voice(name,prev){
   const c=parse(name),nm=spell(c),n=c.iv.length;
   const base=c.r<=5?12+c.r:c.r;
   const ivf=c.iv.map(i=>i%12).sort((a,b)=>a-b);
-  const root=ivf.map(i=>base+i);
+  const root=ivf.map(i=>base+i),b0=c.iv.slice().sort((a,b)=>a-b)[+$('enc0').value];   // sem anterior: a inversão inicial, se o acorde tiver essa nota
+  const ini=n>+$('enc0').value?(c.r+b0)%12:c.r;
   let best=null;
   for(let k=0;k<n;k++){
     const rot=root.map((p,j)=>j<k?p+12:p).sort((a,b)=>a-b);
-    for(const s of [-12,0,12]){
+    for(const s of [-24,-12,0,12]){
       const v=rot.map(p=>p+s);
       if(v[0]<0||v[n-1]>23)continue;
       let cost;
-      if(prev){const a=prev.map(x=>x.p),m=Math.min(a.length,n);cost=0;for(let i=0;i<m;i++)cost+=Math.abs(a[i]-v[i]);cost+=2*Math.abs(a.length-n)+0.05*Math.abs((v[0]+v[n-1])/2-11);}
-      else cost=k*5+v[0]*0.01;
+      if(prev){const a=prev.map(x=>x.p),m=Math.min(a.length,n);cost=0;let mx=0;for(let i=0;i<m;i++){const d=Math.abs(a[i]-v[i]);cost+=d;mx=Math.max(mx,d);}
+        cost+=2*Math.abs(a.length-n)+0.08*mx+0.008*Math.abs((v[0]+v[n-1])/2-11);}   // empate: o menor salto e, depois, o mais perto do meio
+      else cost=(v[0]%12===ini?0:100)+k*5+0.05*Math.abs((v[0]+v[n-1])/2-11);   // começa no meio, com espaço para descer e subir
       if(!best||cost<best.cost)best={cost,v,k};
     }
   }
   if(!best)return {pos:positions(c),name};
   const {v,k}=best,bpc=(c.r+ivf[k])%12;
-  return {pos:v.map((p,i)=>({p,role:(i===0&&k>0)?'b':(p%12===c.r?'r':'n')})),name:k>0?name+'/'+nm[bpc]:name};
+  return {pos:Object.assign(v.map((p,i)=>({p,role:(i===0&&k>0)?'b':(p%12===c.r?'r':'n')})),{enc:true}),name:k>0?name+'/'+nm[bpc]:name};
+}
+// encadeamento: para onde foi cada nota do acorde anterior até o que está na tela
+function caminho(pos,names){
+  const i=gPeek<0?gI:gPeek,a=gVoc[i-1];
+  if(!pos.enc||pos!==gVoc[i]||!a||!a.enc)return '';
+  const an=spell(parse(gQ[i-1])),de='\nDe '+disp(gQ[i-1])+': ';
+  if(a.length!==pos.length){
+    const f=pos.filter(x=>a.some(y=>y.p===x.p)).map(x=>names[x.p%12]);
+    return de+(f.length?f.join(', ')+(f.length>1?' ficam':' fica'):'nenhuma nota em comum');
+  }
+  if(a.every((x,j)=>x.p===pos[j].p))return de+'nada muda';
+  return de+a.map((x,j)=>x.p===pos[j].p?names[x.p%12]+' fica':an[x.p%12]+' vai para '+names[pos[j].p%12]).join(', ');
 }
 // campo harmônico: acordes formados só com as notas da escala na tonalidade escolhida
 const CAMPO='Campo Harmônico',L251='251';
@@ -802,7 +825,11 @@ const PROG={
  Pg1564:{t:'I–V–vi–IV',ch:[[0,'','I',0],[7,'','V',4],[9,'m','vi',5],[5,'','IV',3]]},
  Pg6415:{t:'vi–IV–I–V',ch:[[9,'m','vi',5],[5,'','IV',3],[0,'','I',0],[7,'','V',4]]},
  Pg1454:{t:'I–IV–V–IV',ch:[[0,'','I',0],[5,'','IV',3],[7,'','V',4],[5,'','IV',3]]},
- Pblues:{t:'Blues 12 compassos',ch:[[0,'7','I7',0],[5,'7','IV7',3],[0,'7','I7',0],[0,'7','I7',0],[5,'7','IV7',3],[5,'7','IV7',3],[0,'7','I7',0],[9,'7','VI7',5],[2,'7','II7',1],[7,'7','V7',4],[0,'7','I7',0],[7,'7','V7',4]]}
+ Pbl3:{t:'Blues maior',ch:[[0,'7','I7',0],[5,'7','IV7',3],[7,'7','V7',4]]},
+ Pbl12:{t:'Blues maior 12 compassos',ch:[[0,'7','I7',0],[0,'7','I7',0],[0,'7','I7',0],[0,'7','I7',0],[5,'7','IV7',3],[5,'7','IV7',3],[0,'7','I7',0],[0,'7','I7',0],[7,'7','V7',4],[5,'7','IV7',3],[0,'7','I7',0],[7,'7','V7',4]]},
+ Pbm4:{t:'Blues menor',ch:[[0,'m7','i7',0],[5,'m7','iv7',3],[8,'7','♭VI7',5],[7,'7','V7',4]]},
+ Pbm12:{t:'Blues menor 12 compassos',ch:[[0,'m7','i7',0],[0,'m7','i7',0],[0,'m7','i7',0],[0,'m7','i7',0],[5,'m7','iv7',3],[5,'m7','iv7',3],[0,'m7','i7',0],[0,'m7','i7',0],[8,'7','♭VI7',5],[7,'7','V7',4],[0,'m7','i7',0],[0,'m7','i7',0]]},
+ Pblues:{t:'Blues jazz 12 compassos',ch:[[0,'7','I7',0],[5,'7','IV7',3],[0,'7','I7',0],[0,'7','I7',0],[5,'7','IV7',3],[5,'7','IV7',3],[0,'7','I7',0],[9,'7','VI7',5],[2,'7','II7',1],[7,'7','V7',4],[0,'7','I7',0],[7,'7','V7',4]]}
 };
 function isProg(k){return k===L251||!!PROG[k];}
 function progTag(){const k=$('list').value;return k===L251?'251':PROG[k].t;}
@@ -820,7 +847,7 @@ function forma(suf,lab,sem){
 // o que combina com a lista: jazz e as que têm sétima no nome (7 ou ø) em tétrades; as outras, em tríades
 function pacPadrao(){
   const o=$('list').selectedOptions[0];
-  if(isProg(o.value))$('pac').value=o.parentElement.label==='Jazz'||/7|ø/.test(o.text)?'tet':'tri';
+  if(isProg(o.value))$('pac').value=['Jazz','Blues'].includes(o.parentElement.label)||/7|ø/.test(o.text)?'tet':'tri';
 }
 function chords251(t){
   const S=SCALES[$('t251').value];
@@ -894,7 +921,7 @@ function renderHist(){
 }
 // redesenha o acorde atual mantendo o voicing ou o encadeamento em uso
 function refresh(){forcePos=gVoc[gPeek<0?gI:gPeek]||null;update();forcePos=null;}
-const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','esc','ton','tip','t251','gap251','gap251Menos','gap251Mais','vx','bpm','tpol','ton251','bpmn','bpmMenos','bpmMais','secsMenos','secsMais','pac'];
+const CTRL=['start','selAluno','sumBtn','modo','list','ord','secs','rep','cb','cs','cr','cf','c3','c5','c7','nd','enc','enc0','esc','ton','tip','t251','gap251','gap251Menos','gap251Mais','vx','bpm','tpol','ton251','bpmn','bpmMenos','bpmMais','secsMenos','secsMais','pac'];
 function setRun(on){
   gRun=on;
   ['stop','pause','prev','next','nxl','nxr'].forEach(k=>$(k).disabled=!on);
@@ -1017,9 +1044,11 @@ function preLimpa(){if(!gPre)return;clearInterval(gPre.timer);gPre=null;MT.numer
 function preCancela(msg){preLimpa();setRun(false);$('prog').textContent=msg;}
 $('stop').addEventListener('click',()=>gPre?preCancela('Treino interrompido.'):endRun(isEval()?'Avaliação interrompida.':'Treino interrompido.',false));
 $('pause').addEventListener('click',pause);
-$('enc').addEventListener('change',()=>{['cf','c3','c5','c7'].forEach(k=>{$(k).closest('label').style.opacity=$('enc').checked?0.4:1;});});
+// a inversão inicial só aparece com o encadeamento em uso
+function encUI(){$('enc0L').hidden=!$('enc').checked||!!$('vx').value||$('list').value==='Poli';}
+$('enc').addEventListener('change',()=>{encUI();['cf','c3','c5','c7'].forEach(k=>{$(k).closest('label').style.opacity=$('enc').checked?0.4:1;});});
 $('lab').addEventListener('change',refresh);
-$('vx').addEventListener('change',()=>{const v=!!$('vx').value,dr=DROPS.includes($('vx').value);['cf','c3','c5','c7'].forEach(k=>{$(k).closest('label').style.opacity=(v&&!dr)?0.4:1;});$('enc').closest('label').style.opacity=v?0.4:1;kbN=21;update();});
+$('vx').addEventListener('change',()=>{encUI();const v=!!$('vx').value,dr=DROPS.includes($('vx').value);['cf','c3','c5','c7'].forEach(k=>{$(k).closest('label').style.opacity=(v&&!dr)?0.4:1;});$('enc').closest('label').style.opacity=v?0.4:1;kbN=21;update();});
 // clicar num acorde do quadro "Já exibidos" mostra esse acorde no teclado
 function pick(e){
   const li=e.target.closest('[data-i]');if(!li)return;
@@ -1126,7 +1155,7 @@ const DL={Drop2:'d2',Drop3:'d3',Drop24:'d24'};let lastDL=false;
 function syncDrop(){const dl=DL[$('list').value];if(dl){$('vx').value=dl;lastDL=true;}else if(lastDL){$('vx').value='';lastDL=false;}$('vx').dispatchEvent(new Event('change'));}
 $('list').addEventListener('change',()=>{pacPadrao();syncList();syncDrop();});
 // configurações guardadas no navegador (voltam como foram deixadas)
-const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','cf','c3','c5','c7','bpm','oct','octs','adv','modo','pac','clk','comp','cont'];
+const CFG=['list','t251','ton251','gap251','esc','ton','tip','tpol','ord','vx','secs','rep','mode','lab','snd','dly','cb','cs','nd','cr','enc','enc0','cf','c3','c5','c7','bpm','oct','octs','adv','modo','pac','clk','comp','cont'];
 function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value;});localStorage.setItem('kca-cfg',JSON.stringify(o));}catch(e){}}
 let pacNovo=false;
 function cfgLoad(){try{const o=JSON.parse(localStorage.getItem('kca-cfg')||'null');if(!o)return;if('rep' in o)o.rep=Math.min(100,parseInt(o.rep)||0);pacNovo=!('pac' in o);CFG.forEach(k=>{if(!(k in o))return;const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!o[k];else if(e.tagName==='SELECT'){if([...e.options].some(op=>op.value===String(o[k])))e.value=o[k];}else e.value=o[k];});}catch(e){}}
@@ -1530,7 +1559,7 @@ function exercicio(){
   if(l==='Poli'){k.push($('tpol').value);d.push(txt('tpol'));}
   else{
     k.push('v'+v);if(v&&DL[l]!==v)d.push(txt('vx'));
-    if($('enc').checked&&!v){k.push('enc');d.push('Encadeamento');}
+    if($('enc').checked&&!v){const e0=+$('enc0').value;k.push('enc'+(e0||''));d.push('Encadeamento'+(e0?' a partir da '+e0+'ª inversão':''));}
     else if(!v||DROPS.includes(v)){
       const inv=[['cf','Root'],['c3','1ª inversão'],['c5','2ª inversão'],['c7','3ª inversão']].filter(([i])=>$(i).checked);
       const c=inv.map(x=>x[0]).join('')||'cf';k.push(c);if(c!=='cf')d.push(inv.map(x=>x[1]).join(', '));
@@ -2382,14 +2411,14 @@ criaAjuda({
       ['Estudo','Mostra o acorde com as notas no teclado. Com o MIDI, espera você acertar. Sem o MIDI, muda no tempo do metrônomo.'],
       ['Avaliação','Mostra só o nome do acorde, com tempo para responder. Depois aparece a formação. O botão Dica mostra as notas antes, e o uso fica anotado no resultado.']]],
     ['O que estudar',[
-      ['Lista','Um tipo de acorde, uma progressão, o Campo Harmônico ou os poliacordes. Os campos ao lado mudam conforme a lista: escala, tom, tríades ou tétrades.'],
+      ['Lista','Um tipo de acorde, uma progressão, acordes de blues, o Campo Harmônico ou os poliacordes. Os campos ao lado mudam conforme a lista: escala, tom, tríades ou tétrades.'],
       ['Ordem','Padrão, aleatória, pelos ciclos de 3ªs, 4ªs ou 5ªs, ou side-slipping.'],
       ['Incluir ♭, Incluir ♯ e notas raras','Quais fundamentais entram na lista. C♭, F♭, B♯ e E♯ são opcionais.'],
       ['Evitar ♯♯ e ♭♭','Troca nomes com acidente dobrado por outros mais simples.']]],
     ['Como montar o acorde',[
       ['Voicing','A distribuição das notas: fechado, drops, shells, abertos, sem fundamental e quartas.'],
       ['Root, 1ª, 2ª e 3ª inversão','Quais posições entram no treino. A 3ª só vale para acordes com sétima.'],
-      ['Encadeamento','Monta cada acorde perto do anterior, com o mínimo de movimento da mão.']]],
+      ['Encadeamento','Monta cada acorde perto do anterior, com o mínimo de movimento da mão. Em Inversão inicial, você escolhe a posição do primeiro. Ao lado do acorde, o aplicativo mostra para onde vai cada nota, como “De C: C fica, E vai para F, G vai para A”. Para treinar músicas, combine com uma progressão da Lista.']]],
     ['O teclado e o som',[
       ['Tocar como','O som sai como arpejo, nota por nota, ou como acorde.'],
       ['Exibir nas teclas','Nota, intervalo, os dois ou nada.'],
