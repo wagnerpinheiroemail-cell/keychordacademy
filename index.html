@@ -427,7 +427,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.45 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.46 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1713,8 +1713,8 @@ function renderResumo(){
   $('sumFilter').hidden=!h.length;$('sumLimpa').replaceChildren();
   if(!h.length){$('sumBody').innerHTML=semU+'<p>Ainda não há treinos'+(aluno?' salvos':'')+'. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também conta, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
   if(!by.has(sumSel))sumSel=h[h.length-1].k;
-  const keys=[...by.keys()].sort((a,b)=>by.get(b).at(-1).t-by.get(a).at(-1).t);
   const nome=k=>{const r=by.get(k).at(-1);return MODOS[r.m]+': '+r.l;};
+  const keys=[...by.keys()].sort((a,b)=>nome(a).localeCompare(nome(b),'pt-BR',{numeric:true}));   // em ordem alfabética
   const g=by.get(sumSel),u=g.at(-1),p=g.at(-2),z=g[0];
   const cartao=(t,v,ls)=>'<div class="cart"><span>'+t+'</span><b>'+v+'</b>'+ls.map(x=>'<small>'+x+'</small>').join('')+'</div>';
   const cmp=(f,d)=>p?['Anterior: '+f(p)+(d(u,p)?' ('+d(u,p)+')':'')].concat(g.length>2?['Primeiro: '+f(z)+(d(u,z)?' ('+d(u,z)+')':'')]:[]):['Primeiro treino'];
