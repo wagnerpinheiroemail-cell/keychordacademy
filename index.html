@@ -427,7 +427,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.46 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.47 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1696,6 +1696,10 @@ function tonsDe(r){
   return c?{[c.r]:[r.ok,r.n-r.ok]}:{};
 }
 const teto=m=>[1,2,4,6,10,20,40,60,100,200].find(v=>v>=m)||Math.ceil(m/100)*100;
+// ordem da lista de exercícios: alfabética, com as notas na sequência Dó Dó♯ Ré Mi♭ Mi Fá Fá♯ Sol Lá♭ Lá Si♭ Si
+const NOTA_N={'Dó':0,'Ré':2,Mi:4,'Fá':5,Sol:7,'Lá':9,Si:11,C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const comNotas=s=>s.replace(/(?<![\p{L}\d])(Dó|Ré|Mi|Fá|Sol|Lá|Si|[A-G])([♯#]+|[♭b]+)?(?=m?(?![\p{L}\d]))/gu,(_,n,a='')=>String((NOTA_N[n]+(/[♯#]/.test(a)?1:-1)*a.length+12)%12).padStart(2,'0'));
+const ordemEx=(a,b)=>comNotas(a).localeCompare(comNotas(b),'pt-BR',{numeric:true})||a.localeCompare(b,'pt-BR');
 function porModo(h){
   const m=new Map();
   h.forEach(r=>{
@@ -1714,7 +1718,7 @@ function renderResumo(){
   if(!h.length){$('sumBody').innerHTML=semU+'<p>Ainda não há treinos'+(aluno?' salvos':'')+'. Faça um treino até o fim com o teclado MIDI, ou uma Avaliação sem ele, marcando se acertou. Um treino interrompido também conta, a partir de '+MIN_SALVAR+' acordes.</p>';return;}
   if(!by.has(sumSel))sumSel=h[h.length-1].k;
   const nome=k=>{const r=by.get(k).at(-1);return MODOS[r.m]+': '+r.l;};
-  const keys=[...by.keys()].sort((a,b)=>nome(a).localeCompare(nome(b),'pt-BR',{numeric:true}));   // em ordem alfabética
+  const keys=[...by.keys()].sort((a,b)=>ordemEx(nome(a),nome(b)));
   const g=by.get(sumSel),u=g.at(-1),p=g.at(-2),z=g[0];
   const cartao=(t,v,ls)=>'<div class="cart"><span>'+t+'</span><b>'+v+'</b>'+ls.map(x=>'<small>'+x+'</small>').join('')+'</div>';
   const cmp=(f,d)=>p?['Anterior: '+f(p)+(d(u,p)?' ('+d(u,p)+')':'')].concat(g.length>2?['Primeiro: '+f(z)+(d(u,z)?' ('+d(u,z)+')':'')]:[]):['Primeiro treino'];
