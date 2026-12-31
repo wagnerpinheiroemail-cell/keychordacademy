@@ -427,7 +427,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.52 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.53 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -439,7 +439,7 @@ let gRev=false,gDone=[],gHint=[],gUsed=false;
 function troca(){const v=$('modo').value==='aval'?$('secs').value:$('trc').value;return v==='off'||v==='auto'?v:Math.min(20,Math.max(1,parseInt(v)||1));}
 const semTempo=()=>typeof troca()==='string',espera=()=>gRun&&semTempo();
 // sem relógio: nada muda sozinho. Na Avaliação em AUTO, a resposta certa ainda segue sozinha depois de aparecer
-const parado=()=>espera()&&!gResting&&!(isEval()&&gRev&&troca()==='auto'&&gOk[gI]);
+const parado=()=>gMarca||espera()&&!gResting&&!(isEval()&&gRev&&troca()==='auto'&&gOk[gI]);
 const isEval=()=>gRun&&$('modo').value==='aval';
 function parse(s){
   const pm=s.trim().match(/^([A-G])([#b]{0,2})\|(II|b7|b3|b2|m7|d7M|dm7b5|ddim7|dmM7|daug|dm7|d7|f9M|fm7b9|fm9|fmM9|f7b9|f9|g9s11|h9m11|k9m6b|k9m6)$/);if(pm)return parsePoli(pm);
@@ -1141,7 +1141,7 @@ function pause(){
   }
   clkSync();
 }
-function go(d){if(!gRun)return;const was=gPaused;clearTimeout(gT);
+function go(d){if(!gRun||d>0&&gMarca)return;const was=gPaused;clearTimeout(gT);
   if(isEval()&&d>0&&!gRev&&!gResting){midiFlush();if(!gRev){if(was)pause();endAnswer();if(was)pause();}return;}
   midiFlush();if(d>0&&!gResting)recTime(gI);gI=Math.max(0,gI+d);step();if(was)pause();}
 $('prev').addEventListener('click',()=>go(-1));
@@ -1361,11 +1361,12 @@ function endAnswer(){
   hideNotes=false;refresh();renderHist();
   if($('snd').checked)play();
   const marca=!M.ok&&!curHit;
-  gDur=curHit?1200:marca?6000:2500;gStart=Date.now();if(!parado())gT=setTimeout(advance,gDur);
   if(marca)marcaMostra(true);
+  gDur=curHit?1200:2500;gStart=Date.now();if(!parado())gT=setTimeout(advance,gDur);
 }
-/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o usuário marca se acertou. Sem marcar, segue adiante (no tempo ou pelo Próximo) e o acorde não conta */
-function marcaMostra(v){document.body.classList.toggle('marca',v);}
+/* Sem o MIDI, o aplicativo não ouve o teclado: com a resposta na tela, o usuário marca se acertou. O exercício só avança depois disso. gMarca: falta marcar */
+let gMarca=false;
+function marcaMostra(v){gMarca=v;document.body.classList.toggle('marca',v);['next','nxl','nxr'].forEach(k=>$(k).disabled=v||!gRun);}
 function marca(ok){
   if(!gRun||!gRev||gPeek>=0)return;
   gOk[gI]=ok;gTry[gI]=!ok;marcaMostra(false);renderHist();TL.resp(ok);
@@ -2540,7 +2541,7 @@ criaAjuda({
   troca:['Avançar acorde a cada','Quantos cliques dura cada acorde, de 1 a 20. Há mais duas opções, que valem para todas as listas: em OFF, o acorde só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta no teclado MIDI. O Estudo e a Avaliação guardam escolhas separadas. Na Avaliação, o número é o tempo para responder. Em OFF e AUTO não há limite de tempo: se não souber, toque em Próximo para ver a resposta, que conta como erro, e de novo para seguir.'],
   extras:[['Intervalo entre séries','Quantos cliques de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo. OFF: sem pausa.'],['Som do acorde após','No Estudo, quantos cliques o aplicativo espera antes de tocar o acorde, para você tentar primeiro. OFF: toca junto com o acorde. Se o acorde mudar antes disso, o som sai um clique antes da mudança.']],
   resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os que estão abaixo de 80%, com pelo menos 5 respostas. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
-  semMidi:'No Estudo, os acordes mudam no tempo do metrônomo ou pelo botão Próximo, conforme o campo Avançar acorde a cada. O AUTO precisa do MIDI. Na Avaliação, você mesmo marca Acertei ou Errei; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
+  semMidi:'No Estudo, os acordes mudam no tempo do metrônomo ou pelo botão Próximo, conforme o campo Avançar acorde a cada. O AUTO precisa do MIDI. Na Avaliação, você mesmo marca Acertei ou Errei, e o próximo acorde só vem depois disso; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
 });
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
