@@ -195,7 +195,7 @@ body.marca .mkself{display:flex}body.marca .legend{display:none}
 .limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
 /* resultados: tons dentro de cada modo */
 .tomb{display:block;border:0!important;background:none!important;color:inherit;font:inherit;font-weight:600;padding:4px 0!important;text-align:left;white-space:normal;cursor:pointer}.tomb::before{content:'▸';display:inline-block;width:1.1em;color:var(--mute)}.tomb[aria-expanded=true]::before{content:'▾'}
-.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#9a5b00;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--mute)}#resumo .tomh th{padding:10px 6px 4px 1.7em;text-align:left;font-size:.8rem}
+.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#9a5b00;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--mute)}#resumo .tomh td{padding-top:10px;font-size:.8rem;font-weight:700;color:inherit}.tomr.cg td:first-child{white-space:nowrap!important}.tomr .tn{display:inline-block;min-width:4.9rem}.gd{display:inline-grid;grid-template-columns:repeat(var(--gn),1.8rem);gap:0;text-align:center;font-size:.95rem;font-variant-numeric:tabular-nums;vertical-align:baseline}.gd b{font-weight:700}.gd i{font-style:normal;opacity:.5}.tomh .gd{font-size:.86rem}.tomh .gd b{color:#6a3fc4}.tgr,.gd.lg{display:none}.tgr .gd,.tgr .gd.lg{display:grid;grid-template-columns:repeat(var(--gn),1fr);gap:0}.tgr.lg:not([hidden]){display:table-row}.tomr.cg.lg td{border-bottom:0}#resumo .tgr td{padding-top:0}@media(max-width:640px){.tomr:not(.tgr) .gd{display:none}.tgr:not([hidden]){display:table-row}.tomr.cg td{border-bottom:0}}.gd .g{color:#1b7a3a}.gd .a{color:#9a5b00}.gd .r{color:#c0262d}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .gd .g{color:#4cc46a}:root:not([data-theme="light"]) .gd .a{color:#f0b84a}:root:not([data-theme="light"]) .gd .r{color:#ff6b75}:root:not([data-theme="light"]) .tomh .gd b{color:#b3a4ff}}
 /* resultados: exercício, Limpar e Fechar sempre visíveis no topo */
 #resumo header{flex-wrap:wrap;z-index:2;border-bottom:1px solid var(--line)}#resumo header h2{flex:1;min-width:0}
 #sumFilter{flex:1 1 100%;min-width:0;max-width:100%}#sumFilter[hidden]{display:none}#sumFilter label{display:block;margin-bottom:3px;font-size:.75rem;color:var(--mute)}
@@ -427,7 +427,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.48 · 31/12/2026';
+const VERSAO='Keyboard Chord Academy, v1.49 · 31/12/2026';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
@@ -1611,12 +1611,13 @@ function apura(fim){
   const ok=idx.filter(i=>gOk[i]),m=avgOf(ok.map(i=>gTm[i]));
   const nm=x=>{const c=parse(x);return disp(c.poli?c.label:x);};
   // soma por grau, só onde existe grau: progressões e Campo Harmônico. O nome vem do rótulo do acorde: ii7 -> II, ♭VII7 -> ♭VII
-  const gn={};gQ.forEach((x,i)=>{const g=idx.includes(i)&&/^([♭♯#b]?)([iv]+)/i.exec(degAt(i,x));if(g)somaG(gn,{[g[1].replace('#','♯').replace('b','♭')+g[2].toUpperCase()]:gOk[i]?[1,0]:[0,1]});});
+  const gl={};gQ.forEach((x,i)=>{const g=idx.includes(i)&&/^([♭♯#b]?)([iv]+)/i.exec(degAt(i,x));if(g)gl[i]=g[1].replace('#','♯').replace('b','♭')+g[2].toUpperCase();});
   // soma por tom: o da progressão ou do campo; nas outras listas, a fundamental do acorde
-  const tn={};let tomP=null;const camp=runCfg.k.split('|')[1]===CAMPO?parse(runCfg.k.split('|')[3]):null;
-  gQ.forEach((x,i)=>{if(gStarts.has(i))tomP=parse(gStarts.get(i));if(!idx.includes(i))return;const c=camp||tomP||parse(x);if(c){const t=c.poli?parse(x.split('|')[0]).r:c.r;(tn[t]||(tn[t]=[0,0]))[gOk[i]?0:1]++;}});
+  const tn={},gm={};let tomP=null;   // gm: 'tom.grau'
+  const camp=runCfg.k.split('|')[1]===CAMPO?parse(runCfg.k.split('|')[3]):null;
+  gQ.forEach((x,i)=>{if(gStarts.has(i))tomP=parse(gStarts.get(i));if(!idx.includes(i))return;const c=camp||tomP||parse(x);if(c){const t=c.poli?parse(x.split('|')[0]).r:c.r;(tn[t]||(tn[t]=[0,0]))[gOk[i]?0:1]++;if(gl[i])somaG(gm,{[t+'.'+gl[i]]:gOk[i]?[1,0]:[0,1]});}});
   return {bad:uniq(idx.filter(i=>!gOk[i]).map(i=>nm(gQ[i]))),
-    r:{t:Date.now(),...runCfg,n:idx.length,tot:gTot()||gShown+1,fim:!!fim,ok:ok.length,pri:ok.filter(i=>!gTry[i]).length,dic:idx.filter(i=>gHint[i]).length,tn,...(Object.keys(gn).length?{gn}:{}),ms:m===null?null:Math.round(m*100)/100}};
+    r:{t:Date.now(),...runCfg,n:idx.length,tot:gTot()||gShown+1,fim:!!fim,ok:ok.length,pri:ok.filter(i=>!gTry[i]).length,dic:idx.filter(i=>gHint[i]).length,tn,...(Object.keys(gm).length?{gm}:{}),ms:m===null?null:Math.round(m*100)/100}};
 }
 const pct=r=>Math.round(r.ok/r.n*100),seg=r=>r.ms===null?'–':fmt(r.ms)+' s',pl=(k,a,b)=>k+' '+(k===1?a:b);
 const dia=(t,h)=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return z(d.getDate())+'/'+z(d.getMonth()+1)+(h?' '+z(d.getHours())+':'+z(d.getMinutes()):'/'+d.getFullYear());};
@@ -1674,20 +1675,28 @@ function limpaEx(n,apaga){
   const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
   ini();return d;
 }
-// Uma linha por modo, que abre e mostra as partes dela (graus e tons), do que mais precisa de treino ao melhor. r: {id,nome,ok,bad}
-// partes: [{soma:{chave:[ok,bad]}, nome(chave), tit, rot, sem}]. sem: o nome da linha com o que ficou sem registro. "Praticar mais": até 3 com menos de 80% e pelo menos 3 respostas
+// Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
+// o: {tom(chave), cols:[[grau,nome]], tit, rot, sem}. Cada tom traz os graus lado a lado: o número é o de acertos, e a cor segue o percentual do grau. sem: a linha com o que ficou sem tom
+// "Praticar mais": até 3 graus e 3 tons com menos de 80% e pelo menos 3 respostas. Em gm, a chave sem tom ('.grau') é de quando ele não era guardado
 const tomAberto=new Set(),porCento=(a,b)=>a+b?Math.round(a/(a+b)*100):0;
-function linhaTons(r,partes,cels){
-  const ab=tomAberto.has(r.id),tr=(c,t,x)=>`<tr class="tomr${c}" data-de="${r.id}"${ab?'':' hidden'}>${x?`<td>${t}</td>${cels(x)}`:`<th colspan="4">${t}</th>`}</tr>`;
-  const h=partes.map(p=>{
-    const l=Object.entries(p.soma).map(([t,c])=>({t,ok:c[0],bad:c[1]})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad);
-    if(!l.length)return ['',''];
-    const fraco=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3),s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
-    return [fraco.length?`<small class="tomf">Praticar mais ${p.rot}: ${fraco.map(x=>p.nome(x.t)).join(', ')}</small>`:'',
-      tr(' tomh',p.tit)+l.map(x=>tr('',p.nome(x.t),x)).join('')+(p.sem&&(resto.ok||resto.bad)?tr('',p.sem,resto):'')];
-  });
-  if(!h.some(x=>x[1]))return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
-  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${h.map(x=>x[0]).join('')}</td>${cels(r)}</tr>`+h.map(x=>x[1]).join('');
+function linhaTons(r,o,cels){
+  const ab=tomAberto.has(r.id),fim=` data-de="${r.id}"${ab?'':' hidden'}>`,cor=c=>{const p=porCento(c[0],c[1]);return p>=80?'g':p>=50?'a':'r'};
+  const pior=s=>Object.entries(s).map(([t,c])=>({t,ok:c[0],bad:c[1]})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad);
+  const fraco=(l,nome,rot)=>{const f=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3);return f.length?`<small class="tomf">Praticar mais ${rot}: ${f.map(x=>nome(x.t)).join(', ')}</small>`:''};
+  const l=pior(r.tons);if(!l.length)return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
+  const gs={};Object.entries(r.gm).forEach(([k,v])=>somaG(gs,{[k.slice(k.indexOf('.')+1)]:v}));
+  const cols=Object.values(r.gm).some(v=>v[0]+v[1])?o.cols:[],lg=cols.length>8?' lg':'',nomeG=Object.fromEntries(cols);
+  // os graus ficam ao lado do tom; no celular, ou com mais de 8 graus, numa linha própria logo abaixo
+  const linha=(c,nome,cs,num)=>{
+    const g=cs?`<span class="gd${lg}" style="--gn:${cols.length}">${cs}</span>`:'';
+    return `<tr class="tomr${c}${g?' cg'+lg:''}"${fim}<td><span class="tn">${nome}</span>${g}</td>${num}</tr>`+(g?`<tr class="tomr tgr${c}${lg}"${fim}<td colspan="4">${g}</td></tr>`:'');
+  };
+  const cel=(t,[k,n])=>{const c=r.gm[t+'.'+k];return c&&c[0]+c[1]?`<b class="${cor(c)}" title="${n}: ${c[0]} de ${c[0]+c[1]} (${porCento(c[0],c[1])}%)">${c[0]}</b>`:'<i>–</i>'};
+  const s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
+  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}</td>${cels(r)}</tr>`
+    +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td>')
+    +l.map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
+    +(o.sem&&(resto.ok||resto.bad)?linha('',o.sem,'',cels(resto)):'');
 }
 const somaG=(a,b)=>{Object.entries(b||{}).forEach(([g,v])=>{const x=a[g]||(a[g]=[0,0]);x[0]+=v[0];x[1]+=v[1];});return a;};
 function abreTons(e){
@@ -1703,6 +1712,14 @@ function tonsDe(r){
   return c?{[c.r]:[r.ok,r.n-r.ok]}:{};
 }
 const teto=m=>[1,2,4,6,10,20,40,60,100,200].find(v=>v>=m)||Math.ceil(m/100)*100;
+// graus de um treino. Na v1.48 eles não tinham o tom (gn): com um tom só ele é conhecido; senão, contam só em "Praticar mais"
+function grausDe(r){
+  if(r.gm||!r.gn)return r.gm||{};
+  const t=Object.keys(r.tn||{});return Object.fromEntries(Object.entries(r.gn).map(([g,v])=>[(t.length===1?t[0]:'')+'.'+g,v]));
+}
+const GRAUS=['I','II','III','IV','V','VI','VII'],grauN=g=>GRAUS.indexOf(g.replace(/[♭♯]/,''))*3+(g[0]==='♭'?0:g[0]==='♯'?2:1);
+// Campo Harmônico: os sete graus; progressões: os que elas usam
+const colGraus=r=>[...new Set([...(r.id.split('|')[1]===CAMPO?GRAUS:[]),...Object.keys(r.gm).map(k=>k.slice(k.indexOf('.')+1))])].sort((a,b)=>grauN(a)-grauN(b)).map(g=>[g,g]);
 // ordem da lista de exercícios: alfabética, com as notas na sequência Dó Dó♯ Ré Mi♭ Mi Fá Fá♯ Sol Lá♭ Lá Si♭ Si
 const NOTA_N={'Dó':0,'Ré':2,Mi:4,'Fá':5,Sol:7,'Lá':9,Si:11,C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const comNotas=s=>s.replace(/(?<![\p{L}\d])(Dó|Ré|Mi|Fá|Sol|Lá|Si|[A-G])([♯#]+|[♭b]+)?(?=m?(?![\p{L}\d]))/gu,(_,n,a='')=>String((NOTA_N[n]+(/[♯#]/.test(a)?1:-1)*a.length+12)%12).padStart(2,'0'));
@@ -1710,11 +1727,11 @@ const ordemEx=(a,b)=>comNotas(a).localeCompare(comNotas(b),'pt-BR',{numeric:true
 function porModo(h){
   const m=new Map();
   h.forEach(r=>{
-    const l=r.k.split('|')[1],id=r.m+'|'+l,x=m.get(id)||{id,nome:MODOS[r.m]+', '+([...$('list').options].find(o=>o.value===l)||{text:l||r.l}).text,ok:0,bad:0,tons:{},graus:{}};m.set(id,x);somaG(x.graus,r.gn);
+    const l=r.k.split('|')[1],id=r.m+'|'+l,x=m.get(id)||{id,nome:MODOS[r.m]+', '+([...$('list').options].find(o=>o.value===l)||{text:l||r.l}).text,ok:0,bad:0,tons:{},gm:{}};m.set(id,x);somaG(x.gm,grausDe(r));
     x.ok+=r.ok;x.bad+=r.n-r.ok;somaG(x.tons,tonsDe(r));
   });
   const no=t=>(SH[t]===FL[t]?SH[t]:SH[t]+' / '+FL[t]).replace(/#/g,'♯').replace(/([A-G])b/g,'$1♭');
-  return [...m.values()].sort((a,b)=>(a.id<b.id&&a.id[0]!==b.id[0]?1:a.id[0]!==b.id[0]?-1:b.ok+b.bad-a.ok-a.bad)).map(r=>linhaTons(r,[{soma:r.graus,nome:g=>g,tit:'Por grau',rot:'os graus',sem:'Sem grau registrado'},{soma:r.tons,nome:no,tit:'Por tom',rot:'os tons',sem:'Sem o tom registrado'}],x=>'<td>'+x.ok+'</td><td>'+x.bad+'</td><td>'+porCento(x.ok,x.bad)+'%</td>')).join('');
+  return [...m.values()].sort((a,b)=>(a.id<b.id&&a.id[0]!==b.id[0]?1:a.id[0]!==b.id[0]?-1:b.ok+b.bad-a.ok-a.bad)).map(r=>linhaTons(r,{tom:no,cols:colGraus(r),tit:'Por tom',rot:'os tons',sem:'Sem o tom registrado'},x=>'<td>'+x.ok+'</td><td>'+x.bad+'</td><td>'+porCento(x.ok,x.bad)+'%</td>')).join('');
 }
 function renderResumo(){
   const h=loadTreinos().slice().sort((a,b)=>a.t-b.t),by=new Map();
@@ -1734,7 +1751,7 @@ function renderResumo(){
     +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>De primeira</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
     +g.slice().reverse().map(r=>'<tr><td>'+dia(r.t,1)+(r.fim?'':' *')+'</td><td>'+r.ok+' de '+r.n+'</td><td>'+pct(r)+'%</td><td>'+r.pri+'</td><td>'+(r.m==='aval'?r.dic:'–')+'</td><td>'+seg(r)+'</td><td>'+(r.s?fmt(r.s)+' s':'sem limite')+'</td></tr>').join('')+'</tbody></table></div>'
     +(g.some(r=>!r.fim)?'<p>* Interrompido antes do fim.</p>':'')
-    +'</div><div><h3>Por modo e tom</h3><p>Toque em uma linha para ver os graus e os tons, do que mais precisa de treino ao melhor. Os graus aparecem nas progressões e no Campo Harmônico, com o tom do exercício. Nas outras listas não há grau, e o tom é a fundamental do acorde.</p><div class="tw"><table><thead><tr><th>Modo e lista</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead><tbody>'+porModo(h)+'</tbody></table></div>'
+    +'</div><div><h3>Por modo e tom</h3><p>Toque em uma linha para ver os tons, do que mais precisa de treino ao melhor. Nas progressões e no Campo Harmônico, cada tom mostra os acertos por grau, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Nas outras listas não há grau, e o tom é a fundamental do acorde.</p><div class="tw"><table><thead><tr><th>Modo e lista</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead><tbody>'+porModo(h)+'</tbody></table></div>'
     +(keys.length>1?'<h3>Todos os exercícios</h3><div class="tw"><table><thead><tr><th>Exercício</th><th>Treinos</th><th>Primeiro</th><th>Último</th><th>Tempo médio</th></tr></thead><tbody>'
       +keys.map(k=>{const a=by.get(k);return '<tr><td><button type="button" class="lk" data-k="'+k+'">'+nome(k)+'</button></td><td>'+a.length+'</td><td>'+pct(a[0])+'%</td><td>'+pct(a.at(-1))+'%</td><td>'+seg(a.at(-1))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+'</div></div>';
   $('sumSel').replaceChildren(...keys.map(k=>new Option(nome(k)+' ('+by.get(k).length+')',k)));$('sumSel').value=sumSel;
@@ -2521,7 +2538,7 @@ criaAjuda({
       ['Restaurar padrões','Volta as opções ao começo. Pede confirmação.']]]],
   troca:['Avançar acorde a cada','Quantos cliques dura cada acorde, de 1 a 20. Há mais duas opções, que valem para todas as listas: em OFF, o acorde só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta no teclado MIDI. O Estudo e a Avaliação guardam escolhas separadas. Na Avaliação, o número é o tempo para responder. Em OFF e AUTO não há limite de tempo: se não souber, toque em Próximo para ver a resposta, que conta como erro, e de novo para seguir.'],
   extras:[['Intervalo entre séries','Quantos cliques de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo. OFF: sem pausa.'],['Som do acorde após','No Estudo, quantos cliques o aplicativo espera antes de tocar o acorde, para você tentar primeiro. OFF: toca junto com o acorde. Se o acorde mudar antes disso, o som sai um clique antes da mudança.']],
-  resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os graus: “Praticar mais” mostra os que estão abaixo de 80%. Os treinos antigos aparecem em “Sem grau registrado”. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
+  resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. “Praticar mais” mostra os que estão abaixo de 80%. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
   semMidi:'No Estudo, os acordes mudam no tempo do metrônomo ou pelo botão Próximo, conforme o campo Avançar acorde a cada. O AUTO precisa do MIDI. Na Avaliação, você mesmo marca Acertei ou Errei; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
 });
 
