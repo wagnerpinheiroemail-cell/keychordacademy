@@ -112,9 +112,10 @@ svg#kb{display:block;width:100%;height:auto;aspect-ratio:21/4}
 /* Largura de cada campo: a do maior item da lista ou, se for mais largo, a do nome do campo. Lista, Escala, Tipo e Voicing encolhem se faltar espaço */
 @media (min-width:641px){
 .game label:has(>select){max-width:max-content}
-.game label:has(>:is(#modo,#ton,#tip,#pac,#ton251,#mode,#lab,#enc0,#oct,#octs,#ord)){flex:0 0 max-content}
+.game label:has(>:is(#modo,#ton,#tip,#pac,#ton251,#mode,#lab,#mao,#enc0,#oct,#octs,#ord)){flex:0 0 max-content}
 @media (max-width:640px){.ldd{display:none}}
-.rowline label:has(>#vx){flex:0 1 max-content}
+@media (min-width:641px){.rowline{justify-content:space-between;flex-wrap:wrap}}   /* a sobra vira espaço entre os campos, e o último encosta na direita */
+.rowline label:has(>#vx){flex:1 1 126px}
 .game label>select{padding-left:6px;padding-right:14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%231d2438'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
 .game :is(#modo,#tip,#pac,#mode,#lab,#oct,#octs,#enc0,#vx,#ord){padding-left:4px;padding-right:11px;background-position:right 2px center}
 }
@@ -439,7 +440,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.56 · 01/01/2027';
+const VERSAO='Keyboard Chord Academy, v1.57 · 01/01/2027';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
