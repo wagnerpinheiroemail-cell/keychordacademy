@@ -204,6 +204,7 @@ body.marca .mkself{display:flex}body.marca .legend{display:none}
 #resumo{width:min(1240px,96vw)}.sumg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 30px;align-items:start}
 @media(min-width:900px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#resumo header{flex-wrap:nowrap;align-items:flex-start}#resumo header h2{flex:0 1 auto;max-width:260px;padding-top:4px}#sumFilter{order:1;flex:1 1 0}#sumClose{order:2;margin-left:auto}#sumFilter .sumex{flex-wrap:nowrap}.sumex select{flex:0 1 auto}#sumLimpa{flex:none;max-width:60%}}
 .sumex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sumex select{min-width:0;max-width:100%}#sumLimpa .limpar{margin:0}
+.lixo{width:34px;padding:0 0 0 4px!important;text-align:right!important;vertical-align:middle!important}.lixo button{display:inline-grid;place-items:center;width:34px;height:30px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--muted,var(--mute));cursor:pointer;vertical-align:middle}.lixo button:hover,.lixo button:focus-visible{color:#e05252;background:#e0525222}.lixo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lixoq td{text-align:left!important}.lixoq .limpar{margin:2px 0}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .aluno .del{background:var(--alert);border-color:var(--alert);color:#fff}
 .how .dica{padding:3px 14px;font-weight:700;border-color:var(--on);color:var(--on)}
@@ -446,7 +447,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.58 · 01/01/2027';
+const VERSAO='Keyboard Chord Academy, v1.59 · 01/01/2027';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 /* Acerto é só o acorde certo de primeira. gErr[i]: quantas notas fora do acorde (as que viram X na Timeline) foram tocadas antes de acertar. Acorde incompleto, mão que falta
@@ -1746,6 +1747,19 @@ function grafico(box,titulo,pts,max,f){
   svg.addEventListener('pointermove',ver);svg.addEventListener('pointerdown',ver);
   svg.addEventListener('pointerleave',()=>{tip.hidden=true;mira.setAttribute('visibility','hidden');});
 }
+// lixeira no fim da linha de uma sessão: a pergunta aparece no lugar da linha, porque não dá para desfazer. apaga(): apaga só ela e refaz a tela
+function lixeira(tr,quando,apaga){
+  const c=document.createElement('td'),b=document.createElement('button');c.className='lixo';b.type='button';b.title='Excluir esta sessão';b.setAttribute('aria-label','Excluir a sessão de '+quando);
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';c.append(b);tr.append(c);
+  b.addEventListener('click',()=>{
+    const q=document.createElement('tr'),d=document.createElement('td'),l=document.createElement('div'),s=document.createElement('span'),g=document.createElement('div');
+    const bt=(t,k,f)=>{const x=document.createElement('button');x.type='button';x.className='sumbtn sbtn'+k;x.textContent=t;x.addEventListener('click',f);return x;};
+    q.className='lixoq';d.colSpan=tr.children.length;l.className='limpar';s.setAttribute('role','status');s.textContent='Excluir a sessão de '+quando+'? Não dá para desfazer.';
+    const nao=bt('Cancelar','',()=>{q.replaceWith(tr);b.focus();});
+    g.append(nao,bt('Excluir',' apaga',()=>{const r=document.getElementById('resumo'),y=r.scrollTop;apaga();r.scrollTop=y;document.getElementById('sumClose').focus({preventScroll:true});}));
+    l.append(s,g);d.append(l);q.append(d);tr.replaceWith(q);nao.focus();
+  });
+}
 // "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
 function limpaEx(n,apaga){
   const d=document.createElement('div');d.className='limpar';
@@ -1828,13 +1842,15 @@ function renderResumo(){
   const cmp=(f,d)=>p?['Anterior: '+f(p)+(d(u,p)?' ('+d(u,p)+')':'')].concat(g.length>2?['Primeiro: '+f(z)+(d(u,z)?' ('+d(u,z)+')':'')]:[]):['Primeiro treino'];
   $('sumBody').innerHTML=semU+'<div class="sumg"><div><div class="carts">'+cartao('Acertos no último',pct(u)+'%',cmp(r=>pct(r)+'%',difPct))+cartao('Tempo médio no último',seg(u),cmp(seg,difSeg))+'</div>'
     +(g.length>1?'<div class="graf" id="g1"></div><div class="graf" id="g2"></div>':'<p>Os gráficos de evolução aparecem a partir do segundo treino deste exercício.</p>')
-    +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>Depois de errar</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
+    +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>Depois de errar</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody id="sumTr">'
     +g.slice().reverse().map(r=>'<tr><td>'+dia(r.t,1)+(r.fim?'':' *')+'</td><td>'+acP(r)+' de '+r.n+'</td><td>'+pct(r)+'%</td><td>'+depE(r)+'</td><td>'+(r.m==='aval'?r.dic:'–')+'</td><td>'+seg(r)+'</td><td>'+(r.s?fmt(r.s)+' s':'sem limite')+'</td></tr>').join('')+'</tbody></table></div>'
     +(g.some(r=>!r.fim)?'<p>* Interrompido antes do fim.</p>':'')
     +'</div><div><h3>Por modo e tom</h3><p>Toque em uma linha para ver os tons. Nas progressões e no Campo Harmônico, cada tom mostra os acertos por grau, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. Nas outras listas não há grau, e o tom é a fundamental do acorde.</p><div class="tw"><table><thead><tr><th>Modo e lista</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead><tbody>'+porModo(h)+'</tbody></table></div>'
     +(keys.length>1?'<h3>Todos os exercícios</h3><div class="tw"><table><thead><tr><th>Exercício</th><th>Treinos</th><th>Primeiro</th><th>Último</th><th>Tempo médio</th></tr></thead><tbody>'
       +keys.map(k=>{const a=by.get(k);return '<tr><td><button type="button" class="lk" data-k="'+k+'">'+nome(k)+'</button></td><td>'+a.length+'</td><td>'+pct(a[0])+'%</td><td>'+pct(a.at(-1))+'%</td><td>'+seg(a.at(-1))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+'</div></div>';
   $('sumSel').replaceChildren(...keys.map(k=>new Option(nome(k)+' ('+by.get(k).length+')',k)));$('sumSel').value=sumSel;
+  $('sumTr').querySelectorAll('tr').forEach((tr,i)=>{const r=g[g.length-1-i];lixeira(tr,dia(r.t,1),()=>{
+    const t=loadTreinos(),j=t.findIndex(x=>x.t===r.t&&x.k===r.k);if(j>=0)t.splice(j,1);if(aluno&&!saveTreinos())loadTreinos();renderResumo();});});
   $('sumLimpa').append(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais
     const t=loadTreinos(),k=u.k;for(let i=t.length;i--;)if(t[i].k===k)t.splice(i,1);
     if(aluno&&!saveTreinos())loadTreinos();renderResumo();($('sumFilter').hidden?$('sumClose'):$('sumSel')).focus();}));
@@ -2726,7 +2742,7 @@ criaAjuda({
       ['Restaurar padrões','Volta as opções ao começo. Pede confirmação.']]]],
   troca:['Avançar acorde a cada','Quantos cliques dura cada acorde, de 1 a 20. Há mais duas opções, que valem para todas as listas: em OFF, o acorde só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta no teclado MIDI. O Estudo e a Avaliação guardam escolhas separadas. Na Avaliação, o número é o tempo para responder. Em OFF e AUTO não há limite de tempo: se não souber, toque em Próximo para ver a resposta, que conta como erro, e de novo para seguir.'],
   extras:[['Intervalo entre séries','Quantos cliques de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo. OFF: sem pausa.'],['Som do acorde após','No Estudo, quantos cliques o aplicativo espera antes de tocar o acorde, para você tentar primeiro. OFF: toca junto com o acorde. Se o acorde mudar antes disso, o som sai um clique antes da mudança.']],
-  resultados:['Resultados','Cada treino fica registrado com os acertos, os acordes certos depois de errar, as dicas e o tempo médio. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto, ou com as notas certas em outra ordem, não conta como erro. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os que estão abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um treino só com eles: no Campo Harmônico, os graus e os tons; nas progressões, a progressão inteira nesses tons; nas outras listas, os acordes dessas fundamentais. Sair, na faixa do alto, volta às opções de antes. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
+  resultados:['Resultados','Cada treino fica registrado com os acertos, os acordes certos depois de errar, as dicas e o tempo médio. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto, ou com as notas certas em outra ordem, não conta como erro. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os que estão abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um treino só com eles: no Campo Harmônico, os graus e os tons; nas progressões, a progressão inteira nesses tons; nas outras listas, os acordes dessas fundamentais. Sair, na faixa do alto, volta às opções de antes. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. No fim de cada linha, a lixeira exclui só aquela sessão, que sai também da tabela por modo e tom. Limpar este exercício apaga só os resultados do que está escolhido.'],
   semMidi:'No Estudo e na Avaliação, você mesmo marca Acertei ou Errei, e o treino entra em Resultados. No Estudo com um número de cliques, o acorde muda no tempo e só conta o que você marcar; em OFF, marque e toque em Próximo; em AUTO, ele muda quando você marca. Na Avaliação, o próximo acorde só vem depois de marcar; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
 });
 
