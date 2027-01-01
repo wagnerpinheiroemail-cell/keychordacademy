@@ -161,7 +161,7 @@ body.marca .mkself{display:flex}body.marca .legend{display:none}
 @media (max-width:640px){.mkself span{display:none}.mkself button{padding:8px 10px}}
 .mfb{flex:1 1 0;min-width:0;max-height:2.4em;overflow:hidden;font-weight:700;color:var(--mute)}
 .mfb.ok{color:var(--ok)}.mfb.bad{color:var(--alert)}
-.hist .mk{font-style:normal;font-weight:700;margin-right:.3em}.hist .mk.ok{color:var(--ok)}.hist .mk.bad{color:var(--alert)}
+.hist .mk{font-style:normal;font-weight:700;margin-right:.3em}.hist .mk.ok{color:var(--ok)}.hist .mk.bad{color:var(--alert)}.hist .mk.dep{color:#b45309}
 .ver{flex:none;text-align:right;font-size:.68rem;color:var(--mute);padding-top:4px}
 .side h2{display:flex;align-items:center;gap:6px}
 .usr{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
@@ -290,6 +290,12 @@ body.marca .mkself{display:flex}body.marca .legend{display:none}
 .lt-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:5px}
 .lt-top b{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 .lt-res{flex:1 1 260px;min-width:0;display:flex;flex-wrap:wrap;gap:0 12px;color:var(--gv-mute);font-variant-numeric:tabular-nums}
+.lt-med{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:3px 0 1px}
+.lt-med b{font-size:inherit}
+.lt-reg{position:relative;flex:1 1 210px;max-width:460px;height:34px;margin:0 10px 0 4px;font-size:11px;line-height:12px}
+.lt-reg svg{position:absolute;left:0;top:9px;width:100%;height:12px;border-radius:3px;background:var(--gv-bg);overflow:visible}
+.lt-reg i{position:absolute;top:0;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:8px solid;border-bottom:0}
+.lt-reg u{position:absolute;top:22px;transform:translateX(-50%);text-decoration:none;white-space:nowrap}
 .lt-acts{display:flex;gap:5px;margin-left:auto}
 .lt-acts button{min-width:36px;height:34px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .lt-acts button[aria-pressed="true"]{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
@@ -440,9 +446,12 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.57 · 01/01/2027';
+const VERSAO='Keyboard Chord Academy, v1.58 · 01/01/2027';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
+/* Acerto é só o acorde certo de primeira. gErr[i]: quantas notas fora do acorde (as que viram X na Timeline) foram tocadas antes de acertar. Acorde incompleto, mão que falta
+   e ordem ou inversão trocada, só com notas certas, não contam como erro */
+let gErr=[];const dePri=i=>!!gOk[i]&&!gErr[i];
 // Avaliação: gRev = a resposta está na tela; gDone = acordes já respondidos; gHint = usou a dica; gUsed = havia teclado conectado
 // gVer = um acorde da lista "Já exibidos" foi tocado; gPeek = qual, com a avaliação pausada (-1: nenhum)
 let gVer=false,gPeek=-1;
@@ -957,7 +966,7 @@ function histItem(x,i){
   const c=parse(x),nm=spell(c);
   const pend=i===gI&&(gPeek<0?hideNotes:!gRev);   // ainda não respondido na Avaliação
   const notes=pend?'':(gVoc[i]||positions(c)).map(p=>nm[p.p%12]).join(' ');
-  return '<li data-i='+i+' tabindex=0 role=button'+(i===(gPeek<0?gI:gPeek)?' class=cur':'')+'>'+(gTm[i]!==undefined?'<i class=tm>'+fmt(gTm[i])+' s</i>':'')+(gOk[i]?'<i class="mk ok" title="Acertou no teclado">✓</i>':gTry[i]||(gUsed&&gDone[i])?'<i class="mk bad" title="Tentou e não acertou">✗</i>':'')+(degAt(i,x)?'<em>'+degAt(i,x)+'</em>':'')+'<b>'+disp(c.poli?(pend?polyResult(c):c.label):x)+'</b><span>'+notes+'</span></li>';
+  return '<li data-i='+i+' tabindex=0 role=button'+(i===(gPeek<0?gI:gPeek)?' class=cur':'')+'>'+(gTm[i]!==undefined?'<i class=tm>'+fmt(gTm[i])+' s</i>':'')+(gOk[i]?gErr[i]?'<i class="mk dep" title="Acertou depois de errar: não conta como acerto">✓</i>':'<i class="mk ok" title="Acertou no teclado">✓</i>':gTry[i]||(gUsed&&gDone[i])?'<i class="mk bad" title="Tentou e não acertou">✗</i>':'')+(degAt(i,x)?'<em>'+degAt(i,x)+'</em>':'')+'<b>'+disp(c.poli?(pend?polyResult(c):c.label):x)+'</b><span>'+notes+'</span></li>';
 }
 const HIST_MAX=400;
 function renderHist(){
@@ -1047,7 +1056,7 @@ function step(){
   maisCiclo();
   gVer=false;gPeek=-1;
   if(gI>=gQ.length){endRun(isEval()?'Fim da avaliação.':'Fim! Todos os '+gQ.length+' acordes da lista <b>“'+$('list').selectedOptions[0].text+'”</b> foram exibidos.',true);return;}
-  midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=isEval();gRev=false;if(isEval()){gDone[gI]=gOk[gI]=gTry[gI]=gHint[gI]=false;gTm[gI]=undefined;}gPaused=false;pausaUI(false);gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
+  midiNext();clearTimeout(gS);gSndOn=false;gResting=false;clearInterval(gTick);clearTimeout(gR);hideNotes=isEval();gRev=false;if(isEval()){gDone[gI]=gOk[gI]=gTry[gI]=gHint[gI]=false;gErr[gI]=0;gTm[gI]=undefined;}gPaused=false;pausaUI(false);gStart=Date.now();gShowAt=gStart;gPausedMs=0;gDur=gSecs*1000;const nw=gStart,on=Math.abs(gTgt-nw)<60;gTgt=on?gTgt+gDur:nw+gDur+10;
   if(($('enc').checked||$('vx').value)&&$('list').value!=='Poli'){
     if(!gVoc[gI]){if($('vx').value){gVoc[gI]=vpos(gQ[gI],$('vx').value);}else{const v=voice(gQ[gI],gI>0?gVoc[gI-1]:null);gVoc[gI]=v.pos;gQ[gI]=v.name;}}
     forcePos=gVoc[gI];
@@ -1089,7 +1098,7 @@ $('start').addEventListener('click',()=>{
   kbN=21;
   if($('vx').value&&$('list').value==='Poli'){$('prog').textContent='Poliacordes não usam Voicing: escolha "Fechado (padrão)".';return;}
   if($('vx').value&&gQ.some(x=>!vpos(x,$('vx').value))){$('prog').textContent='Esse voicing precisa de acordes com sétima, terça e quinta. Use 7M, m7, 7, m7b5, Jazz, progressões ou Campo Harmônico em Tétrades.';return;}
-  {const pa=avgOf(gTm);if(pa!==null)gPrevAvg=pa;}gTm=[];gOk=[];gTry=[];gDone=[];gHint=[];gUsed=false;$('resBox').hidden=true;gI=0;gShown=-1;gVoc=[];renderHist();
+  {const pa=avgOf(gTm);if(pa!==null)gPrevAvg=pa;}gTm=[];gErr=[];gOk=[];gTry=[];gDone=[];gHint=[];gUsed=false;$('resBox').hidden=true;gI=0;gShown=-1;gVoc=[];renderHist();
   if(!gQ.length){$('prog').textContent='Nenhum acorde nessa combinação. Ajuste as caixas e tente de novo.';return;}
   runCfg=exercicio();
   const vai=()=>{const x=recEx(runCfg);TL.inicia({tipo:'janela',tit:x.tit+' · '+bp+' BPM',pxs:Math.max(60,100/gSecs)});setRun(true);step();};
@@ -1336,7 +1345,7 @@ function whyBad(a){
 function feed(c,t){const e=$('mfb');e.className='mfb '+c;e.textContent=t;}
 function redraw(){if(lastD)draw(...lastD);}
 function setMarks(a,f){M.marks.clear();M.held.forEach((_,n)=>M.marks.set(n,'held'));a.forEach(n=>M.marks.set(n,f(n)));}
-function okTxt(){const n=gOk.filter(Boolean).length;return n||gTry.some(Boolean)?runSolo()?' Acertos marcados: <b>'+n+' de '+gQ.filter((_,i)=>gOk[i]||gTry[i]).length+'</b>.':' Acertos no teclado: <b>'+n+' de '+(gShown+1)+'</b>.':'';}
+function okTxt(){const n=gQ.filter((_,i)=>dePri(i)).length;return n||gOk.some(Boolean)||gTry.some(Boolean)?runSolo()?' Acertos marcados: <b>'+n+' de '+gQ.filter((_,i)=>gOk[i]||gTry[i]).length+'</b>.':' Certos de primeira: <b>'+n+' de '+(gShown+1)+'</b>.':'';}
 // a troca mudou no meio do Estudo: o acorde da tela espera ou passa a durar os cliques escolhidos, na batida do click
 function retoma(){
   if(!gRun||isEval()||gResting)return;
@@ -1351,7 +1360,7 @@ function autoAdv(){
 }
 function hit(a){
   setMarks(a,()=>'ok');
-  feed('ok','Certo! '+disp(curC.poli?polyResult(curC):curC.label)+(espera()&&!gPaused&&troca()==='off'?'. Toque em Próximo para seguir.':''));
+  feed('ok',(gRun&&gErr[gI]?'Certo, mas não de primeira: ':'Certo! ')+disp(curC.poli?polyResult(curC):curC.label)+(espera()&&!gPaused&&troca()==='off'?'. Toque em Próximo para seguir.':''));
   if(gRun&&!gPaused&&!gResting){
     if(!isEval())marcaMostra(false);
     TL.resp(true);curHit=true;gOk[gI]=true;gTm[gI]=Math.max(0,(M.lastOn-gShowAt-gPausedMs)/1000);
@@ -1582,7 +1591,7 @@ function renderAlunos(){
 // troca de usuário: limpa o treino que está na tela, para não misturar com o do outro
 function setAluno(id){
   if(gRun)stopGame('');
-  focoFim();GV.trocaAluno();TL.limpa();aluno=id;gTm=[];gPrevAvg=null;gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
+  focoFim();GV.trocaAluno();TL.limpa();aluno=id;gTm=[];gPrevAvg=null;gErr=[];gOk=[];gTry=[];gDone=[];gHint=[];gQ=[];gVoc=[];gShown=-1;gI=0;curIdx=-1;gStarts=new Map();gDegArr=[];gDeg={};
   $('resBox').hidden=true;gVer=false;renderAlunos();renderHist();update();
   $('prog').textContent=(aluno?'Usuário: '+alunoNome():'Sem usuário')+'. Toque em Iniciar para treinar.';
 }
@@ -1676,18 +1685,20 @@ function exercicio(){
 function apura(fim){
   const ev=isEval(),idx=gQ.map((_,i)=>i).filter(i=>ev?(gUsed?gDone[i]:gOk[i]||gTry[i]):runSolo()?gOk[i]||gTry[i]:i<=gShown&&(fim||gResting||i!==gShown||gOk[i]));
   if(!idx.length||!(ev&&gUsed||gOk.some(Boolean)||gTry.some(Boolean)))return null;
-  const ok=idx.filter(i=>gOk[i]),m=avgOf(ok.map(i=>gTm[i]));
+  const ok=idx.filter(dePri),m=avgOf(idx.filter(i=>gOk[i]).map(i=>gTm[i]));
   const nm=x=>{const c=parse(x);return disp(c.poli?c.label:x);};
   // soma por grau, só onde existe grau: progressões e Campo Harmônico. O nome vem do rótulo do acorde: ii7 -> II, ♭VII7 -> ♭VII
   const gl={};gQ.forEach((x,i)=>{const g=idx.includes(i)&&soGrau(degAt(i,x));if(g)gl[i]=g;});
   // soma por tom: o da progressão ou do campo; nas outras listas, a fundamental do acorde
   const tn={},gm={};let tomP=null;   // gm: 'tom.grau'
   const camp=runCfg.k.split('|')[1]===CAMPO&&!gStarts.size?parse(runCfg.k.split('|')[3]):null;
-  gQ.forEach((x,i)=>{if(gStarts.has(i))tomP=parse(gStarts.get(i));if(!idx.includes(i))return;const c=camp||tomP||parse(x);if(c){const t=c.poli?parse(x.split('|')[0]).r:c.r;(tn[t]||(tn[t]=[0,0]))[gOk[i]?0:1]++;if(gl[i])somaG(gm,{[t+'.'+gl[i]]:gOk[i]?[1,0]:[0,1]});}});
-  return {bad:uniq(idx.filter(i=>!gOk[i]).map(i=>nm(gQ[i]))),
-    r:{t:Date.now(),...runCfg,n:idx.length,tot:gTot()||gShown+1,fim:!!fim,ok:ok.length,pri:ok.filter(i=>!gTry[i]).length,dic:idx.filter(i=>gHint[i]).length,tn,...(Object.keys(gm).length?{gm}:{}),ms:m===null?null:Math.round(m*100)/100}};
+  gQ.forEach((x,i)=>{if(gStarts.has(i))tomP=parse(gStarts.get(i));if(!idx.includes(i))return;const c=camp||tomP||parse(x);if(c){const t=c.poli?parse(x.split('|')[0]).r:c.r;(tn[t]||(tn[t]=[0,0]))[dePri(i)?0:1]++;if(gl[i])somaG(gm,{[t+'.'+gl[i]]:dePri(i)?[1,0]:[0,1]});}});
+  return {bad:uniq(idx.filter(i=>!dePri(i)).map(i=>nm(gQ[i]))),
+    r:{t:Date.now(),...runCfg,n:idx.length,tot:gTot()||gShown+1,fim:!!fim,ok:ok.length,pri:ok.length,dep:idx.filter(i=>gOk[i]&&gErr[i]).length,nErr:idx.reduce((a,i)=>a+(gErr[i]||0),0),rg:1,dic:idx.filter(i=>gHint[i]).length,tn,...(Object.keys(gm).length?{gm}:{}),ms:m===null?null:Math.round(m*100)/100}};
 }
-const pct=r=>Math.round(r.ok/r.n*100),seg=r=>r.ms===null?'–':fmt(r.ms)+' s',pl=(k,a,b)=>k+' '+(k===1?a:b);
+// rg:1, desde a v1.58: ok já é o certo de primeira. Nos treinos de antes, ok contava também o certo depois de errar, e o de primeira está em pri
+const acP=r=>r.rg||!Number.isFinite(r.pri)?r.ok:r.pri,depE=r=>r.rg?r.dep||0:r.ok-acP(r);
+const pct=r=>Math.round(acP(r)/r.n*100),seg=r=>r.ms===null?'–':fmt(r.ms)+' s',pl=(k,a,b)=>k+' '+(k===1?a:b);
 const dia=(t,h)=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return z(d.getDate())+'/'+z(d.getMonth()+1)+(h?' '+z(d.getHours())+':'+z(d.getMinutes()):'/'+d.getFullYear());};
 // diferença com seta e palavra; menos tempo é melhor
 function difPct(a,b){const d=pct(a)-pct(b);return d?'<span class="'+(d>0?'up">▲ ':'dn">▼ ')+pl(Math.abs(d),'ponto','pontos')+'</span>':'igual';}
@@ -1705,8 +1716,8 @@ function endRun(msg,fim){
   }else if(ev)nota='Não foi salvo: responda pelo menos '+MIN_SALVAR+' acordes.';
   else return;
   $('resT').textContent=ev?'Resultado da avaliação':'Resultado do estudo';
-  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+pl(r.ok,'acerto','acertos')+(ev&&!gUsed||!ev&&runSolo()?', marcados por você':', '+r.pri+' de primeira')+'</li><li>'+pl(r.n-r.ok,'erro','erros')+'</li>'
-    +(ev?'<li>Dica usada em '+pl(r.dic,'acorde','acordes')+'</li>':'')+(r.ms===null?'':'<li>Tempo médio dos acertos: '+seg(r)+'</li>')+(a.bad.length?'<li>Para rever: <b>'+a.bad.join(', ')+'</b></li>':'')+'</ul>'
+  $('resB').innerHTML='<div class="resn">'+r.ok+' de '+r.n+'</div><ul><li>'+(ev&&!gUsed||!ev&&runSolo()?pl(r.ok,'acerto','acertos')+', marcados por você</li><li>'+pl(r.n-r.ok,'erro','erros'):pl(r.ok,'certo','certos')+' de primeira</li><li>'+pl(r.dep,'certo','certos')+' depois de errar</li><li>'+pl(r.n-r.ok-r.dep,'acorde','acordes')+' sem acerto</li><li>'+pl(r.nErr,'nota errada','notas erradas'))+'</li>'
+    +(ev?'<li>Dica usada em '+pl(r.dic,'acorde','acordes')+'</li>':'')+(r.ms===null?'':'<li>Tempo médio até acertar: '+seg(r)+'</li>')+(a.bad.length?'<li>Para rever: <b>'+a.bad.join(', ')+'</b></li>':'')+'</ul>'
     +(ant?'<p class="cmp">Em relação ao anterior ('+dia(ant.t)+', '+pct(ant)+'%): '+difPct(r,ant)+(difSeg(r,ant)?' e tempo '+difSeg(r,ant):'')+'.</p>':salva?'<p class="cmp">Primeiro treino '+(aluno?'salvo ':'')+'deste exercício.</p>':'')+'<p class="sm" id="resNota"></p>';
   $('resNota').textContent=nota;
   $('resBox').hidden=false;
@@ -1817,8 +1828,8 @@ function renderResumo(){
   const cmp=(f,d)=>p?['Anterior: '+f(p)+(d(u,p)?' ('+d(u,p)+')':'')].concat(g.length>2?['Primeiro: '+f(z)+(d(u,z)?' ('+d(u,z)+')':'')]:[]):['Primeiro treino'];
   $('sumBody').innerHTML=semU+'<div class="sumg"><div><div class="carts">'+cartao('Acertos no último',pct(u)+'%',cmp(r=>pct(r)+'%',difPct))+cartao('Tempo médio no último',seg(u),cmp(seg,difSeg))+'</div>'
     +(g.length>1?'<div class="graf" id="g1"></div><div class="graf" id="g2"></div>':'<p>Os gráficos de evolução aparecem a partir do segundo treino deste exercício.</p>')
-    +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>De primeira</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
-    +g.slice().reverse().map(r=>'<tr><td>'+dia(r.t,1)+(r.fim?'':' *')+'</td><td>'+r.ok+' de '+r.n+'</td><td>'+pct(r)+'%</td><td>'+r.pri+'</td><td>'+(r.m==='aval'?r.dic:'–')+'</td><td>'+seg(r)+'</td><td>'+(r.s?fmt(r.s)+' s':'sem limite')+'</td></tr>').join('')+'</tbody></table></div>'
+    +'<h3>Treinos deste exercício</h3><div class="tw"><table><thead><tr><th>Data</th><th>Acertos</th><th>%</th><th>Depois de errar</th><th>Dicas</th><th>Tempo médio</th><th>Limite por acorde</th></tr></thead><tbody>'
+    +g.slice().reverse().map(r=>'<tr><td>'+dia(r.t,1)+(r.fim?'':' *')+'</td><td>'+acP(r)+' de '+r.n+'</td><td>'+pct(r)+'%</td><td>'+depE(r)+'</td><td>'+(r.m==='aval'?r.dic:'–')+'</td><td>'+seg(r)+'</td><td>'+(r.s?fmt(r.s)+' s':'sem limite')+'</td></tr>').join('')+'</tbody></table></div>'
     +(g.some(r=>!r.fim)?'<p>* Interrompido antes do fim.</p>':'')
     +'</div><div><h3>Por modo e tom</h3><p>Toque em uma linha para ver os tons. Nas progressões e no Campo Harmônico, cada tom mostra os acertos por grau, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. Nas outras listas não há grau, e o tom é a fundamental do acorde.</p><div class="tw"><table><thead><tr><th>Modo e lista</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead><tbody>'+porModo(h)+'</tbody></table></div>'
     +(keys.length>1?'<h3>Todos os exercícios</h3><div class="tw"><table><thead><tr><th>Exercício</th><th>Treinos</th><th>Primeiro</th><th>Último</th><th>Tempo médio</th></tr></thead><tbody>'
@@ -2311,6 +2322,25 @@ function criaTimeline(o){
     return r;
   }
 
+  /* precisão no conjunto, no fim: a distância média entre as notas certas e o click, comparada com a folga, que é o limite aceitável. A régua começa em 0 (em cima do click):
+     a faixa verde vai até o limite, cada risco é uma nota e o ▼ é a média. Quando a folga muda no meio do exercício, tudo é medido em partes dela */
+  function medidor(c){
+    const p=X.tipo==='pulso',l=[];
+    X.n.forEach(x=>{const r=p?mede(x):x;if(r.ok!==true||(p?r.i<0:x.k===undefined))return;const d=p?r.d:x.k;l.push({d,a:Math.abs(d),f:tolera(p?X.m[r.i].iv:x.kv)});});
+    if(l.length<3)return null;
+    const md=f=>l.reduce((s,x)=>s+f(x),0)/l.length,fol=md(x=>x.f),varia=l.some(x=>Math.abs(x.f-fol)>1),v=varia?md(x=>x.a/x.f):md(x=>x.a)/fol,falta=Math.round(md(x=>x.a))-Math.round(fol);
+    const fim=Math.max(2.5,v*1.25),cor=v<=1?c.ok:v<=1.5?c.tarde:c.bad,pc=z=>Math.min(100,z/fim*100).toFixed(2),n=f=>l.filter(x=>f(x.a/x.f)).length;
+    const dif=varia?Math.round(Math.abs(v-1)*100)+'% '+(v<=1?'abaixo':'acima')+' do limite':falta===0?'no limite':Math.abs(falta)+' ms '+(falta<0?'dentro':'além')+' do limite';
+    const e=el('div','lt-med'),t=el('span'),s=el('b','',dif),reg=el('div','lt-reg'),traco=(f,k)=>'<path d="'+l.filter(f).map(x=>'M'+(Math.min(1,x.a/x.f/fim)*1000).toFixed(1)+' 1V11').join('')+'" stroke="'+k+'" stroke-width="2" stroke-opacity=".75" vector-effect="non-scaling-stroke" fill="none"/>';
+    s.style.color=cor;t.append('Precisão no conjunto: ',s);
+    reg.innerHTML='<svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect width="'+1000/fim+'" height="12" fill="'+c.faixa+'"/>'+traco(x=>x.a<=x.f,c.ok)+traco(x=>x.a>x.f&&x.d<0,c.cedo)+traco(x=>x.a>x.f&&x.d>0,c.tarde)+'<path d="M'+1000/fim+' -2V14" stroke="'+c.ink+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><i style="left:'+pc(v)+'%;color:'+cor+'"></i><u style="left:0;transform:none">0</u><u style="left:'+pc(1)+'%">limite'+(varia?'':' '+Math.round(fol)+' ms')+'</u>'
+      +(v>1.9?'<u style="left:'+pc(v)+'%;color:'+cor+'">média'+(varia?'':' '+Math.round(fol+falta)+' ms')+'</u>':'');
+    reg.title='0 é em cima do click. Cada risco é uma nota certa, e o ▼ é a média';
+    const pt=n(z=>z>1&&z<=1.5),lg=n(z=>z>1.5);
+    e.append(t,reg,el('span','',[[n(z=>z<=1),' dentro'],[pt,' por pouco'],[lg,' longe']].filter(z=>z[0]).map(z=>z.join('')).join(', ')));
+    return e;
+  }
+
   /* onde o usuário mais demora: {rot, v, med}, em ms, ou null se nada se destaca. No 'pulso', a nota que mais atrasa; na 'janela', o marcador em
      que o acerto mais demora ou, com um marcador só (uma nota depois da outra, no próprio tempo), a nota que mais demora a vir */
   function demora(){
@@ -2357,6 +2387,7 @@ function criaTimeline(o){
       if(r.length)bota('Tempo médio até acertar: '+seg(r.reduce((p,v)=>p+v,0)/r.length));
       const d=X.on?null:demora();if(d)bota('Você demora mais em: '+d.rot+' ('+seg(d.v)+')');
     }
+    const md=!X.sel&&!X.on&&X.n.length?medidor(c):null;if(md)out.push(md);
     res.replaceChildren(...out);
     cv.setAttribute('aria-label','Linha do tempo. '+res.textContent);
   }
@@ -2398,6 +2429,7 @@ function criaTimeline(o){
     for(let s=Math.ceil((Math.max(0,t0)-X.zero)/1000/passo)*passo;s*1000+X.zero<=Math.min(t1,T);s+=passo)if(s>=0)texto(relogio(s*1000),x(s*1000+X.zero),7,c.mute,'11px');
     // marcadores
     const i0=Math.max(0,indice(t0-220/k));let ultL=-99,ultR=-1e9;
+    let gr=null,gi=0;                                      // o click ouvido ou contado: a hora de um clique e o intervalo, pela última nota medida
     for(let i=i0;i<M.length&&M[i].t<=t1+120/k;i++){
       const m=M[i],px=x(m.t),forte=m.forte!==false;
       if(pulso){
@@ -2406,7 +2438,14 @@ function criaTimeline(o){
         if(px-ultL>=(forte?3:7)){linha(px,forte?Y0+9:Y1,Y2,forte?c.mute:c.line,forte?1.5:1,m.ent?[2,3]:[]);ultL=px;}
       }else{
         const f=i+1<M.length?M[i+1].t:T;
-        if(m.tq*k>=8)for(let t=m.t+m.tq*Math.max(1,Math.floor((t0-m.t)/m.tq));t<Math.min(f,t1)-1;t+=m.tq)linha(x(t),Y1,Y2,c.line,1,[2,3]);
+        for(;gi<X.n.length&&(X.n[gi].t<f||!gr);gi++)if(X.n[gi].k!==undefined)gr={t:X.n[gi].t-X.n[gi].k,iv:X.n[gi].kv};
+        if(gr){                                            // com o click: a faixa verde é a folga de cada clique, como nos marcadores do Scale
+          const tol=tolera(gr.iv),a=Math.max(m.t,t0),z=Math.min(f,t1);
+          if(gr.iv*k>=8)for(let t=gr.t+gr.iv*Math.ceil((a-tol-gr.t)/gr.iv);t-tol<z;t+=gr.iv){
+            const e=Math.max(a,t-tol),d=Math.min(z,t+tol);if(d>e&&tol*k>1){g.fillStyle=c.faixa;g.fillRect(x(e),Y1,(d-e)*k,Y2-Y1);}
+            if(t>=a&&t<z)linha(x(t),Y1,Y2,c.line,1,[2,3]);
+          }
+        }else if(m.tq*k>=8)for(let t=m.t+m.tq*Math.max(1,Math.floor((t0-m.t)/m.tq));t<Math.min(f,t1)-1;t+=m.tq)linha(x(t),Y1,Y2,c.line,1,[2,3]);
         if(px-ultL>=3){linha(px,Y0+1,Y2,c.mute,1.5);ultL=px;}
       }
       if(m.rot){
@@ -2620,6 +2659,8 @@ function criaAjuda(o){
       ['Ativar timeline','Marque antes de tocar para registrar o tempo de cada nota. Desmarcada, nada é registrado.'],
       ['O que aparece','Uma linha do tempo com os marcadores do exercício e as notas que você tocou: no tempo, adiantadas, atrasadas ou erradas.'],
       ['No tempo do click','No fim, mostra a porcentagem de notas tocadas dentro da folga permitida. A folga depende da velocidade e vai até 0,2 segundo para cada lado. Com um número de cliques em Avançar, a conta é sempre feita, com ou sem o som do click. Em OFF ou AUTO, só quando “Som ativado” está ligado no Metrônomo.'],
+      ['Precisão no conjunto','No fim, mostra a quantos milésimos de segundo (ms) a média das suas notas certas ficou do limite aceitável, para dentro ou para fora. Na régua, 0 é em cima do click, a faixa verde vai até o limite, cada risco é uma nota e o ▼ é a média. Verde: dentro do limite. Laranja: passou até a metade do limite. Vermelho: mais que isso. “Por pouco” e “longe” seguem a mesma conta. Riscos roxos são notas adiantadas e laranja, atrasadas.'],
+      ['Faixas verdes','Na linha do tempo, marcam a folga em volta de cada clique: a nota dentro da faixa está no tempo.'],
       ['Tendência','O desvio médio em relação ao click e se você costuma adiantar ou atrasar.'],
       ['Onde você mais demora','No fim, aponta o acorde, a escala ou a nota em que você mais demorou ou atrasou, quando a diferença para a sua média é clara.'],
       ['Ver tudo, − e +','Mostram o exercício inteiro ou mudam o zoom.']]],
@@ -2685,7 +2726,7 @@ criaAjuda({
       ['Restaurar padrões','Volta as opções ao começo. Pede confirmação.']]]],
   troca:['Avançar acorde a cada','Quantos cliques dura cada acorde, de 1 a 20. Há mais duas opções, que valem para todas as listas: em OFF, o acorde só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta no teclado MIDI. O Estudo e a Avaliação guardam escolhas separadas. Na Avaliação, o número é o tempo para responder. Em OFF e AUTO não há limite de tempo: se não souber, toque em Próximo para ver a resposta, que conta como erro, e de novo para seguir.'],
   extras:[['Intervalo entre séries','Quantos cliques de pausa entre uma progressão e a próxima ou, nas outras listas, entre um ciclo e o próximo. OFF: sem pausa.'],['Som do acorde após','No Estudo, quantos cliques o aplicativo espera antes de tocar o acorde, para você tentar primeiro. OFF: toca junto com o acorde. Se o acorde mudar antes disso, o som sai um clique antes da mudança.']],
-  resultados:['Resultados','Cada treino fica registrado com os acertos, os acertos de primeira, as dicas e o tempo médio. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os que estão abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um treino só com eles: no Campo Harmônico, os graus e os tons; nas progressões, a progressão inteira nesses tons; nas outras listas, os acordes dessas fundamentais. Sair, na faixa do alto, volta às opções de antes. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
+  resultados:['Resultados','Cada treino fica registrado com os acertos, os acordes certos depois de errar, as dicas e o tempo médio. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto, ou com as notas certas em outra ordem, não conta como erro. Escolha um exercício no alto para comparar com o anterior e ver a evolução. Em Por modo e tom, toque em uma linha para ver os tons e, nas progressões e no Campo Harmônico, também os acertos de cada grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os que estão abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um treino só com eles: no Campo Harmônico, os graus e os tons; nas progressões, a progressão inteira nesses tons; nas outras listas, os acordes dessas fundamentais. Sair, na faixa do alto, volta às opções de antes. Os treinos antigos, sem o grau guardado, contam só nos números do tom. Um treino interrompido também conta, a partir de 4 acordes. Limpar este exercício apaga só os resultados do que está escolhido.'],
   semMidi:'No Estudo e na Avaliação, você mesmo marca Acertei ou Errei, e o treino entra em Resultados. No Estudo com um número de cliques, o acorde muda no tempo e só conta o que você marcar; em OFF, marque e toque em Próximo; em AUTO, ele muda quando você marca. Na Avaliação, o próximo acorde só vem depois de marcar; em OFF ou AUTO, toque em Próximo para ver a resposta antes de marcar.'
 });
 
@@ -2701,7 +2742,9 @@ const tlBatida=()=>60000/Math.min(200,Math.max(5,Number($('bpm').value)));   // 
 // a nota faz parte do acorde pedido? null: nenhum acorde está sendo pedido agora
 function tlNota(n,ts){
   const pede=gRun&&!gResting&&!gRev&&!curHit&&cur&&curC;
-  TL.nota(n,{ts,ok:pede?cur.some(x=>x.p%12===mpc(n))||!noRoot([n]).length:null,pend:isEval()&&!!pede});
+  const ok=pede?cur.some(x=>x.p%12===mpc(n))||!noRoot([n]).length:null;
+  TL.nota(n,{ts,ok,pend:isEval()&&!!pede});
+  if(ok===false&&!gPaused&&!gOk[gI])gErr[gI]=(gErr[gI]||0)+1;
 }
 
 const MT=criaMetronomo({bpm:()=>Math.min(200,Math.max(5,Number($('bpm').value))),som:$('clk'),ciclos:'rep'});
