@@ -370,6 +370,9 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .aj-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 /* ===== fim do bloco Ajuda ===== */
 @media (max-width:1240px){.btns .lt-par{font-size:14px}.btns .lt-par .lt-op{padding:0 8px;gap:5px}.btns .lt-par .lt-btn{padding:0 8px}.btns button{padding-left:6px;padding-right:6px}}
+/* ícone do metrônomo; até o tablet, ele fica no lugar da seta */
+#mtBtn{gap:6px}#mtBtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linejoin:round}
+@media (max-width:1420px){#mtBtn{gap:4px}#mtBtn svg{width:17px;height:17px}#mtBtn i{display:none}}
 @media (max-width:640px){.btns{display:contents}.btns .sep{display:none}.btns .lt-par{position:sticky;bottom:0;z-index:2}}
 </style>
 </head>
@@ -397,7 +400,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
       <label class="chk"><input type="checkbox" id="cs" checked>Incluir ♯</label>
       <label class="chk"><input type="checkbox" id="nd" checked>Evitar ♯♯ e ♭♭</label>
       <label class="chk"><input type="checkbox" id="cr">Incluir C♭, F♭, B♯ e E♯</label>
-      <div class="metg"><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan">Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div></div><span class="gsp"></span>
+      <div class="metg"><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3.5h4.8L17.5 21.5h-15Z M3.9 16.5h12.2" stroke-width="1.7"/><path d="M10 16.5 20.5 2.5" stroke-width="1.7" stroke-linecap="round"/><path d="m15.4 5.4 4 3-1.9 2.5-4-3Z" fill="currentColor" stroke="none"/></svg>Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div></div><span class="gsp"></span>
       <label class="chk" title="Monta cada acorde com o mínimo de movimento a partir do anterior"><input type="checkbox" id="enc">Encadeamento</label>
       <label class="chk"><input type="checkbox" id="cf" checked>Root</label>
       <label class="chk"><input type="checkbox" id="c3">1ª inversão</label>
@@ -454,7 +457,7 @@ const SUF={'Maiores':'','Menores':'m','7':'7','7M':'maj7','m7':'m7','dim':'dim',
 const NAT=['C','D','E','F','G','A','B'],FLT=['Db','Eb','Gb','Ab','Bb'],SHP=['C#','D#','F#','G#','A#'],RARE=['Cb','Fb','E#','B#'];
 const $=id=>document.getElementById(id);
 // estado do teclado MIDI. held: teclas seguras (nota -> hora); att: notas do acorde que está chegando; marks: cor das teclas tocadas
-const VERSAO='Keyboard Chord Academy, v1.60 · 02/01/2027';
+const VERSAO='Keyboard Chord Academy, v1.61 · 02/01/2027';
 const M={ok:false,access:null,names:[],status:'off',err:'',held:new Map(),att:[],timer:null,lastOn:0,carry:false,marks:new Map(),diag:{all:0,notes:0,last:'',by:new Map()}};
 let curC=null,curNames=null,curHit=false,gOk=[],gTry=[],mAdv=null;
 /* Acerto é só o acorde certo de primeira. gErr[i]: quantas notas fora do acorde (as que viram X na Timeline) foram tocadas antes de acertar. Acorde incompleto, mão que falta
